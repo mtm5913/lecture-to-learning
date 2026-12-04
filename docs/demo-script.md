@@ -13,3 +13,8 @@ Present December 8 or 10; complete demo by December 10, 2:20 p.m. Eastern. Evide
 9. Each person explains their own design and actual checks. Record who presented, date, observations/questions and resulting changes after class.
 
 **Before class:** Each member runs this independently and adds an honest observation to the shared record. Teacher editing access is tied to that browser’s cookie; a new browser creates a new workspace. Use the read-only prepared example as a viewing fallback, not as evidence you performed a fresh import.
+
+
+## Checked release addition
+
+Before the trace, show the footer release ID and `/api/version`; compare the fingerprint with the tagged `app/release.json`. Link [same-version setup](CHECKED-RELEASE.md#run-and-check-it-yourself). Demonstrate a repeat import and missing required field; use the [recorded invalid-input HTTP cases](../evidence/checked-release-hosted.json) for malformed JSON and permission boundaries. Explain which records persist and who holds editing permission. Each member states their actual completed work and actual teammate check; no successful human test is inferred from AI’s results.

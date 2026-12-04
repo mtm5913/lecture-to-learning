@@ -1,6 +1,20 @@
 # Lecture to Learning — shared team record
 
-Working educational-content publishing system by Megan and Daniel. The Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
+Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
+
+## Checked release
+
+**Current release:** [`checked-release-2026-12-04`](https://github.com/mtm5913/lecture-to-learning/tree/checked-release-2026-12-04), pinned commit `c66281e9a332b1741dbe861b60dc731e97246b18`.
+
+- **[Open hosted release](https://lecture.megan373lab.xyz/)** · [Runtime version](https://lecture.megan373lab.xyz/api/version) · [Prepared reader output](https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA)
+- **[Full Checked release record](docs/CHECKED-RELEASE.md)**: source trace, storage, permission/reviewer rules, same-version setup, actual checks, limitations and member contributions.
+- **[Exact-version setup](https://github.com/mtm5913/lecture-to-learning/blob/checked-release-2026-12-04/app/README.md#checked-release-exact-version-setup)** · [Tagged source](https://github.com/mtm5913/lecture-to-learning/tree/checked-release-2026-12-04) · [Synthetic source](fixtures/lecture-script.md) · [Manifest](fixtures/source-manifest.json)
+- **[36 hosted assertions](evidence/checked-release-hosted.json)** · [36 fresh-checkout assertions](evidence/checked-release-clean-checkout.json) · [13 unit tests](evidence/checked-release-unit.txt) · [Browser and availability retest](evidence/checked-release-browser.md)
+- **[Each member’s Canvas entry](CHECKED-RELEASE-SUBMISSION.md)** · [Class-demo steps](docs/demo-script.md)
+
+**Changed / checked / next:** Added a verifiable runtime fingerprint and pinned release; repeated the integrated path and invalid-input cases from an empty local database, a fresh GitHub clone and public HTTPS. Megan reported a page-load failure; AI retested successfully in Chrome after its stale DNS entry was cleared. Each member’s completed teammate walkthrough and the class presentation still need actual human evidence. [Contribution/status table](docs/CHECKED-RELEASE.md#actual-member-contributions-and-cross-checks).
+
+**Scope:** Working synthetic-transcript → exact cited material → teacher review → published library. Audio transcription and other unfinished Plan features remain clearly unbuilt. Existing Build evidence below remains valid and is reused. **Due:** December 11, 2026, 11:59 p.m. Eastern; present December 8 or 10, with demo complete by December 10, 2:20 p.m. Eastern.
 
 ## Build
 

@@ -1,0 +1,13 @@
+{
+  "tag": "checked-release-2026-12-04",
+  "source_commit": "c66281e9a332b1741dbe861b60dc731e97246b18",
+  "fresh_clone_from": "https://github.com/mtm5913/lecture-to-learning.git",
+  "fresh_checkout_clean": true,
+  "local_python": "3.13.1",
+  "runtime_fingerprint": "ee7cb47bc3ef70937de56e4d698229f8ab71844719339868055377fd95425758",
+  "ci_url": "https://github.com/mtm5913/lecture-to-learning/actions/runs/47439988017",
+  "ci_observed_conclusion": "success",
+  "actor": "AI automation; not independent human reproduction",
+  "fresh_checkout_results": "checked-release-clean-checkout.json",
+  "hosted_results": "checked-release-hosted.json"
+}

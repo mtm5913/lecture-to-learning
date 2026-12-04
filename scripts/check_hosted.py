@@ -56,6 +56,6 @@ check('server state survives fresh GET',request('/api/state')[1]['sources'][0]['
 result={'executed_at_utc':datetime.now(timezone.utc).isoformat(),'base_url':base,'actor':'AI-executed HTTPS API integration checks',
         'checks':checks,'passed':sum(c['passed'] for c in checks),'total':len(checks),'fixture':'F01 synthetic text; timestamps illustrative',
         'limits':'No audio transcription, vector search, student identity/authentication, independent human source review, load test or live classroom presentation.'}
-path=Path(__file__).resolve().parents[1]/'evidence/build-http-checks.json'
+path=Path(sys.argv[2]) if len(sys.argv)>2 else Path(__file__).resolve().parents[1]/'evidence/build-http-checks.json'
 path.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({'passed':result['passed'],'total':len(checks),'evidence':str(path)},indent=2))

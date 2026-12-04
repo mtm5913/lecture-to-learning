@@ -13,14 +13,14 @@ Open http://localhost:8080. The teacher desk creates a random workspace capabili
 Live integration check (creates synthetic test records):
 
 ```sh
-python3 scripts/check_hosted.py https://fieldlight.megan373lab.xyz/lecture
+python3 scripts/check_hosted.py https://lecture.megan373lab.xyz
 ```
 
 On a macOS Python installation missing its CA store, use the trusted system bundle (`SSL_CERT_FILE=/etc/ssl/cert.pem`); never disable certificate verification.
 
 ## Existing course-server deployment
 
-`compose.yaml` adds only project `lecture-to-learning`, network `hosting-web`, a persistent named volume and the HTTPS route `fieldlight.megan373lab.xyz/lecture`. It uses the existing Traefik, with a prefix-strip middleware. No host port is published. The app runs unprivileged with 192 MiB memory and 0.25 CPU limits. Existing Fieldlight at `/` remains separate.
+`compose.yaml` adds only project `lecture-to-learning`, network `hosting-web`, a persistent named volume and the HTTPS route `lecture.megan373lab.xyz`. It uses the existing Traefik with a dedicated hostname and TLS certificate. No host port is published. The app runs unprivileged with 192 MiB memory and 0.25 CPU limits. Fieldlight remains at https://fieldlight.megan373lab.xyz/ with its own unchanged router and container.
 
 Copy Dockerfile, compose.yaml, .dockerignore, app/ and fixtures/ into an isolated checkout on the authorized server; then run:
 

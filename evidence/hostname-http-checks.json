@@ -1,0 +1,83 @@
+{
+  "executed_at_utc": "2026-12-04T22:14:08.107127+00:00",
+  "base_url": "https://lecture.megan373lab.xyz",
+  "actor": "AI-executed HTTPS API integration checks",
+  "checks": [
+    {
+      "check": "HTTPS health",
+      "passed": true
+    },
+    {
+      "check": "new teacher workspace and private state",
+      "passed": true
+    },
+    {
+      "check": "no public teacher state",
+      "passed": true
+    },
+    {
+      "check": "permission attestation required",
+      "passed": true
+    },
+    {
+      "check": "repeat import deduplicated",
+      "passed": true
+    },
+    {
+      "check": "draft hidden from public library",
+      "passed": true
+    },
+    {
+      "check": "read-only visitor cannot approve",
+      "passed": true
+    },
+    {
+      "check": "review confirmation required",
+      "passed": true
+    },
+    {
+      "check": "teacher approves own import",
+      "passed": true
+    },
+    {
+      "check": "approved version visible with six evidence passages",
+      "passed": true
+    },
+    {
+      "check": "version filter excludes other version",
+      "passed": true
+    },
+    {
+      "check": "missing-topic gap",
+      "passed": true
+    },
+    {
+      "check": "every output extract matches its cited passage",
+      "passed": true
+    },
+    {
+      "check": "transcript revision saves",
+      "passed": true
+    },
+    {
+      "check": "revision withdraws published output",
+      "passed": true
+    },
+    {
+      "check": "stale approval rejected",
+      "passed": true
+    },
+    {
+      "check": "new version reapproved and visible",
+      "passed": true
+    },
+    {
+      "check": "server state survives fresh GET",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "fixture": "F01 synthetic text; timestamps illustrative",
+  "limits": "No audio transcription, vector search, student identity/authentication, independent human source review, load test or live classroom presentation."
+}

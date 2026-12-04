@@ -4,7 +4,7 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      BASE_PATH: /lecture
+      BASE_PATH: ''
       LTL_DB: /data/lecture.sqlite3
     volumes:
       - lecture-data:/data
@@ -23,11 +23,11 @@ services:
     labels:
       traefik.enable: 'true'
       traefik.docker.network: hosting-web
-      traefik.http.routers.lecture-to-learning.rule: 'Host(`fieldlight.megan373lab.xyz`) && PathPrefix(`/lecture`)'
+      traefik.http.routers.lecture-to-learning.rule: 'Host(`lecture.megan373lab.xyz`)'
       traefik.http.routers.lecture-to-learning.entrypoints: websecure
+      traefik.http.routers.lecture-to-learning.tls: 'true'
+      traefik.http.routers.lecture-to-learning.tls.certresolver: letsencrypt
       traefik.http.routers.lecture-to-learning.priority: '100'
-      traefik.http.routers.lecture-to-learning.middlewares: lecture-strip
-      traefik.http.middlewares.lecture-strip.stripprefix.prefixes: /lecture
       traefik.http.services.lecture-to-learning.loadbalancer.server.port: '8080'
 networks:
   hosting-web:

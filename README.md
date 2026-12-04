@@ -6,14 +6,16 @@ Working educational-content publishing system by Megan and Daniel. The Build che
 
 **Updated December 4, 2026.** **Evidence due December 11, 11:59 p.m. Eastern.** Present December 8 or 10; demo complete by December 10, 2:20 p.m. Eastern, according to the current checkpoint supplied by Megan.
 
-- **[Open the hosted teacher desk](https://fieldlight.megan373lab.xyz/lecture/)** · **[View prepared approved output](https://fieldlight.megan373lab.xyz/lecture/library/JWLJHSWfASrYsEYtM6ZIuA)**
+- **[Open the hosted teacher desk](https://lecture.megan373lab.xyz/)** · **[View prepared approved output](https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA)**
 - **[Build record: workflow, decisions, checks and contributions](docs/BUILD.md)**
 - **[Permitted synthetic source](fixtures/lecture-script.md)** · [Source manifest](fixtures/source-manifest.json)
 - **[Executed alternative comparison](evidence/build-alternative.md)** · [Raw experiment](evidence/build-comparison.json)
-- **[18 hosted HTTP assertions](evidence/build-http-checks.json)** · [10 workflow tests](tests/test_workflow.py) ([run output](evidence/build-unit-checks.txt)) · [Browser checks](evidence/build-browser-checks.md) · [Restart/deployment check](evidence/build-deployment.json)
+- **[18 current-host HTTP assertions](evidence/hostname-http-checks.json)** · [10 workflow tests](tests/test_workflow.py) ([run output](evidence/build-unit-checks.txt)) · [Browser checks](evidence/build-browser-checks.md) · [Restart/deployment check](evidence/build-deployment.json)
 - **[Class-demo walkthrough](docs/demo-script.md)** · [Setup](app/README.md) · **[Each member’s Build submission](BUILD-SUBMISSION.md)**
 
 **Working path:** permitted synthetic transcript → source/version records → six preserved passages → extractive guide or template questions → review/approve → searchable read-only library. Source corrections withdraw affected output until renewed approval. Full-transcript evidence and lexical top-three retrieval were actually compared; full extracts were selected for completeness on this short fixture.
+
+**Address update:** The group app now uses its own hostname, `lecture.megan373lab.xyz`. Fieldlight stays at its original address. [Migration checks](evidence/hostname-migration.md). Earlier Build check records retain the old address as historical evidence.
 
 **Limits:** No audio recording/transcription, model-generated paraphrase, vector/graph retrieval or institution-managed student authentication. The synthetic demo has illustrative timestamps. These future Plan features are not claimed implemented. New code, deployment and checks were AI-assisted and AI-executed; personal team checks, real peer feedback and the class presentation still need actual evidence.
 

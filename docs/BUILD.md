@@ -4,13 +4,17 @@
 
 ## Open the system and evidence
 
-- **Teacher desk:** https://fieldlight.megan373lab.xyz/lecture/
-- **Prepared read-only example:** https://fieldlight.megan373lab.xyz/lecture/library/JWLJHSWfASrYsEYtM6ZIuA
+- **Teacher desk:** https://lecture.megan373lab.xyz/
+- **Prepared read-only example:** https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA
 - **Repository:** https://github.com/mtm5913/lecture-to-learning
 - **Permitted source:** [synthetic lecture script](../fixtures/lecture-script.md) and [source manifest](../fixtures/source-manifest.json).
-- **Actual checks:** [18 hosted HTTP checks](../evidence/build-http-checks.json), [workflow tests](../tests/test_workflow.py), [browser check record](../evidence/build-browser-checks.md).
+- **Actual checks:** [18 current-host HTTP checks](../evidence/hostname-http-checks.json), [original Build HTTP checks](../evidence/build-http-checks.json), [workflow tests](../tests/test_workflow.py), [browser check record](../evidence/build-browser-checks.md).
 - **Meaningful alternative:** [full context versus keyword experiment](../evidence/build-alternative.md) with [raw results](../evidence/build-comparison.json).
 - **Run it / deployment:** [setup instructions](../app/README.md). **Class walkthrough:** [demo script](demo-script.md).
+
+## Dedicated project address
+
+The demo moved from the temporary Fieldlight subpath to **lecture.megan373lab.xyz** at Megan’s request. Fieldlight’s DNS record, route and application stay unchanged. The group database/volume is preserved. Reader links keep the same library ID under the new hostname. Browser editing cookies do not cross hostnames; the new teacher desk creates a new editing workspace if you have no cookie there. [Migration verification](../evidence/hostname-migration.md). Earlier check records retain their original execution URLs.
 
 ## What is working
 

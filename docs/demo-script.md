@@ -2,7 +2,7 @@
 
 Present December 8 or 10; complete demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern, per the supplied checkpoint. This is a rehearsal script, not a record that the class presentation happened.
 
-1. Open https://fieldlight.megan373lab.xyz/lecture/ in the browser you will use in class. Say: “This is our working transcript-first slice. The source is synthetic. Audio transcription is still planned.”
+1. Open https://lecture.megan373lab.xyz/ in the browser you will use in class. Say: “This is our working transcript-first slice. The source is synthetic. Audio transcription is still planned.”
 2. Load the synthetic lecture. Show origin/permission fields and the repository script. Confirm permitted use and import. Repeat import once to show deduplication.
 3. Inspect the six source passages. Explain that timestamps are illustrative and source versions are stored on the server.
 4. Prepare a cited guide. Show p05’s “does not guarantee” wording and open its evidence. Point out that exact extracts preserve wording, but do not establish the source’s factual truth.

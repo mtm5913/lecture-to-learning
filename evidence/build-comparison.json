@@ -1,0 +1,261 @@
+{
+  "execution": "AI-executed local Python experiment; fixture only",
+  "methods": {
+    "full": "all six source paragraphs",
+    "keyword": "stopword-filtered term matches, inverse-document weighting, top three; no vectors/LLM"
+  },
+  "cases": [
+    {
+      "id": "E1",
+      "query": "What are the publishing stages?",
+      "expected": [
+        "p01"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p01"
+          ],
+          "recall": 1.0,
+          "characters": 238,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "E2",
+      "query": "Why does a reference still need review?",
+      "expected": [
+        "p02"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p02",
+            "p05",
+            "p01"
+          ],
+          "recall": 1.0,
+          "characters": 755,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "E3",
+      "query": "What happens when an approved guide changes?",
+      "expected": [
+        "p03"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p03",
+            "p06",
+            "p01"
+          ],
+          "recall": 1.0,
+          "characters": 720,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "E4",
+      "query": "Who can approve publication?",
+      "expected": [
+        "p04"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p04",
+            "p01",
+            "p03"
+          ],
+          "recall": 1.0,
+          "characters": 698,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "E5",
+      "query": "Do timestamps guarantee accurate transcription?",
+      "expected": [
+        "p05"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 487,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "E6",
+      "query": "What if the requested answer is absent?",
+      "expected": [
+        "p06"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 260,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "P1",
+      "query": "Can a locator certify faithful speech recognition?",
+      "expected": [
+        "p05"
+      ],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": 1.0,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [],
+          "recall": 0.0,
+          "characters": 0,
+          "support_verified": false
+        }
+      }
+    },
+    {
+      "id": "M1",
+      "query": "What is photosynthesis?",
+      "expected": [],
+      "approaches": {
+        "full": {
+          "returned": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06"
+          ],
+          "recall": null,
+          "characters": 1475,
+          "support_verified": false
+        },
+        "keyword": {
+          "returned": [],
+          "recall": null,
+          "characters": 0,
+          "support_verified": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "full": {
+      "mean_recall": 1.0,
+      "mean_characters": 1475.0
+    },
+    "keyword": {
+      "mean_recall": 0.8571,
+      "mean_characters": 451.1
+    }
+  },
+  "limitations": "Small purpose-written fixture and AI-labeled expected evidence; lexical relevance is not semantic support, no latency or model-accuracy claim."
+}

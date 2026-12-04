@@ -1,0 +1,26 @@
+{
+  "executed_at_utc": "2026-12-04T22:04:06.134557+00:00",
+  "operation": "Restarted only lecture-to-learning app container, then checked real public endpoints",
+  "health": {
+    "status": "ok",
+    "mode": "extractive-transcript-build"
+  },
+  "prepared_library_items_after_restart": 1,
+  "prepared_library_version": 1,
+  "existing_fieldlight_root_http": 200,
+  "container": "lecture-to-learning-app-1",
+  "image_id": "sha256:68e024706f00cac2a53a3123a58bd6986790effa13ded9a739e50867cc2f9036",
+  "memory_limit_bytes": 201326592,
+  "nano_cpus": 250000000,
+  "host_port_published": false,
+  "storage": "Docker named volume lecture-to-learning_lecture-data, SQLite",
+  "limits": "This restart check does not establish backups, uptime or load capacity.",
+  "local_source_hashes": {
+    "app/README.md": "13bf65cd1d988c70a1101031d169b774999fb653b8b2daab3d5a344e3a1317cb",
+    "app/core.py": "0e252885094c276eeb3f1071b9be6605aeaefbcf757bd54f170759500803daf6",
+    "app/server.py": "6860e420eefbe79f1ac91c4a5c98dcffdca2a13a163040c093ba5ca511a1af48",
+    "app/static/app.js": "27e2ebb0498ca5779dd1c77d89633c146c080ace753cdc7b7cf2a3558889d6dd",
+    "app/static/index.html": "81a4e339c4ba09759b1dc47b70ec17023ebdb9095c3cdf72708c0daddcbcd326",
+    "app/static/style.css": "0e69b639e34fba9f13ed2463a810ee1d9e0be28b7f6160a181cc9ba86e07babd"
+  }
+}

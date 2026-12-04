@@ -1,4 +1,40 @@
-# Lecture to Learning — shared project record
+# Lecture to Learning — shared team record
+
+Working educational-content publishing system by Megan and Daniel. The Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
+
+## Build
+
+**Updated December 4, 2026.** **Evidence due December 11, 11:59 p.m. Eastern.** Present December 8 or 10; demo complete by December 10, 2:20 p.m. Eastern, according to the current checkpoint supplied by Megan.
+
+- **[Open the hosted teacher desk](https://fieldlight.megan373lab.xyz/lecture/)** · **[View prepared approved output](https://fieldlight.megan373lab.xyz/lecture/library/JWLJHSWfASrYsEYtM6ZIuA)**
+- **[Build record: workflow, decisions, checks and contributions](docs/BUILD.md)**
+- **[Permitted synthetic source](fixtures/lecture-script.md)** · [Source manifest](fixtures/source-manifest.json)
+- **[Executed alternative comparison](evidence/build-alternative.md)** · [Raw experiment](evidence/build-comparison.json)
+- **[18 hosted HTTP assertions](evidence/build-http-checks.json)** · [10 workflow tests](tests/test_workflow.py) ([run output](evidence/build-unit-checks.txt)) · [Browser checks](evidence/build-browser-checks.md) · [Restart/deployment check](evidence/build-deployment.json)
+- **[Class-demo walkthrough](docs/demo-script.md)** · [Setup](app/README.md) · **[Each member’s Build submission](BUILD-SUBMISSION.md)**
+
+**Working path:** permitted synthetic transcript → source/version records → six preserved passages → extractive guide or template questions → review/approve → searchable read-only library. Source corrections withdraw affected output until renewed approval. Full-transcript evidence and lexical top-three retrieval were actually compared; full extracts were selected for completeness on this short fixture.
+
+**Limits:** No audio recording/transcription, model-generated paraphrase, vector/graph retrieval or institution-managed student authentication. The synthetic demo has illustrative timestamps. These future Plan features are not claimed implemented. New code, deployment and checks were AI-assisted and AI-executed; personal team checks, real peer feedback and the class presentation still need actual evidence.
+
+**Contribution trace:** Megan designed the lecture workflow and directed this Build; Daniel supplied the library/version/mobile-review design from his original proposal. [Full contribution record and remaining work](docs/BUILD.md#who-contributed). Neither person is credited with tests they have not actually run.
+
+**Changed / checked / next:** Built and hosted the persistent source-to-review/library path; ten workflow tests, eighteen live HTTP assertions and a real browser walkthrough passed; both members now need to rehearse, record their own observations, get real peer feedback and present in class. [Build submission text](BUILD-SUBMISSION.md).
+
+### Personal checks and class evidence — pending
+
+| Person/event | Actual observation and evidence |
+|---|---|
+| Megan’s own walkthrough | Pending; AI checks above are separate |
+| Daniel’s integrated-system review | Pending; earlier design contribution linked above |
+| Real peer feedback / decision / retest | Pending; use the existing peer-feedback record below |
+| In-class presentation (December 8 or 10) | Pending; add actual date, presenters and feedback after presentation |
+
+## Historical Plan — November 2026
+
+The following is the earlier Plan record. Its proposed features, deadlines and unrun status reflect that stage. The Build section above is authoritative for the currently working system and current checkpoint.
+
+### Original Plan record
 
 **Stage:** Plan, updated November 17, 2026. **Due:** November 17, 2026, 1 p.m. Eastern.
 

@@ -1,0 +1,12 @@
+{
+  "source_id": "F01",
+  "title": "Fictional publishing lecture",
+  "source_file": "fixtures/lecture-script.md",
+  "author": "AI-authored project fixture, created November 15 and revised November 17, 2026",
+  "permission_basis": "Project-created synthetic fixture; user authorized its use for this checkpoint on December 4. No actual teacher/student material.",
+  "audience": "Public synthetic demonstration",
+  "timing": "Illustrative labels, no audio",
+  "source_file_sha256": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f",
+  "imported_body_sha256": "748398a90dcf7744005a2577ab2f8f06162b95638563ed1a82dce561dfa3613c",
+  "extraction": "Only six headed lecture paragraphs; exclude provenance preamble and revision note. Preserve paragraph wording."
+}

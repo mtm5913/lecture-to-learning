@@ -1,0 +1,14 @@
+{
+  "release_id": "checked-release-2026-12-04",
+  "python_requirement": "Python 3.11+; validated using Python 3.13",
+  "runtime_fingerprint": "ee7cb47bc3ef70937de56e4d698229f8ab71844719339868055377fd95425758",
+  "files": {
+    "app/core.py": "0e252885094c276eeb3f1071b9be6605aeaefbcf757bd54f170759500803daf6",
+    "app/server.py": "0bce0e7f43033b40420d615fcd4386cdf94ec62991b57c2f96d3f1828c7f641e",
+    "app/version.py": "2dd65195308940f828c0cf3c91e1e81295903bb02e8bdc423cdb09a415325b68",
+    "app/static/app.js": "23ae85ee9f7db12b818ee4ed729d63ef61059369c4289630ee2a495795b8c52f",
+    "app/static/index.html": "da81adf90bfc6887d630ac028f6926de69cbbfb4472c2f8e8be210d2e6718207",
+    "app/static/style.css": "0e69b639e34fba9f13ed2463a810ee1d9e0be28b7f6160a181cc9ba86e07babd",
+    "fixtures/lecture-script.md": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f"
+  }
+}

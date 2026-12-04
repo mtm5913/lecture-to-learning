@@ -10,6 +10,7 @@ from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0,str(Path(__file__).parent))
 import core
+from version import release_status
 
 ROOT=Path(__file__).parent
 BASE_PATH=os.environ.get('BASE_PATH','').rstrip('/')
@@ -48,7 +49,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             path=urlparse(self.path).path; q=parse_qs(urlparse(self.path).query)
-            if path=='/health': return self.send(200,{'status':'ok','mode':'extractive-transcript-build'})
+            if path=='/api/version': return self.send(200,release_status())
+            if path=='/health':
+                release=release_status()
+                return self.send(200 if release['integrity_ok'] else 503,{'status':'ok' if release['integrity_ok'] else 'release_mismatch','mode':'extractive-transcript-build','release':release})
             if path in ('/','/index.html') or re.fullmatch(r'/library/[A-Za-z0-9_-]+',path):
                 return self.send(200,(ROOT/'static/index.html').read_text().replace('__BASE_PATH__',BASE_PATH),'text/html')
             if path in ('/app.js','/style.css'):

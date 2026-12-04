@@ -1,4 +1,4 @@
-name: Build checks
+name: Release checks
 on:
   push:
   pull_request:
@@ -18,3 +18,6 @@ jobs:
         run: python scripts/check_plan.py
       - name: Reproduce evidence alternative
         run: python scripts/compare_build.py
+
+      - name: Check full release with a fresh database
+        run: python scripts/check_local_release.py /tmp/checked-release-ci.json

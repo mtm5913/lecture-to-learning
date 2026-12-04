@@ -1,0 +1,15 @@
+name: lecture-to-learning-local
+services:
+  app:
+    build: .
+    ports:
+      - '127.0.0.1:8088:8080'
+    environment:
+      BASE_PATH: ''
+      LTL_DB: /data/lecture.sqlite3
+    volumes:
+      - local-data:/data
+    mem_limit: 192m
+    cpus: 0.25
+volumes:
+  local-data:

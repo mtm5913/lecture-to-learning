@@ -2,6 +2,12 @@
 
 Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
 
+## Group final presentation
+
+[Prepared Megan portfolio article](docs/GROUP-PROJECT-ARTICLE.md) · [Short live-demo guide and remaining tasks](docs/FINAL-DEMO.md).
+
+For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication, new personal integrated-version checks, outside human feedback and presentation remain pending.
+
 ## Checked release
 
 **Current combined release:** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06).

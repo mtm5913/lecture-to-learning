@@ -23,7 +23,10 @@ This provides useful, reviewable materials for the example and a bounded teacher
 - [20 Python tests](../evidence/workspace-unit-2026-12-07.txt): concise prepared points, qualifications, distinct concept questions, generic definition handling, changed-source hash guard, scoped state, edit/reference validation, publication withdrawal/review and existing permission/version tests.
 - [13 reader state checks](../evidence/workspace-reader-state-2026-12-07.txt): prior failed-load/invalid-ID regressions, question search, meaning-review distinction and hiding multiple lecture outputs until one is selected.
 - [53 local HTTP assertions](../evidence/workspace-local-2026-12-07.json): complete path plus multiple-lecture isolation, metadata-only chooser, editing permission/citation checks and renewed approval.
+- [53 hosted HTTPS assertions passed](../evidence/workspace-hosted-2026-12-07.json), with the new fingerprint. Pinned source: [`fbe6fba`](https://github.com/mtm5913/lecture-to-learning/commit/fbe6fba).
 - [Actual browser checks and one detected/fixed format-selection issue](../evidence/workspace-browser-2026-12-07.md).
 - [Prepared public example](../evidence/workspace-example-2026-12-07.json): seeded approvals are AI-labeled; no editing cookie retained.
 
 These are AI-executed checks. Megan’s reported problem is actual personal feedback; her retry of this redesign remains pending. Daniel’s existing evidence-desk contribution is preserved, with integration changes to selected-lecture navigation and reworded-meaning comparison. No new Daniel or outside-group review is fabricated. Earlier release/source/experiment records remain historical.
+
+Runtime fingerprint: `91dd7994859cc57c48853e64b1e0e3c6610722232cd8d8a4451765b95257be2a`. The release tag is [lecture-workspace-2026-12-07](https://github.com/mtm5913/lecture-to-learning/tree/lecture-workspace-2026-12-07).

@@ -1,5 +1,7 @@
 # Lecture to Learning: materials students can check against their source
 
+**Current version:** The lecture-focused workspace supersedes the exact-extract behavior described in this earlier draft. [Current workflow, prepared/local generation limits, actual feedback, example and checks](LECTURE-WORKSPACE.md). The live portfolio article is maintained separately.
+
 *By Megan McNeal · Group Content System · Prepared December 7, 2026*
 
 **Published portfolio article:** https://mtm5913.github.io/Career-Research/work/lecture-to-learning.html . The repository copy supports the shared record; submit the portfolio URL for Group Final.

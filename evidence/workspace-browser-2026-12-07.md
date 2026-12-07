@@ -10,3 +10,10 @@ Actor: AI-operated in-app browser, not a student/peer check. Local server port 8
 - Selected /private/tmp/teacher-lecture-selection.txt using the browser file chooser. The file name filled the title/origin, its synthetic text populated the form and permission remained unconfirmed. Selecting a file did not import it or replace the current lecture automatically.
 
 No new institutional authentication, PDF/audio processing, general-purpose AI summarizer or complete mobile/accessibility audit is claimed. The automated state/API checks separately exercise permissions, failed reloads, invalid citations, lecture isolation, revisions and edited-publication withdrawal/review.
+
+
+## Final hosted verification
+
+Opened https://lecture.megan373lab.xyz/ after deployment. Despite an existing workspace with an earlier F01 import, the page showed only the chooser; no transcript or drafts appeared before selection. Footer reported `lecture-workspace-2026-12-07`, verified runtime `91dd7994859c`.
+
+Opened the new source-scoped published psychology link in question mode. Observed ten distinct question headings, including “What is encoding?” and “What is interference in memory?”, with answer points and original citations closed separately. Switched to Study guide: five concise key points displayed, without the lecture greeting. Followed Compare with source: the same source was selected, 15 learning items and zero reference issues reported with the explicit qualification that meaning needs human review. Expanded the memory-accuracy question: concise answer preserved both qualifications, beside the full original p05 passage. Its label correctly required meaning comparison rather than exact text equality. This was an AI browser observation, not Megan’s new retry.

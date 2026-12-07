@@ -1,5 +1,7 @@
 # In-class Build walkthrough
 
+For the current Group Final, use the [short presentation guide](FINAL-DEMO.md) and [prepared portfolio article](GROUP-PROJECT-ARTICLE.md). The longer workflow below remains available for rehearsal.
+
 Present December 8 or 10; complete demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern, per the supplied checkpoint. This is a rehearsal script, not a record that the class presentation happened.
 
 1. Open https://lecture.megan373lab.xyz/ in the browser you will use in class. Say: “This is our working transcript-first slice. The source is synthetic. Audio transcription is still planned.”

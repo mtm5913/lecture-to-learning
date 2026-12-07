@@ -10,6 +10,7 @@ from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0,str(Path(__file__).parent))
 import core
+import rag,semantic
 from version import release_status
 
 ROOT=Path(__file__).parent
@@ -49,6 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             path=urlparse(self.path).path; q=parse_qs(urlparse(self.path).query)
+            if path=='/api/rag-status': return self.send(200,rag.status())
             if path=='/api/version': return self.send(200,release_status())
             if path=='/health':
                 release=release_status()
@@ -77,6 +79,7 @@ class Handler(BaseHTTPRequestHandler):
         except PermissionError as e: self.send(401,{'error':str(e)})
         except LookupError as e: self.send(404,{'error':str(e)})
         except ValueError as e: self.send(400,{'error':str(e)})
+        except RuntimeError as e: self.send(503,{'error':str(e)})
         except Exception: self.send(500,{'error':'Request failed. Retry or report this error.'})
 
     def do_POST(self):
@@ -103,6 +106,7 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='/api/import': return self.send(200,core.import_source(db,ws,data))
                 m=re.fullmatch(r'/api/sources/([A-Za-z0-9_-]+)/revise',path)
                 if m: return self.send(200,core.revise(db,ws,m[1],data))
+                if path=='/api/prepare-rag': return self.send(200,rag.prepare(db,ws,data))
                 if path=='/api/prepare': return self.send(200,core.make_draft(db,ws,data.get('source'),data.get('format')))
                 m=re.fullmatch(r'/api/drafts/([A-Za-z0-9_-]+)/edit',path)
                 if m: return self.send(200,core.edit_draft(db,ws,m[1],data))
@@ -111,15 +115,20 @@ class Handler(BaseHTTPRequestHandler):
                 if path=='/api/retrieve':
                     s=core.owned_source(db,ws,data.get('source'))
                     method=data.get('method','keyword')
-                    if method not in ('keyword','full'): raise ValueError('Unknown approach.')
+                    if method not in ('keyword','full','vector'): raise ValueError('Unknown approach.')
                     query=str(data.get('query','')).strip()
                     if len(query)>500: raise ValueError('Question too long.')
+                    if method=='vector':
+                        if not semantic.enabled():raise ValueError('Vector retrieval is not enabled.')
+                        if not 3<=len(query)<=500:raise ValueError('Enter a topic/question (3–500 characters).')
+                        return self.send(200,dict(semantic.retrieve(db,s,core.passages(db,s['id'],s['version']),query),method='vector',notice='Similarity identifies candidates, not verified support.'))
                     items=core.retrieve(core.passages(db,s['id'],s['version']),query,method)
                     return self.send(200,{'method':method,'passages':items,'notice':'Evidence candidates only. Inspect support; relevance is not verified.' if items else 'No matching evidence. Try another wording or inspect the full transcript.'})
             raise LookupError('Not found.')
         except PermissionError as e: self.send(401,{'error':str(e)})
         except LookupError as e: self.send(404,{'error':str(e)})
         except (ValueError,TypeError,KeyError) as e: self.send(400,{'error':str(e)})
+        except RuntimeError as e: self.send(503,{'error':str(e)})
         except Exception: self.send(500,{'error':'Request failed. Retry or report this error.'})
 
 if __name__=='__main__':

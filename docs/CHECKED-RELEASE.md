@@ -1,5 +1,7 @@
 # Checked release
 
+**Current December 7 vector update:** [Implemented vector RAG, current checks, source trace and limits](VECTOR-RAG.md). The prior release description below is historical. The published portfolio is maintained at https://mtm5913.github.io/Career-Research/portfolio.html#lecture-to-learning .
+
 **Current workspace update:** [Lecture selection, concise materials, teacher editing and actual checks](LECTURE-WORKSPACE.md). This section retains the earlier release evidence.
 
 **December 7 sample update:** The current demo uses a synthetic psychology lecture. [New source, example and executed checks](PSYCHOLOGY-DEMO.md). The integrated-release evidence below is retained as the earlier version.

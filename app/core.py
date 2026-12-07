@@ -6,6 +6,7 @@ import re
 import secrets
 import sqlite3
 import learning
+import semantic
 from datetime import datetime, timezone
 
 
@@ -33,6 +34,9 @@ def init(db):
     CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, workspace TEXT REFERENCES workspaces(id), kind TEXT NOT NULL,
       target TEXT NOT NULL, detail TEXT NOT NULL, created TEXT NOT NULL);
     ''')
+    db.execute('CREATE TABLE IF NOT EXISTS vector_chunks(source TEXT REFERENCES sources(id),version INTEGER,model TEXT,chunk_id TEXT,pid TEXT,start INTEGER,end INTEGER,text TEXT,hash TEXT,embedding TEXT,PRIMARY KEY(source,version,model,chunk_id))')
+    if 'metadata' not in {r[1] for r in db.execute('PRAGMA table_info(drafts)')}:
+        db.execute("ALTER TABLE drafts ADD COLUMN metadata TEXT NOT NULL DEFAULT '{}'")
     db.commit()
 
 
@@ -99,10 +103,13 @@ def import_source(db, ws, payload):
     timing = payload.get('timing','unverified')
     if timing not in ('illustrative','unverified','audio-verified'):
         raise ValueError('Invalid timing status.')
+    parts=split_passages(text)
+    vectors=semantic.prepare(parts) if semantic.enabled() else []
     with db:
         db.execute('INSERT INTO sources VALUES(?,?,?,?,?,?,?,?,?,?)',(sid,ws,title,permission,origin,timing,digest,1,text,now()))
-        for p in split_passages(text):
+        for p in parts:
             db.execute('INSERT INTO passages VALUES(?,?,?,?,?,?)',(sid,1,p['pid'],p['heading'],p['time_label'],p['text']))
+        if vectors:semantic.store(db,sid,1,vectors)
         event(db,ws,'import',sid,'source v1; permission attested, not independently verified')
     return {'id':sid,'version':1,'duplicate':False}
 
@@ -132,10 +139,15 @@ def revise(db, ws, sid, payload):
     if existing:
         raise ValueError('This text already belongs to another source.')
     chunks=split_passages(text); version=source['version']+1
+    vectors=semantic.prepare(chunks) if semantic.enabled() else []
     with db:
+        db.execute('BEGIN IMMEDIATE')
+        current=owned_source(db,ws,sid)
+        if current['version']!=source['version']:raise ValueError('Transcript changed. Reload before saving.')
         db.execute('UPDATE sources SET text=?,hash=?,version=? WHERE id=?',(text,digest,version,sid))
         for p in chunks:
             db.execute('INSERT INTO passages VALUES(?,?,?,?,?,?)',(sid,version,p['pid'],p['heading'],p['time_label'],p['text']))
+        if vectors:semantic.store(db,sid,version,vectors)
         db.execute("UPDATE drafts SET status='stale' WHERE source=?",(sid,))
         event(db,ws,'transcript_revision',sid,f'v{version}; all prior output withdrawn for renewed review')
     return {'id':sid,'version':version}
@@ -148,7 +160,7 @@ def make_draft(db,ws,sid,format_):
     content=learning.build(passages(db,sid,source['version']),format_)
     did=secrets.token_urlsafe(12)
     with db:
-        db.execute('INSERT INTO drafts VALUES(?,?,?,?,?,?,?)',(did,sid,source['version'],format_,json.dumps(content),'draft',now()))
+        db.execute('INSERT INTO drafts(id,source,version,format,content,status,created) VALUES(?,?,?,?,?,?,?)',(did,sid,source['version'],format_,json.dumps(content),'draft',now()))
         event(db,ws,'prepare',did,f'{format_}; local learning draft; inspect meaning and citations before approval')
     return {'id':did}
 
@@ -178,7 +190,8 @@ def edit_draft(db,ws,did,payload):
     with db:
         db.execute("UPDATE drafts SET status='superseded' WHERE source=? AND format=? AND status='approved'",(draft['source'],draft['format']))
         if draft['status']!='approved':db.execute("UPDATE drafts SET status='superseded' WHERE id=?",(did,))
-        db.execute('INSERT INTO drafts VALUES(?,?,?,?,?,?,?)',(new_id,draft['source'],draft['version'],draft['format'],json.dumps(clean),'draft',now()))
+        metadata=json.loads(draft['metadata']);metadata['teacher_edited']=True
+        db.execute('INSERT INTO drafts(id,source,version,format,content,status,created,metadata) VALUES(?,?,?,?,?,?,?,?)',(new_id,draft['source'],draft['version'],draft['format'],json.dumps(clean),'draft',now(),json.dumps(metadata)))
         event(db,ws,'edit_material',new_id,'Teacher-edited learning draft; previous publication withdrawn pending renewed review')
     return {'id':new_id,'status':'draft'}
 
@@ -231,7 +244,7 @@ def snapshot(db,ws,source=None):
     sources=[dict(r) for r in db.execute('SELECT * FROM sources WHERE workspace=? ORDER BY created DESC',(ws,))]
     drafts=[]
     for r in db.execute('SELECT d.*,s.title FROM drafts d JOIN sources s ON s.id=d.source WHERE s.workspace=? ORDER BY d.created DESC',(ws,)):
-        d=dict(r); d['content']=json.loads(d['content']);drafts.append(d)
+        d=dict(r); d['content']=json.loads(d['content']);d['metadata']=json.loads(d['metadata']);drafts.append(d)
     for s in sources: s['passages']=passages(db,s['id'],s['version'])
     events=[dict(r) for r in db.execute('SELECT kind,target,detail,created FROM events WHERE workspace=? ORDER BY id DESC LIMIT 100',(ws,))]
     if source:
@@ -248,7 +261,7 @@ def library(db,ws,source=None,version=None,query=''):
     if version: sql+=' AND d.version=?';args.append(int(version))
     results=[]
     for row in db.execute(sql+' ORDER BY d.created DESC',args):
-        d=dict(row);d['content']=json.loads(d['content']);
+        d=dict(row);d['content']=json.loads(d['content']);d['metadata']=json.loads(d['metadata']);
         if query and not any(set(tokens(query)) & set(tokens(c['text']+' '+c.get('question',''))) for c in d['content']): continue
         d['passages']=passages(db,d['source'],d['version']);results.append(d)
     return {'workspace':ws,'items':results,'gap':bool(query and not results)}

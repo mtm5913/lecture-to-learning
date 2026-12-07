@@ -1,0 +1,752 @@
+{
+  "executed_at_utc": "2026-12-07T23:47:16.579794+00:00",
+  "actor": "AI-executed release integration checks, not a human teammate",
+  "base_url": "https://lecture.megan373lab.xyz",
+  "release_id": "vector-rag-2026-12-07",
+  "expected_runtime_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+  "passed": 59,
+  "total": 59,
+  "failure": null,
+  "checks": [
+    {
+      "check": "same release and runtime fingerprint",
+      "passed": true,
+      "expected": {
+        "release_id": "vector-rag-2026-12-07",
+        "runtime_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+        "integrity_ok": true
+      },
+      "actual": {
+        "release_id": "vector-rag-2026-12-07",
+        "expected_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+        "runtime_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+        "integrity_ok": true,
+        "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+        "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+      }
+    },
+    {
+      "check": "healthy release",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "status": "ok"
+      },
+      "actual": {
+        "status": "ok",
+        "mode": "extractive-transcript-build",
+        "release": {
+          "release_id": "vector-rag-2026-12-07",
+          "expected_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+          "runtime_fingerprint": "e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d",
+          "integrity_ok": true,
+          "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+          "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+        }
+      }
+    },
+    {
+      "check": "public evidence asset /review.html",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2482
+      }
+    },
+    {
+      "check": "public evidence asset /reader-review.js",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/javascript"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/javascript; charset=utf-8",
+        "bytes": 6184
+      }
+    },
+    {
+      "check": "public evidence asset /reader-review.css",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/css"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/css; charset=utf-8",
+        "bytes": 2027
+      }
+    },
+    {
+      "check": "public evidence asset /reader-sample.json",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 6014
+      }
+    },
+    {
+      "check": "unlisted evidence asset is not served",
+      "passed": true,
+      "expected": {
+        "http": 404
+      },
+      "actual": {
+        "http": 404,
+        "response": {
+          "error": "Not found."
+        }
+      }
+    },
+    {
+      "check": "anonymous teacher state denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "permission must be attested",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Confirm permission before importing."
+        }
+      }
+    },
+    {
+      "check": "empty transcript rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "missing title rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "missing permission basis rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "oversized transcript rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Source exceeds this demo\u2019s size limit."
+        }
+      }
+    },
+    {
+      "check": "malformed JSON rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      }
+    },
+    {
+      "check": "non-JSON request rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Send JSON."
+        }
+      }
+    },
+    {
+      "check": "cross-origin write rejected",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Cross-origin changes are not allowed."
+        }
+      }
+    },
+    {
+      "check": "invalid imports did not write sources",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "permitted source imported",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "version": 1,
+        "duplicate": false
+      },
+      "actual": {
+        "id": "9Nnas1ycgdeSLgIF",
+        "version": 1,
+        "duplicate": false
+      }
+    },
+    {
+      "check": "repeat normalized import reused source",
+      "passed": true,
+      "expected": {
+        "same_source": true,
+        "duplicate": true
+      },
+      "actual": {
+        "id": "9Nnas1ycgdeSLgIF",
+        "version": 1,
+        "duplicate": true
+      }
+    },
+    {
+      "check": "one source and six passages",
+      "passed": true,
+      "expected": {
+        "sources": 1,
+        "passages": 6
+      },
+      "actual": {
+        "sources": 1,
+        "passages": 6
+      }
+    },
+    {
+      "check": "source hash matches imported text",
+      "passed": true,
+      "expected": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+      "actual": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c"
+    },
+    {
+      "check": "unknown output format rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Choose guide or questions."
+        }
+      }
+    },
+    {
+      "check": "draft hidden from reader",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "anonymous approval denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "review note required",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Choose approve/return and record a review note."
+        }
+      }
+    },
+    {
+      "check": "source inspection confirmation required",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Inspect each citation and confirm source support before approving."
+        }
+      }
+    },
+    {
+      "check": "returned draft remains private",
+      "passed": true,
+      "expected": {
+        "status": "returned",
+        "public_items": 0
+      },
+      "actual": {
+        "status": "returned",
+        "public_items": 0
+      }
+    },
+    {
+      "check": "teacher may approve own lecture draft",
+      "passed": true,
+      "expected": {
+        "status": "approved",
+        "public_items": 1
+      },
+      "actual": {
+        "status": "approved",
+        "public_items": 1
+      }
+    },
+    {
+      "check": "concise learning points retain existing source references",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        {
+          "citation": "p01",
+          "point_chars": 98,
+          "source_chars": 515
+        },
+        {
+          "citation": "p02",
+          "point_chars": 84,
+          "source_chars": 513
+        },
+        {
+          "citation": "p03",
+          "point_chars": 155,
+          "source_chars": 606
+        },
+        {
+          "citation": "p04",
+          "point_chars": 129,
+          "source_chars": 585
+        },
+        {
+          "citation": "p05",
+          "point_chars": 139,
+          "source_chars": 588
+        }
+      ]
+    },
+    {
+      "check": "negation and confidence qualification preserved",
+      "passed": true,
+      "expected": true,
+      "actual": "A vivid memory does not guarantee an accurate memory. Confidence alone is insufficient; this does not mean every confident memory is false."
+    },
+    {
+      "check": "source/version filters return approved record",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "other version excluded",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "invalid version filter rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "invalid literal for int() with base 10: 'banana'"
+        }
+      }
+    },
+    {
+      "check": "missing topic reports a gap",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "another workspace cannot revise source",
+      "passed": true,
+      "expected": {
+        "http": 404
+      },
+      "actual": {
+        "http": 404,
+        "response": {
+          "error": "Source not found in this workspace."
+        }
+      }
+    },
+    {
+      "check": "outdated edit version rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Transcript changed. Reload before saving."
+        }
+      }
+    },
+    {
+      "check": "source correction creates version two",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "source revision withdraws old publication",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "stale draft cannot be reapproved",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Source changed. Prepare a new draft from the current transcript."
+        }
+      }
+    },
+    {
+      "check": "new reviewed version published",
+      "passed": true,
+      "expected": {
+        "count": 1,
+        "version": 2
+      },
+      "actual": {
+        "count": 1,
+        "version": 2
+      }
+    },
+    {
+      "check": "guide and question set share approved-library endpoint",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "question prompts and source context supplied to evidence desk",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "psychology questions are distinct and topic specific",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        "What is encoding?",
+        "What is storage?",
+        "What is retrieval?",
+        "How can attention and meaningful connections help encoding?",
+        "What is proactive interference?",
+        "What is old interfering with new?",
+        "What is new interfering with old?",
+        "What is distributed practice?",
+        "How could you practice recall before checking your notes?",
+        "Does a vivid, confident memory necessarily mean it is accurate?"
+      ]
+    },
+    {
+      "check": "anonymous material edit denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "another workspace cannot edit materials",
+      "passed": true,
+      "expected": {
+        "http": 404
+      },
+      "actual": {
+        "http": 404,
+        "response": {
+          "error": "Draft not found."
+        }
+      }
+    },
+    {
+      "check": "material edit rejects unknown passage",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Choose an existing passage in this lecture version."
+        }
+      }
+    },
+    {
+      "check": "edited publication withdrawn until fresh review",
+      "passed": true,
+      "expected": {
+        "public_items": 1,
+        "status": "draft"
+      },
+      "actual": {
+        "public_items": 1,
+        "status": "draft"
+      }
+    },
+    {
+      "check": "superseded publication cannot be approved again",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Source changed. Prepare a new draft from the current transcript."
+        }
+      }
+    },
+    {
+      "check": "edited draft published after review",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "lecture chooser returns titles without transcript bodies",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "workspace": "X6-xZfw8z1CrGr-9MZVB7g",
+        "lectures": [
+          {
+            "id": "rIHQtfRtm16HKCeO",
+            "title": "Second lecture for isolation check",
+            "version": 1,
+            "created": "2026-12-07T23:47:12.463175+00:00"
+          },
+          {
+            "id": "9Nnas1ycgdeSLgIF",
+            "title": "P01 \u00b7 Psychology: Memory in Everyday Life",
+            "version": 2,
+            "created": "2026-12-07T23:47:07.419708+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "check": "selected lecture state excludes other lectures and their drafts",
+      "passed": true,
+      "expected": true,
+      "actual": {
+        "sources": [
+          "9Nnas1ycgdeSLgIF"
+        ],
+        "draft_sources": [
+          "9Nnas1ycgdeSLgIF"
+        ],
+        "other_in_history": false
+      }
+    },
+    {
+      "check": "anonymous lecture chooser denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "reported encoding correction keeps question and reads new answer",
+      "passed": true,
+      "expected": {
+        "question": "What is encoding?",
+        "answer": "Encoding gets information into a bowl."
+      },
+      "actual": [
+        {
+          "heading": "Encoding",
+          "text": "Encoding gets information into a bowl.",
+          "question": "What is encoding?",
+          "citation": "p01",
+          "kind": "learning-point",
+          "method": "definition-rule"
+        }
+      ]
+    },
+    {
+      "check": "coordinated storage and retrieval questions retained",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        "What is encoding?",
+        "What is storage?",
+        "What is retrieval?"
+      ]
+    },
+    {
+      "check": "incorrect test input remains a new private draft",
+      "passed": true,
+      "expected": {
+        "status": "draft",
+        "public_items": 0
+      },
+      "actual": {
+        "status": "draft",
+        "version": 3,
+        "public_items": 0
+      }
+    },
+    {
+      "check": "unchanged corrected transcript rebuild is deterministic",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "transcription correction bowl to memory retains question and corrected answer",
+      "passed": true,
+      "expected": {
+        "question": "What is encoding?",
+        "answer": "Getting information into memory.",
+        "citation": "p01"
+      },
+      "actual": {
+        "version": 4,
+        "encoding": [
+          {
+            "heading": "Encoding",
+            "text": "Getting information into memory.",
+            "citation": "p01",
+            "question": "What is encoding?",
+            "kind": "learning-point",
+            "method": "prepared-example"
+          }
+        ]
+      }
+    },
+    {
+      "check": "corrected materials contain no mistaken bowl answer",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        "Getting information into memory.",
+        "Keeping encoded information available over time.",
+        "Bringing stored information back when it is needed."
+      ]
+    },
+    {
+      "check": "audit records include import revision and approval",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        "approve",
+        "edit_material",
+        "import",
+        "prepare",
+        "return",
+        "transcript_revision"
+      ]
+    }
+  ],
+  "trace_before_revision": {
+    "library_url": "https://lecture.megan373lab.xyz/library/X6-xZfw8z1CrGr-9MZVB7g",
+    "source_id": "9Nnas1ycgdeSLgIF",
+    "source_version": 1,
+    "source_origin": "Repository fixture: fixtures/lecture-script.md (AI-authored synthetic text)",
+    "permission": "Project-authored synthetic fixture; public demonstration only; no teacher or student data.",
+    "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+    "citation": "p05",
+    "output_text": "A vivid memory does not guarantee an accurate memory. Confidence alone is insufficient; this does not mean every confident memory is false.",
+    "source_text": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event.",
+    "evidence_desk_url": "https://lecture.megan373lab.xyz/review.html?library=X6-xZfw8z1CrGr-9MZVB7g",
+    "timing_label": "03:00\u201303:45",
+    "timing_status": "illustrative",
+    "same_text": false
+  },
+  "limits": "Synthetic text only. No audio transcription, independent human verification, class presentation, load or full security audit."
+}

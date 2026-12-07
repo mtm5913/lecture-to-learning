@@ -2,15 +2,13 @@
 
 Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
 
-## Current lecture workspace
+## Current vector RAG release
 
-**Current runtime:** `definition-corrections-2026-12-07`. [Corrected-definition fix and retest evidence](docs/DEFINITION-CORRECTION.md). Questions such as encoding now remain after the reported transcript correction, with an answer derived from the new wording.
+**Current runtime:** `vector-rag-2026-12-07`. [Current research, source trace, alternatives, checks, stories and contributions](docs/VECTOR-RAG.md). [Choose one lecture](https://lecture.megan373lab.xyz/) · [Runtime identity](https://lecture.megan373lab.xyz/api/version) · [Reproducible setup](app/README.md) · [Browser-checked current questions](https://lecture.megan373lab.xyz/library/GmBKXIFIcEHJj88z5UYOxQ?source=RoT6-_wyL6iwDzHs&format=questions).
 
-**Workspace redesign:** `lecture-workspace-2026-12-07`.  [One-lecture workflow, useful materials, feedback and checks](docs/LECTURE-WORKSPACE.md).
+The teacher selects one permitted lecture. A real local embedding model indexes current-version passages; semantic search retrieves evidence for a learning topic. With explicit teacher consent, Groq drafts questions or guide points from that evidence. The teacher checks meaning/citations, edits and approves. Daniel’s integrated evidence desk compares approved output with its original source. Corrections reindex the transcript and withdraw outdated output. The local prepared/definition method remains a labeled baseline.
 
-[Choose your lecture](https://lecture.megan373lab.xyz/) · [Psychology study guide](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s) · [Practice questions](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s&format=questions) · [Compare meaning with source](https://lecture.megan373lab.xyz/review.html?library=si4M3AQcKGm7K14zdzXlRA&source=5iq8BzDngI84UV2s).
-
-In response to Megan’s personal usability feedback, the teacher now selects one lecture, adds a transcript deliberately, prepares separate key points/questions, and edits/reviews before publishing. Psychology has five concise points and ten distinct questions. Original passages are expandable evidence. Preparation is local and bounded (prepared psychology lesson pack/definition rules), not a general AI summarizer; institutional authentication and audio transcription remain unbuilt. [Executed checks and remaining human retry](docs/LECTURE-WORKSPACE.md#actual-checks).
+Earlier releases below are historical. The vector release adds actual learned embeddings and provider-generated drafts; it does not turn the earlier prepared pack into evidence of RAG. No recording/transcription or institutional authentication is claimed. Personal retest of the earlier definition fix is completed. Current checks passed: 33 Python, 13 component, 59 local + 59 hosted baseline, 7 actual vector-storage and 17 final hosted vector/provider checks, plus the browser source trace. Human retest of the new vector release and outside group review are pending.
 
 ## Previous psychology-sample release
 
@@ -27,6 +25,8 @@ The older F01 sample and its results remain historical evidence. The new psychol
 For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication is complete; new personal integrated-version checks, outside human feedback and presentation remain pending.
 
 ## Checked release
+
+**Current:** [Vector RAG checked release](docs/VECTOR-RAG.md), including actual current checks and setup. The older combined release below is preserved as history.
 
 **Previous combined release (before the psychology sample):** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06).
 

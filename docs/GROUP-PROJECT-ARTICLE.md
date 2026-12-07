@@ -1,5 +1,7 @@
 # Lecture to Learning: materials students can check against their source
 
+**Current December 7 vector update:** [Implemented vector RAG, current checks, source trace and limits](VECTOR-RAG.md). The prior release description below is historical. The published portfolio is maintained at https://mtm5913.github.io/Career-Research/portfolio.html#lecture-to-learning .
+
 **Current version:** The lecture-focused workspace supersedes the exact-extract behavior described in this earlier draft. [Current workflow, prepared/local generation limits, actual feedback, example and checks](LECTURE-WORKSPACE.md). The live portfolio article is maintained separately.
 
 *By Megan McNeal · Group Content System · Prepared December 7, 2026*

@@ -1,0 +1,575 @@
+{
+  "actor": "AI-run actual embedding/provider/HTTP checks; not Megan or Daniel personal retest",
+  "created_at_utc": "2026-12-07T23:37:46.396036+00:00",
+  "base": "https://lecture.megan373lab.xyz",
+  "passed": 6,
+  "total": 7,
+  "failure": "actual Groq draft created: {'error': 'The model citation or supporting quotation failed validation. Retry or use the local draft.'}",
+  "checks": [
+    {
+      "check": "vector and generator configured",
+      "passed": true,
+      "actual": {
+        "enabled": true,
+        "embedding_model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+        "dimensions": 384,
+        "generator_model": "openai/gpt-oss-20b",
+        "generator_configured": true
+      }
+    },
+    {
+      "check": "permitted source imported with embeddings",
+      "passed": true,
+      "actual": {
+        "id": "FbkLtUZwrcm2wFR4",
+        "version": 1,
+        "duplicate": false
+      }
+    },
+    {
+      "check": "repeat import reused",
+      "passed": true,
+      "actual": {
+        "id": "FbkLtUZwrcm2wFR4",
+        "version": 1,
+        "duplicate": true
+      }
+    },
+    {
+      "check": "paraphrased PIN retrieves interference first",
+      "passed": true,
+      "actual": {
+        "query": "Why does an old PIN keep coming to mind?",
+        "expected": [
+          "p03"
+        ],
+        "vector": [
+          {
+            "pid": "p03",
+            "score": 0.658283
+          },
+          {
+            "pid": "p06",
+            "score": 0.63277
+          },
+          {
+            "pid": "p01",
+            "score": 0.598115
+          }
+        ],
+        "keyword": [
+          {
+            "pid": "p06",
+            "score": 5.65968
+          },
+          {
+            "pid": "p05",
+            "score": 3.81238
+          },
+          {
+            "pid": "p03",
+            "score": 1.8473
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.658283
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.63277
+          },
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.598115
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.594495
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.542056
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.49076
+          }
+        ]
+      }
+    },
+    {
+      "check": "two unrelated topics return no thresholded vector evidence",
+      "passed": true,
+      "actual": [
+        {
+          "query": "How does photosynthesis work?",
+          "expected": [],
+          "vector": [],
+          "keyword": [],
+          "ranking": [
+            {
+              "pid": "p01",
+              "chunk_id": "p01-c01",
+              "score": 0.530616
+            },
+            {
+              "pid": "p02",
+              "chunk_id": "p02-c01",
+              "score": 0.508843
+            },
+            {
+              "pid": "p04",
+              "chunk_id": "p04-c01",
+              "score": 0.492417
+            },
+            {
+              "pid": "p05",
+              "chunk_id": "p05-c01",
+              "score": 0.44759
+            },
+            {
+              "pid": "p03",
+              "chunk_id": "p03-c01",
+              "score": 0.438536
+            },
+            {
+              "pid": "p06",
+              "chunk_id": "p06-c01",
+              "score": 0.437355
+            }
+          ]
+        },
+        {
+          "query": "What was Amazon\u2019s internal DEA target last week?",
+          "expected": [],
+          "vector": [],
+          "keyword": [
+            {
+              "pid": "p01",
+              "score": 2.25276
+            },
+            {
+              "pid": "p02",
+              "score": 1.33647
+            },
+            {
+              "pid": "p04",
+              "score": 1.33647
+            }
+          ],
+          "ranking": [
+            {
+              "pid": "p03",
+              "chunk_id": "p03-c01",
+              "score": 0.479875
+            },
+            {
+              "pid": "p01",
+              "chunk_id": "p01-c01",
+              "score": 0.438027
+            },
+            {
+              "pid": "p06",
+              "chunk_id": "p06-c01",
+              "score": 0.418527
+            },
+            {
+              "pid": "p04",
+              "chunk_id": "p04-c01",
+              "score": 0.401773
+            },
+            {
+              "pid": "p02",
+              "chunk_id": "p02-c01",
+              "score": 0.381111
+            },
+            {
+              "pid": "p05",
+              "chunk_id": "p05-c01",
+              "score": 0.356447
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "check": "external consent required",
+      "passed": true,
+      "actual": {
+        "error": "Allow sending selected permitted passages to Groq before drafting."
+      }
+    },
+    {
+      "check": "actual Groq draft created",
+      "passed": false,
+      "actual": {
+        "error": "The model citation or supporting quotation failed validation. Retry or use the local draft."
+      }
+    }
+  ],
+  "trace": {
+    "release": {
+      "release_id": "vector-rag-2026-12-07",
+      "expected_fingerprint": "d993dcf3337831f051af5d000b34cd82f1cbf9d438d0559f70f410c8e692035f",
+      "runtime_fingerprint": "d993dcf3337831f051af5d000b34cd82f1cbf9d438d0559f70f410c8e692035f",
+      "integrity_ok": true,
+      "python_requirement": "Python 3.11+; validated using Python 3.13",
+      "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+    },
+    "configuration": {
+      "enabled": true,
+      "embedding_model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+      "dimensions": 384,
+      "generator_model": "openai/gpt-oss-20b",
+      "generator_configured": true
+    },
+    "same_question_comparison": [
+      {
+        "query": "What is encoding?",
+        "expected": [
+          "p01"
+        ],
+        "vector": [
+          {
+            "pid": "p01",
+            "score": 0.727437
+          },
+          {
+            "pid": "p02",
+            "score": 0.668519
+          }
+        ],
+        "keyword": [
+          {
+            "pid": "p01",
+            "score": 1.8473
+          },
+          {
+            "pid": "p02",
+            "score": 1.8473
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.727437
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.668519
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.544717
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.539175
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.52796
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.520651
+          }
+        ]
+      },
+      {
+        "query": "Why does an old PIN keep coming to mind?",
+        "expected": [
+          "p03"
+        ],
+        "vector": [
+          {
+            "pid": "p03",
+            "score": 0.658283
+          },
+          {
+            "pid": "p06",
+            "score": 0.63277
+          },
+          {
+            "pid": "p01",
+            "score": 0.598115
+          }
+        ],
+        "keyword": [
+          {
+            "pid": "p06",
+            "score": 5.65968
+          },
+          {
+            "pid": "p05",
+            "score": 3.81238
+          },
+          {
+            "pid": "p03",
+            "score": 1.8473
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.658283
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.63277
+          },
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.598115
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.594495
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.542056
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.49076
+          }
+        ]
+      },
+      {
+        "query": "How can I make studying stick rather than cram?",
+        "expected": [
+          "p04",
+          "p06"
+        ],
+        "vector": [
+          {
+            "pid": "p06",
+            "score": 0.646777
+          },
+          {
+            "pid": "p04",
+            "score": 0.627331
+          }
+        ],
+        "keyword": [
+          {
+            "pid": "p02",
+            "score": 4.10006
+          },
+          {
+            "pid": "p04",
+            "score": 4.10006
+          },
+          {
+            "pid": "p03",
+            "score": 1.8473
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.646777
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.627331
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.555168
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.552724
+          },
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.529893
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.528788
+          }
+        ]
+      },
+      {
+        "query": "Does feeling certain prove recollection correct?",
+        "expected": [
+          "p05"
+        ],
+        "vector": [
+          {
+            "pid": "p05",
+            "score": 0.78132
+          },
+          {
+            "pid": "p06",
+            "score": 0.655781
+          },
+          {
+            "pid": "p02",
+            "score": 0.63566
+          }
+        ],
+        "keyword": [
+          {
+            "pid": "p05",
+            "score": 4.50553
+          },
+          {
+            "pid": "p06",
+            "score": 2.25276
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.78132
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.655781
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.63566
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.633016
+          },
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.615688
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.564554
+          }
+        ]
+      },
+      {
+        "query": "How does photosynthesis work?",
+        "expected": [],
+        "vector": [],
+        "keyword": [],
+        "ranking": [
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.530616
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.508843
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.492417
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.44759
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.438536
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.437355
+          }
+        ]
+      },
+      {
+        "query": "What was Amazon\u2019s internal DEA target last week?",
+        "expected": [],
+        "vector": [],
+        "keyword": [
+          {
+            "pid": "p01",
+            "score": 2.25276
+          },
+          {
+            "pid": "p02",
+            "score": 1.33647
+          },
+          {
+            "pid": "p04",
+            "score": 1.33647
+          }
+        ],
+        "ranking": [
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.479875
+          },
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 0.438027
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.418527
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 0.401773
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 0.381111
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 0.356447
+          }
+        ]
+      }
+    ]
+  }
+}

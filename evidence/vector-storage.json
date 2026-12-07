@@ -1,0 +1,35 @@
+{
+  "actor": "AI-run actual local ONNX model; no mock embeddings",
+  "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+  "passed": 7,
+  "checks": [
+    {
+      "check": "import persisted actual 384-dimensional normalized vector",
+      "passed": true
+    },
+    {
+      "check": "repeat import does not duplicate vector chunks",
+      "passed": true
+    },
+    {
+      "check": "vectors survive connection restart",
+      "passed": true
+    },
+    {
+      "check": "new and historical version vectors retained separately",
+      "passed": true
+    },
+    {
+      "check": "retrieval only uses corrected current-version passage",
+      "passed": true
+    },
+    {
+      "check": "only current model revision retrieved",
+      "passed": true
+    },
+    {
+      "check": "missing index rebuilt using actual model",
+      "passed": true
+    }
+  ]
+}

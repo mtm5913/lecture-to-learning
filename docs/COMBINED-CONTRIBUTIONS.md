@@ -39,3 +39,7 @@ The combined code is pinned at [`ab0fbe8`](https://github.com/mtm5913/lecture-to
 Megan should try the new Compare with source screen and Daniel should run the exact tagged version and check the teacher workflow. Record their actual observations and what they checked for each other. The offered outside-group review and class presentation still need real evidence. Do not convert AI checks into student or peer claims.
 
 This checkpoint processes a labeled synthetic written transcript. It does not listen to audio, transcribe speech, generate paraphrases, implement vector/graph retrieval, verify lecture truth or provide institutional identity/class access controls. Public read-only links are appropriate only for permitted non-sensitive demonstration material. A matching citation establishes preserved source wording, not factual correctness.
+
+## Vector RAG transition — December 7
+
+[Current release, actual checks and limitations](VECTOR-RAG.md). Megan requested the original vector direction be implemented and authorized her existing Groq service. Her lecture-selection/concept-question/correction feedback remains credited. Daniel’s original integrated evidence desk continues to review the generated output; no new personal Daniel retest is invented. AI implemented and tested the local ONNX embeddings, SQLite vector index, scoped retrieval, consent-gated Groq drafting, provenance and updated deployment/docs. New human vector retest/outside peer review remain pending. Earlier contribution/test counts above are dated history.

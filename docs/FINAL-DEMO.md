@@ -1,3 +1,24 @@
+# Current vector RAG presentation
+
+Use your portfolio project section to introduce the reader: a teacher preparing accurate, reviewable lecture questions, and students checking the evidence behind answers.
+
+1. Open [the teacher desk](https://lecture.megan373lab.xyz/). Select a lecture; deliberately import the permitted synthetic psychology example if needed. Explain that it is written synthetic text, not captured classroom audio.
+2. Choose Questions and Semantic search + AI draft. Enter “What is encoding?” or a paraphrased interference topic. Preview evidence, then explicitly permit Groq processing. Show one generated question and its original sentence/passage.
+3. Explain the division: local BGE embeddings retrieve current-version passages by meaning; Groq drafts text from that evidence; neither similarity nor a valid citation proves support. Teacher checks/edits/approves. Open the read-only student view and Daniel’s evidence desk.
+4. Show the [same-query comparison and actual checks](VECTOR-RAG.md). PIN wording retrieves p03 first with vectors; lexical search ranks it third. Studying still ranks recap before detailed practice. Two unrelated questions have no thresholded evidence; a medication request is declined as unsupported.
+5. Show the improvement: an unsupported model inference was caught in source review and withdrawn; sentence-ID quotations avoid the later noncontiguous-quote failure. Megan’s earlier intentional transcript test also led to a correction fix. The new vector check confirms encoding still appears with the corrected memory answer.
+6. Identify contributions honestly: Megan’s workflow/research/design direction and reported personal checks; Daniel’s integrated evidence desk/filters/comparisons/fixes; AI implementation/checking help. Do not claim a new personal or outside-peer vector retest before it happens.
+
+Use [current source/architecture/setup/evidence](VECTOR-RAG.md), linked from the shared README’s Checked release section. Submit your own direct portfolio project URL for Group Final. Group Improve uses the shared record plus your own contribution line. Keep the same portfolio URL while updating evidence.
+
+**Reader decision:** open the original passage behind an answer. Pause if the answer adds a detail the passage does not support, cites an outdated version, reverses interference direction, omits a qualification or presents an unsupported medical answer. Teachers can return/edit instead of publishing.
+
+**Unfinished:** recording/transcription, institutional sign-in/roster, broad independent evaluation, new human vector retry/outside peer feedback and class presentation. Real classroom data is outside this public synthetic demo’s scope.
+
+## Historical demo guide (earlier release)
+
+The instructions below explain earlier evidence only. Their statements that vector RAG is absent apply to that earlier release, not the current system.
+
 # Group final: presentation and remaining work
 
 **Updated workflow:** Open the teacher desk, select one lecture (or Add a lecture), then choose Study guide or Questions and prepare/review that format. The psychology example is optional under Add a lecture → Try an example instead. Questions/points are editable; original evidence is expandable. [Current behavior and sample links](LECTURE-WORKSPACE.md). Earlier exact-extract demo instructions below describe a prior release.

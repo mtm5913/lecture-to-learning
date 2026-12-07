@@ -1,0 +1,21 @@
+✔ live library loads anonymously with same-origin evidence (4.973083ms)
+✔ failed reload and Apply filters cannot revive old material; recovery works (1.449208ms)
+✔ malformed response after assignment also clears record and disables filters (0.798875ms)
+✔ question prompts render separately and participate in search (0.931834ms)
+✔ malformed ID shows error without snapshot: ?library=bad%21 (0.607917ms)
+✔ malformed ID shows error without snapshot: ?library= (0.500708ms)
+✔ missing mode is not a silent snapshot (0.606833ms)
+✔ snapshot requires explicit mode and is labeled as historical (0.611875ms)
+✔ unknown live library does not fall back to snapshot (0.552959ms)
+✔ missing duplicate and mismatched passages are flagged (0.7485ms)
+✔ source and version filters exclude other published records (0.670958ms)
+✔ reworded points require meaning review rather than exact-wording equality (0.547959ms)
+✔ multiple lectures stay hidden until one lecture is selected (0.905208ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.066375

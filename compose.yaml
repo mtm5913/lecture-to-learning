@@ -5,13 +5,16 @@ services:
     restart: unless-stopped
     environment:
       BASE_PATH: ''
+      GROQ_API_KEY_FILE: /run/secrets/groq_key
       LTL_DB: /data/lecture.sqlite3
+    secrets:
+      - groq_key
     volumes:
       - lecture-data:/data
     networks:
       - hosting-web
-    mem_limit: 192m
-    cpus: 0.25
+    mem_limit: 384m
+    cpus: 0.75
     pids_limit: 64
     read_only: true
     tmpfs:
@@ -34,3 +37,7 @@ networks:
     external: true
 volumes:
   lecture-data:
+
+secrets:
+  groq_key:
+    file: ./secrets/groq_key

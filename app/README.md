@@ -1,3 +1,48 @@
+# Run the current vector RAG release
+
+Use Python **3.13**. Clone tag `vector-rag-2026-12-07` for the exact release. The local baseline still runs without dependencies or a model key; vector drafting requires the setup below.
+
+```sh
+git clone --branch vector-rag-2026-12-07 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
+cd lecture-to-learning
+python3.13 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python scripts/download_embedding_model.py /tmp/lecture-embedding-model
+```
+
+The downloader fetches five pinned ONNX/tokenizer assets (~67 MB weights), verifies every SHA-256, and executes no remote repository code. Runtime inference is local/offline. Direct and transitive package versions from the checked Python 3.13 environment are pinned in requirements.txt. Platform-specific wheel artifacts are not hash-locked.
+
+Supply your own existing Groq key using a protected file outside the repository, for example `/private/path/groq_key`. Do not paste it into committed files or command history. Launch:
+
+```sh
+LTL_VECTOR_ENABLED=1 LTL_EMBED_MODEL_PATH=/tmp/lecture-embedding-model GROQ_API_KEY_FILE=/private/path/groq_key LTL_DB=/tmp/lecture-vector.sqlite3 PORT=8088 python app/server.py
+```
+
+Open http://localhost:8088. Import a permitted transcript, choose **Semantic search + AI draft**, enter a topic, preview evidence, then explicitly allow selected passages to be sent to Groq. Inspect every answer and citation before approval. Without a configured key, choose **Local baseline**; this does not use vector RAG. No audio recording is implemented.
+
+```sh
+python -m unittest discover -s tests -v
+node --test tests/reader_state.test.cjs
+python scripts/check_local_release.py /tmp/local-baseline-check.json
+LTL_EMBED_MODEL_PATH=/tmp/lecture-embedding-model python scripts/check_vector_storage.py /tmp/vector-storage-check.json
+python scripts/check_vector.py http://localhost:8088 /tmp/vector-check.json
+```
+
+The last command performs real provider calls and writes synthetic test records. It is distinct from unit tests that mock the provider. On macOS with a missing CA configuration, use the system trust bundle `SSL_CERT_FILE=/etc/ssl/cert.pem`; never disable TLS verification.
+
+## Hosted setup and stored data
+
+[Live group app](https://lecture.megan373lab.xyz/) · [Exact runtime identity](https://lecture.megan373lab.xyz/api/version) · [Evidence and limits](../docs/VECTOR-RAG.md).
+
+`compose.yaml` uses the existing HTTPS proxy/network and persistent SQLite volume. Only the group container is rebuilt. Place the authorized existing key in `secrets/groq_key` (directory mode 0700, file readable by container UID10001); Compose mounts it at `/run/secrets/groq_key`. Secret files are excluded from Git and Docker build context. Docker installs pinned packages, downloads/verifies the pinned model during build, and runs unprivileged/read-only with 384 MiB/0.75 CPU and one inference thread. Do not recreate unrelated services or delete the volume.
+
+SQLite stores workspace capability hashes, source text/hash/permission/origin/version, preserved paragraphs, versioned model-specific vector chunks, drafts and generation trace metadata, approval state and review events. Teacher mutations need the workspace’s HttpOnly SameSite cookie. Generating externally additionally needs explicit per-draft consent. Only approved current-version output is public; a teacher may approve their own lecture. This is a demo capability model, not institutional account security. Do not upload confidential student/teacher data.
+
+## Historical setup (before vector RAG)
+
+The following is retained to explain earlier release evidence; its no-dependency/no-vector statements apply to those old tags, not the current release.
+
 # Run Lecture to Learning
 
 Python 3.11+ standard library only. No model API key or package install is required.

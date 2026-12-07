@@ -14,7 +14,7 @@ A teacher needs useful lecture questions with evidence they can inspect before s
 
 **Implemented release:** `vector-rag-2026-12-07`; runtime fingerprint `e9af8f2ad811f80fce784218388961408195f1b814e8070a5cead7ca0d053f9d`. Earlier releases used a prepared psychology lesson pack/definition rules; those were not vector RAG. This release closes that gap rather than relabeling the earlier work.
 
-[Teacher workspace](https://lecture.megan373lab.xyz/) · [Runtime identity](https://lecture.megan373lab.xyz/api/version) · [Final hosted vector checks](../evidence/vector-final-hosted.json) · [Storage checks](../evidence/vector-storage.json) · [Setup](../app/README.md).
+[Teacher workspace](https://lecture.megan373lab.xyz/) · [Runtime identity](https://lecture.megan373lab.xyz/api/version) · [Final hosted vector checks](../evidence/vector-final-hosted.json) · [Storage checks](../evidence/vector-storage.json) · [Setup](../app/README.md) · [Publication, clean-checkout and CI receipt](../evidence/vector-publication.md).
 
 ## Permitted original source and trace
 

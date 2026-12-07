@@ -12,7 +12,7 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 - **[36 hosted assertions](evidence/checked-release-hosted.json)** · [36 fresh-checkout assertions](evidence/checked-release-clean-checkout.json) · [13 unit tests](evidence/checked-release-unit.txt) · [Browser and availability retest](evidence/checked-release-browser.md)
 - **[Each member’s Canvas entry](CHECKED-RELEASE-SUBMISSION.md)** · [Class-demo steps](docs/demo-script.md)
 
-**Changed / checked / next:** Added a verifiable runtime fingerprint and pinned release; repeated the integrated path and invalid-input cases from an empty local database, a fresh GitHub clone and public HTTPS. Megan reported a page-load failure; AI retested successfully in Chrome after its stale DNS entry was cleared. Each member’s completed teammate walkthrough and the class presentation still need actual human evidence. [Contribution/status table](docs/CHECKED-RELEASE.md#actual-member-contributions-and-cross-checks).
+**Changed / checked / next:** Added a verifiable runtime fingerprint and pinned release; repeated the integrated path and invalid-input cases from an empty local database, a fresh GitHub clone and public HTTPS. Megan’s [December 6 personal walkthrough](evidence/megan-walkthrough-2026-12-06.md) confirmed import, deduplication, exact source wording, approval, reader citations and missing-title validation. She identified that paraphrasing cannot be evaluated because it is unimplemented. Daniel’s personal teammate check, external review and the class presentation still need evidence. [Contribution/status table](docs/CHECKED-RELEASE.md#actual-member-contributions-and-cross-checks).
 
 **Scope:** Working synthetic-transcript → exact cited material → teacher review → published library. Audio transcription and other unfinished Plan features remain clearly unbuilt. Existing Build evidence below remains valid and is reused. **Due:** December 11, 2026, 11:59 p.m. Eastern; present December 8 or 10, with demo complete by December 10, 2:20 p.m. Eastern.
 
@@ -35,13 +35,13 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 
 **Contribution trace:** Megan designed the lecture workflow and directed this Build; Daniel supplied the library/version/mobile-review design from his original proposal. [Full contribution record and remaining work](docs/BUILD.md#who-contributed). Neither person is credited with tests they have not actually run.
 
-**Changed / checked / next:** Built and hosted the persistent source-to-review/library path; ten workflow tests, eighteen live HTTP assertions and a real browser walkthrough passed; both members now need to rehearse, record their own observations, get real peer feedback and present in class. [Build submission text](BUILD-SUBMISSION.md).
+**Changed / checked / next:** Built and hosted the persistent source-to-review/library path; ten workflow tests, eighteen live HTTP assertions and a real browser walkthrough passed; Megan has now recorded a personal walkthrough; Daniel’s personal check, real peer feedback and the class presentation remain pending. [Build submission text](BUILD-SUBMISSION.md).
 
-### Personal checks and class evidence — pending
+### Personal checks and class evidence
 
 | Person/event | Actual observation and evidence |
 |---|---|
-| Megan’s own walkthrough | Pending; AI checks above are separate |
+| Megan’s own walkthrough | [Completed bounded walkthrough, December 6](evidence/megan-walkthrough-2026-12-06.md); user-reported results and paraphrasing gap recorded; automated checks remain separate |
 | Daniel’s integrated-system review | Pending; earlier design contribution linked above |
 | Real peer feedback / decision / retest | Pending; use the existing peer-feedback record below |
 | In-class presentation (December 8 or 10) | Pending; add actual date, presenters and feedback after presentation |

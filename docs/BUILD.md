@@ -53,7 +53,7 @@ For example, fixture p05 says timestamps help locate audio but do not guarantee 
 
 | Member / assistance | Actual contribution supported by record | Evidence | Still needed |
 |---|---|---|---|
-| Megan | Defined the lecture-to-learning workflow, supplied earlier RAG research, clarified teacher approval, directed the combined design, and authorized the synthetic Build path | [Research notes](research-notes.md), [combined decision](combined-decision.md), this chat’s Build request | Personally run and explain the demo; record own review observations |
+| Megan | Defined the lecture-to-learning workflow, supplied earlier RAG research, clarified teacher approval, directed the combined design, and authorized the synthetic Build path | [Research notes](research-notes.md), [combined decision](combined-decision.md), this chat’s Build request | [Personal walkthrough recorded December 6](../evidence/megan-walkthrough-2026-12-06.md); paraphrasing gap identified; class explanation remains to be observed |
 | Daniel | Designed the original searchable learning library, source/version filters, mobile citation checks and source-change review; proposed PostgreSQL/pgvector | [Original proposal](https://github.com/dan38-cmyk/Group-Content-System/blob/de003bb/RESEARCH.md), [contribution record](https://github.com/dan38-cmyk/Group-Content-System/blob/de003bb/LEARNING.md), README team confirmation | Review/test the working integrated library and record actual observations; no new implementation/testing by Daniel is claimed |
 | AI assistance | Wrote this implementation, tests, deployment configuration and evidence; executed the recorded tests/browser checks | [Application](../app), [tests](../tests), [check records](../evidence) | Does not substitute for either learner’s understanding or peer feedback |
 
@@ -61,6 +61,6 @@ The pieces now integrate the lecture passage workflow with the approved searchab
 
 ## Changed / checked / next
 
-**Changed:** Added and hosted a persistent transcript-to-guide/review/library path. **Checked:** Ten workflow tests, eighteen live HTTP assertions, the hosted browser path and the full-context/keyword experiment. **Next:** Both members rehearse and record personal checks; obtain real peer feedback and respond with changes/retests where warranted; present December 8 or 10. Keep all results in this shared record.
+**Changed:** Added and hosted a persistent transcript-to-guide/review/library path. **Checked:** Ten workflow tests, eighteen live HTTP assertions, the hosted browser path and the full-context/keyword experiment. **Personal check:** [Megan’s walkthrough](../evidence/megan-walkthrough-2026-12-06.md) is recorded. **Next:** Daniel records his own check; both members rehearse; obtain real peer feedback and respond with changes/retests where warranted; present December 8 or 10. Keep all results in this shared record.
 
 [Canvas Build submission notes](../BUILD-SUBMISSION.md). Presentation and Canvas submission remain human actions, not completed by this record.

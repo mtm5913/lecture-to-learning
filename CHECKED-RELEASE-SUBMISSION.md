@@ -6,7 +6,7 @@ Each member submits the same direct shared-record link with their own accurate c
 
 **Shared Checked release:** https://github.com/mtm5913/lecture-to-learning#checked-release
 
-**My contribution:** I designed the lecture-to-learning workflow and directed the AI-assisted implementation and reproducible release. I also checked availability and reported a page-load failure, which was diagnosed and retested in Chrome. The shared record links the tagged version, setup, source trace, repeat/invalid-input results, stored-data and permission rules; the automated checks were performed by AI, and my full successful walkthrough remains to be recorded.
+**My contribution:** I designed the lecture-to-learning workflow and directed its AI-assisted implementation. I personally checked source permission/provenance, import and repeat-import handling, cited guide wording, teacher-role approval, citations in the published library and missing-title validation. I found that the current guide uses exact extracts, so paraphrasing accuracy cannot be evaluated yet. [My actual walkthrough](https://github.com/mtm5913/lecture-to-learning/blob/main/evidence/megan-walkthrough-2026-12-06.md). The shared record separately identifies the AI-run automated checks and unfinished work.
 
 ## Daniel — review before using
 
@@ -16,4 +16,4 @@ Each member submits the same direct shared-record link with their own accurate c
 
 ## What remains
 
-These entries disclose the current evidence. Each person should run the demo/tag, add one actual check of the teammate’s part and its result, and then replace the pending sentence with that observation. Present December 8 or 10; complete the demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern. No Canvas submission or class presentation is claimed complete.
+These entries disclose the current evidence. Megan’s personal walkthrough is now recorded. Daniel should add his actual check of the integrated workflow and its result; both members should keep claims limited to what they performed. Outside peer feedback, integration/fix retries and class presentation remain pending. Present December 8 or 10; complete the demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern. No Canvas submission or class presentation is claimed complete.

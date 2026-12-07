@@ -6,7 +6,7 @@ Each person submits the same direct Build link plus their own contribution. Chec
 
 **Shared team Build:** https://github.com/mtm5913/lecture-to-learning#build
 
-**My contribution:** I designed the lecture-to-learning workflow and directed the AI-assisted Build that imports a permitted synthetic transcript, prepares cited learning materials, supports teacher review and publishes approved versions to a searchable library. The Build record links the working demo, source manifest, actual alternative experiment and AI-executed checks; my independent walkthrough and class presentation are still to be recorded.
+**My contribution:** I designed the lecture-to-learning workflow and directed the AI-assisted Build that imports a permitted synthetic transcript, prepares cited learning materials, supports teacher review and publishes approved versions to a searchable library. The Build record links the working demo, source manifest, actual alternative experiment and AI-executed checks; my [personal walkthrough](https://github.com/mtm5913/lecture-to-learning/blob/main/evidence/megan-walkthrough-2026-12-06.md) is now recorded, including successful repeat-import/citation/publication checks and the missing-paraphrasing limitation; the class presentation remains pending.
 
 ## Daniel — review before using
 

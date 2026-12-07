@@ -5,6 +5,7 @@ import math
 import re
 import secrets
 import sqlite3
+import learning
 from datetime import datetime, timezone
 
 
@@ -144,15 +145,11 @@ def make_draft(db,ws,sid,format_):
     source=owned_source(db,ws,sid)
     if format_ not in ('guide','questions'):
         raise ValueError('Choose guide or questions.')
-    content=[]
-    for p in passages(db,sid,source['version']):
-        title = p['heading']
-        content.append({'heading': title, 'text': p['text'], 'citation':p['pid'],
-                        'question': 'Explain this passage in your own words and identify its main condition or limitation.' if format_=='questions' else ''})
+    content=learning.build(passages(db,sid,source['version']),format_)
     did=secrets.token_urlsafe(12)
     with db:
         db.execute('INSERT INTO drafts VALUES(?,?,?,?,?,?,?)',(did,sid,source['version'],format_,json.dumps(content),'draft',now()))
-        event(db,ws,'prepare',did,f'{format_}; exact paragraph extracts, no language-model generation')
+        event(db,ws,'prepare',did,f'{format_}; local learning draft; inspect meaning and citations before approval')
     return {'id':did}
 
 
@@ -163,10 +160,35 @@ def draft_row(db,ws,did):
     return dict(row)
 
 
+def edit_draft(db,ws,did,payload):
+    draft=draft_row(db,ws,did)
+    if draft['version']!=draft['current_version'] or draft['status'] in ('stale','superseded'):
+        raise ValueError('Source changed. Prepare a new draft before editing.')
+    rows=payload.get('content')
+    if not isinstance(rows,list) or not 1<=len(rows)<=40:raise ValueError('Provide 1–40 learning items.')
+    allowed={p['pid'] for p in passages(db,draft['source'],draft['version'])};clean=[]
+    for row in rows:
+        if not isinstance(row,dict):raise ValueError('Invalid learning item.')
+        h=str(row.get('heading','')).strip();t=str(row.get('text','')).strip();q=str(row.get('question','')).strip();c=str(row.get('citation',''))
+        if not h or not t or len(h)>200 or len(t)>4000 or len(q)>500:raise ValueError('Each item needs a short heading and answer/key point within the size limits.')
+        if c not in allowed:raise ValueError('Choose an existing passage in this lecture version.')
+        if draft['format']=='questions' and not q:raise ValueError('Each question needs question text.')
+        clean.append({'heading':h,'text':t,'question':q if draft['format']=='questions' else '', 'citation':c,'kind':'learning-point','method':'teacher-edited'})
+    new_id=secrets.token_urlsafe(12)
+    with db:
+        db.execute("UPDATE drafts SET status='superseded' WHERE source=? AND format=? AND status='approved'",(draft['source'],draft['format']))
+        if draft['status']!='approved':db.execute("UPDATE drafts SET status='superseded' WHERE id=?",(did,))
+        db.execute('INSERT INTO drafts VALUES(?,?,?,?,?,?,?)',(new_id,draft['source'],draft['version'],draft['format'],json.dumps(clean),'draft',now()))
+        event(db,ws,'edit_material',new_id,'Teacher-edited learning draft; previous publication withdrawn pending renewed review')
+    return {'id':new_id,'status':'draft'}
+
+
 def review(db,ws,did,payload):
     draft=draft_row(db,ws,did)
-    if draft['version']!=draft['current_version'] or draft['status']=='stale':
+    if draft['version']!=draft['current_version'] or draft['status'] in ('stale','superseded'):
         raise ValueError('Source changed. Prepare a new draft from the current transcript.')
+    if not json.loads(draft['content']):
+        raise ValueError('Add at least one source-linked question or key point before review.')
     action=payload.get('action'); note=str(payload.get('note','')).strip()
     if action not in ('approve','return') or not note:
         raise ValueError('Choose approve/return and record a review note.')
@@ -201,13 +223,22 @@ def retrieve(items,query,method='keyword',limit=3):
     return sorted(scores,key=lambda p:(-p['score'],p['pid']))[:limit]
 
 
-def snapshot(db,ws):
+def lecture_index(db,ws):
+    return {'workspace':ws,'lectures':[dict(r) for r in db.execute('SELECT id,title,version,created FROM sources WHERE workspace=? ORDER BY created DESC',(ws,))]}
+
+
+def snapshot(db,ws,source=None):
     sources=[dict(r) for r in db.execute('SELECT * FROM sources WHERE workspace=? ORDER BY created DESC',(ws,))]
     drafts=[]
     for r in db.execute('SELECT d.*,s.title FROM drafts d JOIN sources s ON s.id=d.source WHERE s.workspace=? ORDER BY d.created DESC',(ws,)):
         d=dict(r); d['content']=json.loads(d['content']);drafts.append(d)
     for s in sources: s['passages']=passages(db,s['id'],s['version'])
-    return {'workspace':ws,'sources':sources,'drafts':drafts,'events':[dict(r) for r in db.execute('SELECT kind,target,detail,created FROM events WHERE workspace=? ORDER BY id DESC LIMIT 40',(ws,))]}
+    events=[dict(r) for r in db.execute('SELECT kind,target,detail,created FROM events WHERE workspace=? ORDER BY id DESC LIMIT 100',(ws,))]
+    if source:
+        owned_source(db,ws,source)
+        sources=[s for s in sources if s['id']==source];drafts=[d for d in drafts if d['source']==source]
+        targets={source}|{d['id'] for d in drafts};events=[e for e in events if e['target'] in targets]
+    return {'workspace':ws,'sources':sources,'drafts':drafts,'events':events}
 
 
 def library(db,ws,source=None,version=None,query=''):
@@ -218,6 +249,6 @@ def library(db,ws,source=None,version=None,query=''):
     results=[]
     for row in db.execute(sql+' ORDER BY d.created DESC',args):
         d=dict(row);d['content']=json.loads(d['content']);
-        if query and not any(set(tokens(query)) & set(tokens(c['text'])) for c in d['content']): continue
+        if query and not any(set(tokens(query)) & set(tokens(c['text']+' '+c.get('question',''))) for c in d['content']): continue
         d['passages']=passages(db,d['source'],d['version']);results.append(d)
     return {'workspace':ws,'items':results,'gap':bool(query and not results)}

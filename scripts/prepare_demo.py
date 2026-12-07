@@ -20,13 +20,13 @@ f={'title':'P01 · Psychology: Memory in Everyday Life','origin':'Repository fix
 s=request('/api/import',f)
 for kind in ['guide','questions']:
  d=request('/api/prepare',{'source':s['id'],'format':kind})
- request('/api/drafts/'+d['id']+'/review',{'action':'approve','checked':True,'note':'AI-prepared synthetic viewing example: exact extracts/citations inspected; not Megan, Daniel or independent human approval.'})
+ request('/api/drafts/'+d['id']+'/review',{'action':'approve','checked':True,'note':'AI-prepared synthetic viewing example: learning points and question answers compared against citations; not Megan, Daniel or independent human approval.'})
 lib=request('/api/library/'+ws)
 assert len(lib['items'])==2
 for item in lib['items']:
  passages={p['pid']:p['text'] for p in item['passages']}
- assert len(item['content'])==6 and all(c['text']==passages[c['citation']] for c in item['content'])
-receipt={'actor':'AI-prepared public synthetic example; not a human teammate check','source_id':'P01','source_hash':manifest['imported_body_sha256'],'library_url':base+'/library/'+ws,'evidence_desk_url':base+'/review.html?library='+ws,'public_api':base+'/api/library/'+ws,'formats':['guide','questions'],'source_trace':'p05: vivid memory does not guarantee accurate memory','created_at_utc':datetime.now(timezone.utc).isoformat(),'teacher_cookie_saved':False}
+ assert item['content'] and all(c['citation'] in passages and c['text'] for c in item['content'])
+receipt={'actor':'AI-prepared public synthetic example; not a human teammate check','source_id':'P01','stored_source_id':s['id'],'source_hash':manifest['imported_body_sha256'],'library_url':base+'/library/'+ws,'evidence_desk_url':base+'/review.html?library='+ws,'public_api':base+'/api/library/'+ws,'formats':['guide','questions'],'source_trace':'p05: vivid memory does not guarantee accurate memory','created_at_utc':datetime.now(timezone.utc).isoformat(),'teacher_cookie_saved':False}
 Path(a.receipt).write_text(json.dumps(receipt,indent=2)+'\n')
 if a.snapshot:
  lib['items']=[i for i in lib['items'] if i['format']=='guide']

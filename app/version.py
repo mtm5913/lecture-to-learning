@@ -20,4 +20,4 @@ def release_status():
     fingerprint=hashlib.sha256(json.dumps(actual,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     return {'release_id':manifest['release_id'],'expected_fingerprint':manifest['runtime_fingerprint'],
             'runtime_fingerprint':fingerprint,'integrity_ok':actual==manifest['files'] and fingerprint==manifest['runtime_fingerprint'],
-            'python_requirement':manifest['python_requirement'],'mode':'extractive-transcript; no speech-to-text or model generation'}
+            'python_requirement':manifest['python_requirement'],'mode':'local learning drafts with teacher editing; no speech-to-text or external model'}

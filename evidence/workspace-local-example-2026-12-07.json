@@ -1,0 +1,15 @@
+{
+  "actor": "AI-prepared public synthetic example; not a human teammate check",
+  "source_id": "P01",
+  "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+  "library_url": "http://127.0.0.1:8094/library/BBDJidELtKnzTukMVGzW0Q",
+  "evidence_desk_url": "http://127.0.0.1:8094/review.html?library=BBDJidELtKnzTukMVGzW0Q",
+  "public_api": "http://127.0.0.1:8094/api/library/BBDJidELtKnzTukMVGzW0Q",
+  "formats": [
+    "guide",
+    "questions"
+  ],
+  "source_trace": "p05: vivid memory does not guarantee accurate memory",
+  "created_at_utc": "2026-12-07T18:41:37.062867+00:00",
+  "teacher_cookie_saved": false
+}

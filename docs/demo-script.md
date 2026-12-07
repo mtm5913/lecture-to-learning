@@ -1,5 +1,7 @@
 # In-class Build walkthrough
 
+**Updated workflow:** Open the teacher desk, select one lecture (or Add a lecture), then choose Study guide or Questions and prepare/review that format. The psychology example is optional under Add a lecture → Try an example instead. Questions/points are editable; original evidence is expandable. [Current behavior and sample links](LECTURE-WORKSPACE.md). Earlier exact-extract demo instructions below describe a prior release.
+
 For the current Group Final, use the [short presentation guide](FINAL-DEMO.md) and [prepared portfolio article](GROUP-PROJECT-ARTICLE.md). The longer workflow below remains available for rehearsal.
 
 Present December 8 or 10; complete demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern, per the supplied checkpoint. This is a rehearsal script, not a record that the class presentation happened.

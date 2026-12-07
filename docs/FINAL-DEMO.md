@@ -1,5 +1,7 @@
 # Group final: presentation and remaining work
 
+**Updated workflow:** Open the teacher desk, select one lecture (or Add a lecture), then choose Study guide or Questions and prepare/review that format. The psychology example is optional under Add a lecture → Try an example instead. Questions/points are editable; original evidence is expandable. [Current behavior and sample links](LECTURE-WORKSPACE.md). Earlier exact-extract demo instructions below describe a prior release.
+
 Prepared December 7, 2026. This is a rehearsal guide, not evidence that anyone presented or completed the pending checks.
 
 ## Submission and schedule

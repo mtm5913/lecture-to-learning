@@ -1,0 +1,25 @@
+test_current_runtime_matches_tracked_manifest (test_release.RuntimeVersion.test_current_runtime_matches_tracked_manifest) ... ok
+test_missing_manifest_not_claimed_as_checked (test_release.RuntimeVersion.test_missing_manifest_not_claimed_as_checked) ... ok
+test_modified_runtime_is_detected (test_release.RuntimeVersion.test_modified_runtime_is_detected) ... ok
+test_changed_evidence_does_not_reuse_prepared_example_answers (test_workflow.Workflow.test_changed_evidence_does_not_reuse_prepared_example_answers) ... ok
+test_concise_learning_points_keep_citations_and_qualifications (test_workflow.Workflow.test_concise_learning_points_keep_citations_and_qualifications) ... ok
+test_concurrent_revision_rejected (test_workflow.Workflow.test_concurrent_revision_rejected) ... ok
+test_draft_and_return_are_hidden (test_workflow.Workflow.test_draft_and_return_are_hidden) ... ok
+test_edit_rejects_invalid_citations_and_other_workspace (test_workflow.Workflow.test_edit_rejects_invalid_citations_and_other_workspace) ... ok
+test_edited_published_material_needs_fresh_review (test_workflow.Workflow.test_edited_published_material_needs_fresh_review) ... ok
+test_filters_and_gap (test_workflow.Workflow.test_filters_and_gap) ... ok
+test_import_permission_and_deduplication (test_workflow.Workflow.test_import_permission_and_deduplication) ... ok
+test_new_transcript_uses_local_definition_questions (test_workflow.Workflow.test_new_transcript_uses_local_definition_questions) ... ok
+test_no_generic_question_invented_for_unrecognized_text (test_workflow.Workflow.test_no_generic_question_invented_for_unrecognized_text) ... ok
+test_paragraph_qualifiers_preserved (test_workflow.Workflow.test_paragraph_qualifiers_preserved) ... ok
+test_questions_are_distinct_and_concept_specific (test_workflow.Workflow.test_questions_are_distinct_and_concept_specific) ... ok
+test_selected_lecture_state_excludes_other_content_and_history (test_workflow.Workflow.test_selected_lecture_state_excludes_other_content_and_history) ... ok
+test_teacher_can_approve_own_import (test_workflow.Workflow.test_teacher_can_approve_own_import) ... ok
+test_transcript_change_withdraws_published_and_blocks_stale_approval (test_workflow.Workflow.test_transcript_change_withdraws_published_and_blocks_stale_approval) ... ok
+test_two_formats_and_supersession (test_workflow.Workflow.test_two_formats_and_supersession) ... ok
+test_workspace_isolation (test_workflow.Workflow.test_workspace_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.027s
+
+OK

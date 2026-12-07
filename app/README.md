@@ -33,7 +33,7 @@ The source directory and named volume are separate. Recreate only this app, neve
 
 ## Known scope limits
 
-No audio capture, speech recognition, embedding/vector/graph engine, model-generated paraphrase, SSO, class roster, recovery flow or abuse-rate enforcement. Keyword search returns evidence candidates, not verified answers. Guides are exact paragraph extracts; questions use a fixed generic prompt. Permission attestation is recorded, not independently verified. Dates in source headers are not measured audio. Prior Plan files describe intended future features and must not be read as implemented behavior.
+No audio capture, speech recognition, embedding/vector/graph engine, model-generated paraphrase, SSO, class roster, recovery flow or abuse-rate enforcement. Keyword search returns evidence candidates, not verified answers. The psychology example has a hash-matched prepared learning pack. Other transcripts use local definition rules and selected sentences, with teacher editing and review. This is not a general-purpose summarizer. Permission attestation is recorded, not independently verified. Dates in source headers are not measured audio. Prior Plan files describe intended future features and must not be read as implemented behavior.
 
 
 ## Checked release: exact-version setup
@@ -41,7 +41,7 @@ No audio capture, speech recognition, embedding/vector/graph engine, model-gener
 Use the tagged source, not a moving `main` branch:
 
 ```sh
-git clone --branch psychology-demo-2026-12-07 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
+git clone --branch lecture-workspace-2026-12-07 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
 cd lecture-to-learning
 python3 -m unittest discover -s tests -v
 python3 scripts/check_local_release.py /tmp/lecture-release-check.json
@@ -67,7 +67,7 @@ Open http://localhost:8088. Stop with `docker compose -f compose.local.yaml down
 
 ### Verify the same runtime
 
-Open `/api/version` on the local or hosted system. Confirm release ID `psychology-demo-2026-12-07`, `integrity_ok: true`, and equality of its full `runtime_fingerprint` with `app/release.json` in the tagged checkout. The page footer shows the ID and fingerprint prefix. A fingerprint covers the declared Python, UI and source-fixture files; it does not identify database contents or environment settings. Do not regenerate the manifest merely to make a mismatch pass.
+Open `/api/version` on the local or hosted system. Confirm release ID `lecture-workspace-2026-12-07`, `integrity_ok: true`, and equality of its full `runtime_fingerprint` with `app/release.json` in the tagged checkout. The page footer shows the ID and fingerprint prefix. A fingerprint covers the declared Python, UI and source-fixture files; it does not identify database contents or environment settings. Do not regenerate the manifest merely to make a mismatch pass.
 
 To exercise the same checks on the hosted version (creates a new synthetic workspace):
 
@@ -88,4 +88,4 @@ Optional component regression checks require Node.js 22 (no package install):
 node --test tests/reader_state.test.cjs
 ```
 
-Expected: 11 component state checks, 13 Python unit tests and 43 HTTP integration assertions. State checks use a minimal DOM model; actual browser observations are recorded separately. The December 4 tag remains unchanged as a historical release. See [contributions and integration provenance](../docs/COMBINED-CONTRIBUTIONS.md).
+Expected: 13 component state checks, 13 Python unit tests and 43 HTTP integration assertions. State checks use a minimal DOM model; actual browser observations are recorded separately. The December 4 tag remains unchanged as a historical release. See [contributions and integration provenance](../docs/COMBINED-CONTRIBUTIONS.md).

@@ -79,12 +79,12 @@ def run(base,output):
         _,lib=request('/api/library/'+ws,client=visitor)
         check('teacher may approve own lecture draft',status==200 and len(lib['items'])==1,{'status':'approved','public_items':1},{'status':approved.get('status'),'public_items':len(lib['items'])})
         output_text=lib['items'][0]['content'];passage_text={p['pid']:p for p in source['passages']}
-        check('all output extracts trace to source',all(c['text']==passage_text[c['citation']]['text'] for c in output_text),True,all(c['text']==passage_text[c['citation']]['text'] for c in output_text))
-        c=output_text[4];p=passage_text[c['citation']]
+        check('concise learning points retain existing source references',all(c['citation'] in passage_text and len(c['text'])<len(passage_text[c['citation']]['text']) for c in output_text),True,[{'citation':c['citation'],'point_chars':len(c['text']),'source_chars':len(passage_text[c['citation']]['text'])} for c in output_text])
+        c=next(c for c in output_text if c['citation']=='p05');p=passage_text[c['citation']]
         trace={'library_url':base+'/library/'+ws,'source_id':sid,'source_version':1,'source_origin':source['origin'],
                'permission':source['permission'],'source_hash':source['hash'],'citation':c['citation'],'output_text':c['text'],
                'source_text':p['text'],'evidence_desk_url':base+'/review.html?library='+ws,'timing_label':p['time_label'],'timing_status':source['timing'],'same_text':c['text']==p['text']}
-        check('negation/qualification preserved','does not guarantee' in c['text'],True,'does not guarantee' in c['text'])
+        check('negation and confidence qualification preserved','does not guarantee' in c['text'] and 'does not mean every confident memory is false' in c['text'],True,c['text'])
         _,lib=request('/api/library/'+ws+'?source='+sid+'&version=1',client=visitor)
         check('source/version filters return approved record',len(lib['items'])==1,1,len(lib['items']))
         _,lib=request('/api/library/'+ws+'?version=9',client=visitor);check('other version excluded',not lib['items'],0,len(lib['items']))
@@ -107,6 +107,27 @@ def run(base,output):
         check('guide and question set share approved-library endpoint',len(lib['items'])==2,2,len(lib['items']))
         questions=[item for item in lib['items'] if item['format']=='questions']
         check('question prompts and source context supplied to evidence desk',len(questions)==1 and all(c.get('question') and c.get('citation') and c.get('text') for c in questions[0]['content']),True,bool(questions and all(c.get('question') and c.get('citation') and c.get('text') for c in questions[0]['content'])))
+        qs=questions[0]['content']
+        check('psychology questions are distinct and topic specific',len({c['question'] for c in qs})==len(qs) and any(c['question']=='What is encoding?' for c in qs) and not any('Explain this passage' in c['question'] for c in qs),True,[c['question'] for c in qs])
+        qid=questions[0]['id']
+        reject('anonymous material edit denied','/api/drafts/'+qid+'/edit',{'content':qs},expected=401,client=visitor)
+        reject('another workspace cannot edit materials','/api/drafts/'+qid+'/edit',{'content':qs},expected=404,client=other)
+        invalid=[dict(c) for c in qs];invalid[0]['citation']='p99'
+        reject('material edit rejects unknown passage','/api/drafts/'+qid+'/edit',{'content':invalid})
+        _,edited=request('/api/drafts/'+qid+'/edit',{'content':qs})
+        _,lib=request('/api/library/'+ws,client=visitor)
+        check('edited publication withdrawn until fresh review',len(lib['items'])==1 and edited['status']=='draft',{'public_items':1,'status':'draft'},{'public_items':len(lib['items']),'status':edited['status']})
+        reject('superseded publication cannot be approved again','/api/drafts/'+qid+'/review',{'action':'approve','checked':True,'note':'old version'})
+        request('/api/drafts/'+edited['id']+'/review',{'action':'approve','checked':True,'note':'AI edit/review regression: answer points unchanged and compared with original passages.'})
+        _,lib=request('/api/library/'+ws,client=visitor)
+        check('edited draft published after review',len(lib['items'])==2,2,len(lib['items']))
+        _,otherlecture=request('/api/import',dict(f,title='Second lecture for isolation check',text='Classical conditioning is learning an association between stimuli.'))
+        request('/api/prepare',{'source':otherlecture['id'],'format':'questions'})
+        _,index=request('/api/lectures')
+        check('lecture chooser returns titles without transcript bodies',len(index['lectures'])==2 and all('text' not in l and 'passages' not in l for l in index['lectures']),True,index)
+        _,scoped=request('/api/state?source='+sid)
+        check('selected lecture state excludes other lectures and their drafts',len(scoped['sources'])==1 and scoped['sources'][0]['id']==sid and all(d['source']==sid for d in scoped['drafts']) and otherlecture['id'] not in str(scoped['events']),True,{'sources':[s['id'] for s in scoped['sources']],'draft_sources':list({d['source'] for d in scoped['drafts']}),'other_in_history':otherlecture['id'] in str(scoped['events'])})
+        reject('anonymous lecture chooser denied','/api/lectures',expected=401,client=visitor)
         _,state=request('/api/state');check('audit records include import revision and approval',{'import','transcript_revision','approve'}.issubset({e['kind'] for e in state['events']}),True,sorted({e['kind'] for e in state['events']}))
     except Exception as e:
         failure=str(e)

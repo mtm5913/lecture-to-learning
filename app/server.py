@@ -67,7 +67,8 @@ class Handler(BaseHTTPRequestHandler):
                     'permission':'Project-authored synthetic fixture; public demonstration only; no teacher or student data.',
                     'timing':'illustrative','text':('## '+FIXTURE.read_text(encoding='utf-8').split('\n## ',1)[1]).strip()})
             with core.connect(DB_PATH) as db:
-                if path=='/api/state': return self.send(200,core.snapshot(db,self.auth(db)))
+                if path=='/api/lectures': return self.send(200,core.lecture_index(db,self.auth(db)))
+                if path=='/api/state': return self.send(200,core.snapshot(db,self.auth(db),q.get('source',[None])[0]))
                 match=re.fullmatch(r'/api/library/([A-Za-z0-9_-]+)',path)
                 if match:
                     if not db.execute('SELECT id FROM workspaces WHERE id=?',(match[1],)).fetchone(): raise LookupError('Library not found.')
@@ -103,6 +104,8 @@ class Handler(BaseHTTPRequestHandler):
                 m=re.fullmatch(r'/api/sources/([A-Za-z0-9_-]+)/revise',path)
                 if m: return self.send(200,core.revise(db,ws,m[1],data))
                 if path=='/api/prepare': return self.send(200,core.make_draft(db,ws,data.get('source'),data.get('format')))
+                m=re.fullmatch(r'/api/drafts/([A-Za-z0-9_-]+)/edit',path)
+                if m: return self.send(200,core.edit_draft(db,ws,m[1],data))
                 m=re.fullmatch(r'/api/drafts/([A-Za-z0-9_-]+)/review',path)
                 if m: return self.send(200,core.review(db,ws,m[1],data))
                 if path=='/api/retrieve':

@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['app/core.py','app/server.py','app/version.py','app/static/app.js','app/static/index.html','app/static/style.css','fixtures/lecture-script.md','fixtures/source-manifest.json','app/static/review.html','app/static/reader-review.js','app/static/reader-review.css','app/static/reader-sample.json']
+FILES=['app/learning.py','fixtures/psychology-learning-materials.json','app/core.py','app/server.py','app/version.py','app/static/app.js','app/static/index.html','app/static/style.css','fixtures/lecture-script.md','fixtures/source-manifest.json','app/static/review.html','app/static/reader-review.js','app/static/reader-review.css','app/static/reader-sample.json']
 files={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in FILES}
 fingerprint=hashlib.sha256(json.dumps(files,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 if len(sys.argv)!=2: raise SystemExit('Usage: python3 scripts/create_release.py NEW_RELEASE_ID')

@@ -1,51 +1,55 @@
 {
-  "workspace": "LVMUGFK38aGu6fldXKNoXg",
+  "workspace": "si4M3AQcKGm7K14zdzXlRA",
   "items": [
     {
-      "id": "Gz6FnFTIP41fjv_V",
-      "source": "2qh_W1R4OIcUikck",
+      "id": "pDqfnlwzM45SA6nw",
+      "source": "5iq8BzDngI84UV2s",
       "version": 1,
       "format": "guide",
       "content": [
         {
-          "heading": "P01-v1-p01 \u2014 00:00\u201300:45",
-          "text": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation.",
+          "heading": "Memory has three processes",
+          "text": "Encoding brings information into memory; storage retains it; retrieval brings it back when needed.",
           "citation": "p01",
-          "question": ""
+          "question": "",
+          "kind": "learning-point",
+          "method": "prepared-example"
         },
         {
-          "heading": "P01-v1-p02 \u2014 00:45\u201301:30",
-          "text": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word.",
+          "heading": "Attention and meaning",
+          "text": "Pay attention to new information and connect it to something you already understand.",
           "citation": "p02",
-          "question": ""
+          "question": "",
+          "kind": "learning-point",
+          "method": "prepared-example"
         },
         {
-          "heading": "P01-v1-p03 \u2014 01:30\u201302:15",
-          "text": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the examples.",
+          "heading": "Two directions of interference",
+          "text": "Proactive interference: older learning gets in the way of newer information. Retroactive interference: newer learning disrupts recall of older information.",
           "citation": "p03",
-          "question": ""
+          "question": "",
+          "kind": "learning-point",
+          "method": "prepared-example"
         },
         {
-          "heading": "P01-v1-p04 \u2014 02:15\u201303:00",
-          "text": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score.",
+          "heading": "Studying across time",
+          "text": "Spread studying across sessions. Attempt recall before checking notes, then correct what you missed; no exam score is guaranteed.",
           "citation": "p04",
-          "question": ""
+          "question": "",
+          "kind": "learning-point",
+          "method": "prepared-example"
         },
         {
-          "heading": "P01-v1-p05 \u2014 03:00\u201303:45",
-          "text": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event.",
+          "heading": "Confidence is not proof of accuracy",
+          "text": "A vivid memory does not guarantee an accurate memory. Confidence alone is insufficient; this does not mean every confident memory is false.",
           "citation": "p05",
-          "question": ""
-        },
-        {
-          "heading": "P01-v1-p06 \u2014 03:45\u201304:30",
-          "text": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnosis or treatment.",
-          "citation": "p06",
-          "question": ""
+          "question": "",
+          "kind": "learning-point",
+          "method": "prepared-example"
         }
       ],
       "status": "approved",
-      "created": "2026-12-07T18:12:45.634778+00:00",
+      "created": "2026-12-07T18:43:44.837274+00:00",
       "title": "P01 \u00b7 Psychology: Memory in Everyday Life",
       "origin": "Repository fixture: fixtures/lecture-script.md (AI-authored synthetic psychology lecture)",
       "timing": "illustrative",
@@ -90,6 +94,6 @@
     }
   ],
   "gap": false,
-  "snapshot_captured_at": "2026-12-07T18:12:45.934950+00:00",
-  "snapshot_source": "https://lecture.megan373lab.xyz/api/library/LVMUGFK38aGu6fldXKNoXg"
+  "snapshot_captured_at": "2026-12-07T18:43:45.133003+00:00",
+  "snapshot_source": "https://lecture.megan373lab.xyz/api/library/si4M3AQcKGm7K14zdzXlRA"
 }

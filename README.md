@@ -2,9 +2,17 @@
 
 Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
 
-## Current psychology sample
+## Current lecture workspace
 
-**Current runtime:** `psychology-demo-2026-12-07`. Megan requested a realistic subject lecture instead of the confusing project-themed script. The new sample is a synthetic introductory psychology lecture about memory, with everyday examples, six source passages and a classroom exit question.
+**Current runtime:** `lecture-workspace-2026-12-07`. [One-lecture workflow, useful materials, feedback and checks](docs/LECTURE-WORKSPACE.md).
+
+[Choose your lecture](https://lecture.megan373lab.xyz/) · [Psychology study guide](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s) · [Practice questions](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s&format=questions) · [Compare meaning with source](https://lecture.megan373lab.xyz/review.html?library=si4M3AQcKGm7K14zdzXlRA&source=5iq8BzDngI84UV2s).
+
+In response to Megan’s personal usability feedback, the teacher now selects one lecture, adds a transcript deliberately, prepares separate key points/questions, and edits/reviews before publishing. Psychology has five concise points and ten distinct questions. Original passages are expandable evidence. Preparation is local and bounded (prepared psychology lesson pack/definition rules), not a general AI summarizer; institutional authentication and audio transcription remain unbuilt. [Executed checks and remaining human retry](docs/LECTURE-WORKSPACE.md#actual-checks).
+
+## Previous psychology-sample release
+
+**Earlier runtime:** `psychology-demo-2026-12-07`. Megan requested a realistic subject lecture instead of the confusing project-themed script. The new sample is a synthetic introductory psychology lecture about memory, with everyday examples, six source passages and a classroom exit question.
 
 [Open the teacher desk](https://lecture.megan373lab.xyz/) · [Psychology guide and questions](https://lecture.megan373lab.xyz/library/LVMUGFK38aGu6fldXKNoXg) · [Side-by-side evidence](https://lecture.megan373lab.xyz/review.html?library=LVMUGFK38aGu6fldXKNoXg) · [Source, checks and retest steps](docs/PSYCHOLOGY-DEMO.md).
 

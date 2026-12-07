@@ -36,9 +36,9 @@ async function client(search='?library=sample_id',responses=[sample]){
 }
 function countClass(node,name){return (node.className===name?1:0)+node.children.reduce((n,c)=>n+countClass(c,name),0);}
 test('live library loads anonymously with same-origin evidence',async()=>{
- const c=await client();assert.match(c.ids.summary.textContent,/1 material\(s\), 6 cited/);
+ const c=await client();assert.match(c.ids.summary.textContent,/1 material\(s\), \d+ learning/);
  assert.equal(c.calls[0].url,'/api/library/sample_id');assert.ok(c.calls.every(call=>call.options.credentials==='omit'));
- assert.equal(c.ids.libraryLink.href,'/library/sample_id');assert.match(c.ids.releaseVersion.textContent,/verified runtime/);
+ assert.equal(c.ids.libraryLink.href,'/library/sample_id?source='+sample.items[0].source);assert.match(c.ids.releaseVersion.textContent,/verified runtime/);
 });
 test('failed reload and Apply filters cannot revive old material; recovery works',async()=>{
  const c=await client('?library=sample_id',[sample,new Error('Network unavailable'),{items:[]}]);
@@ -55,9 +55,9 @@ test('question prompts render separately and participate in search',async()=>{
  const questions=structuredClone(sample.items[0]);questions.format='questions';questions.id='questions';
  questions.content.forEach(c=>c.question='Explain this passage in your own words');
  const c=await client('?library=sample_id',[{items:[sample.items[0],questions]}]);
- assert.equal(countClass(c.ids.materials,'question'),6);
+ assert.equal(countClass(c.ids.materials,'question'),sample.items[0].content.length);
  c.ids.query.value='Explain this passage in your own words';c.filter();assert.match(c.ids.summary.textContent,/1 material/);
- assert.match(c.ids.materials.textContent,/Published learning prompt; not a source quotation/);
+ assert.match(c.ids.materials.textContent,/Answer points/);
 });
 for(const query of ['?library=bad%21','?library='])test('malformed ID shows error without snapshot: '+query,async()=>{
  const c=await client(query);assert.match(c.ids.status.textContent,/Invalid live-library link/);assert.equal(c.ids.materials.children.length,0);
@@ -76,7 +76,7 @@ test('missing duplicate and mismatched passages are flagged',async()=>{
  const c=await client();const item=structuredClone(sample.items[0]);item.content=item.content.slice(0,3);
  item.passages=item.passages.filter(p=>p.pid!==item.content[0].citation);
  const duplicate=item.passages.find(p=>p.pid===item.content[1].citation);item.passages.push({...duplicate});
- item.content[2].text='Changed wording';c.context.fixture=item;
+ item.content[2].kind='extract';item.content[2].text='Changed wording';c.context.fixture=item;
  const out=vm.runInContext('inspect(fixture)',c.context);
  assert.equal(out[0].issue,'Missing source passage');assert.equal(out[1].issue,'Duplicate passage ID');assert.equal(out[2].issue,'Wording differs from cited passage');
 });
@@ -85,4 +85,15 @@ test('source and version filters exclude other published records',async()=>{
  const c=await client('?library=sample_id',[{items:[sample.items[0],b]}]);
  c.ids.source.value='second_source';c.ids.version.value='2';c.filter();assert.match(c.ids.summary.textContent,/1 material/);
  c.ids.version.value='1';c.filter();assert.match(c.ids.summary.textContent,/0 material/);
+});
+
+test('reworded points require meaning review rather than exact-wording equality',async()=>{
+ const c=await client();const item=structuredClone(sample.items[0]);item.content[0].kind='learning-point';item.content[0].text='A concise supported point.';c.context.fixture=item;
+ const out=vm.runInContext('inspect(fixture)',c.context);assert.equal(out[0].issue,null);assert.equal(out[0].transformed,true);
+});
+test('multiple lectures stay hidden until one lecture is selected',async()=>{
+ const b=structuredClone(sample.items[0]);b.source='second_source';b.title='Another lecture';
+ const c=await client('?library=sample_id',[{items:[sample.items[0],b]}]);
+ assert.match(c.ids.summary.textContent,/Choose one lecture/);assert.equal(c.ids.materials.children.length,0);
+ c.ids.source.value='second_source';c.filter();assert.equal(c.ids.materials.children.length,1);assert.match(c.ids.materials.textContent,/Another lecture/);
 });

@@ -1,5 +1,7 @@
 # Current synthetic psychology demo
 
+**Current workspace update:** [Lecture selection, concise materials, teacher editing and actual checks](LECTURE-WORKSPACE.md). This section retains the earlier release evidence.
+
 Updated December 7, 2026 at Megan’s request. She found the project-themed lecture confusing and asked for something that sounds like a psychology class. The replacement is an original AI-authored, 550-word fictional classroom monologue about **Memory in Everyday Life**. It uses everyday examples and an exit question, rather than explaining this software project.
 
 **Release:** `psychology-demo-2026-12-07` · **Hosted app:** https://lecture.megan373lab.xyz/

@@ -1,0 +1,135 @@
+{
+  "description": "AI-prepared learning points and questions for this exact synthetic psychology text; teacher review required. Not an open-ended model generator. Each entry is used only when its cited passage hash matches.",
+  "passage_hashes": {
+    "p01": "8bf929623fdac45d981300092a82afe6d3bd8c4c0b8cd85ce4a3e0a3dae0e941",
+    "p02": "95f2f6f40ae2ca86ca256d021439f95dce7e4f15afc9a3a0ec44df3afb8bb75f",
+    "p03": "75098452783cccc55525890564b171a03be003d723ecd8471a2d8dabbcdf5e49",
+    "p04": "d17059467a336adc944d8ae52858040bd8bc5efff25a52029b223d6267132c2e",
+    "p05": "21145b4baaf7c5f5446f9ae972f219f4d8c712d7b6b159feddadfb36dc486cfe",
+    "p06": "a501a0cc611d2eec6ab614e7b3f755d5e210765d64d30d6d243cc611b4321532"
+  },
+  "guide": [
+    {
+      "heading": "Memory has three processes",
+      "text": "Encoding brings information into memory; storage retains it; retrieval brings it back when needed.",
+      "citation": "p01",
+      "question": "",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Attention and meaning",
+      "text": "Pay attention to new information and connect it to something you already understand.",
+      "citation": "p02",
+      "question": "",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Two directions of interference",
+      "text": "Proactive interference: older learning gets in the way of newer information. Retroactive interference: newer learning disrupts recall of older information.",
+      "citation": "p03",
+      "question": "",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Studying across time",
+      "text": "Spread studying across sessions. Attempt recall before checking notes, then correct what you missed; no exam score is guaranteed.",
+      "citation": "p04",
+      "question": "",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Confidence is not proof of accuracy",
+      "text": "A vivid memory does not guarantee an accurate memory. Confidence alone is insufficient; this does not mean every confident memory is false.",
+      "citation": "p05",
+      "question": "",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    }
+  ],
+  "questions": [
+    {
+      "heading": "Encoding",
+      "text": "Getting information into memory.",
+      "citation": "p01",
+      "question": "What is encoding?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Storage",
+      "text": "Keeping encoded information available over time.",
+      "citation": "p01",
+      "question": "What is storage?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Retrieval",
+      "text": "Bringing stored information back when it is needed.",
+      "citation": "p01",
+      "question": "What is retrieval?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Meaning and attention",
+      "text": "Attention helps register new information; connecting a concept to prior understanding works with its meaning.",
+      "citation": "p02",
+      "question": "How can attention and meaningful connections help encoding?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Interference",
+      "text": "Learning can disrupt recall of other information: old learning can interfere with new information, or newer learning can interfere with older information.",
+      "citation": "p03",
+      "question": "What is interference in memory?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Proactive interference",
+      "text": "Older learning interferes with newer information, such as typing an old password after changing it.",
+      "citation": "p03",
+      "question": "What is proactive interference? Give an example.",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Retroactive interference",
+      "text": "Retroactive interference runs from new to old: newer learning makes older information harder to recall. Proactive interference runs from old to new.",
+      "citation": "p03",
+      "question": "How does retroactive interference differ from proactive interference?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Distributed practice",
+      "text": "Spreading studying across multiple sessions instead of one long session.",
+      "citation": "p04",
+      "question": "What is distributed practice?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Recall and correction",
+      "text": "Try explaining a concept or answering a practice question with notes closed, then check and correct omissions.",
+      "citation": "p04",
+      "question": "How could you practice recall before checking your notes?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    },
+    {
+      "heading": "Memory accuracy",
+      "text": "No. Vividness does not guarantee accuracy, and confidence alone is not enough. This does not mean every confident memory is false.",
+      "citation": "p05",
+      "question": "Does a vivid, confident memory necessarily mean it is accurate?",
+      "kind": "learning-point",
+      "method": "prepared-example"
+    }
+  ]
+}

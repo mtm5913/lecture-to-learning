@@ -1,5 +1,7 @@
 # Checked release
 
+**Current workspace update:** [Lecture selection, concise materials, teacher editing and actual checks](LECTURE-WORKSPACE.md). This section retains the earlier release evidence.
+
 **December 7 sample update:** The current demo uses a synthetic psychology lecture. [New source, example and executed checks](PSYCHOLOGY-DEMO.md). The integrated-release evidence below is retained as the earlier version.
 
 **Current release:** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06). This combines Megan’s teacher workflow and Daniel’s fixed read-only evidence desk. [Combined outcome and detailed contributions](COMBINED-CONTRIBUTIONS.md).

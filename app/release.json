@@ -1,14 +1,18 @@
 {
-  "release_id": "checked-release-2026-12-04",
+  "release_id": "integrated-library-2026-12-06",
   "python_requirement": "Python 3.11+; validated using Python 3.13",
-  "runtime_fingerprint": "ee7cb47bc3ef70937de56e4d698229f8ab71844719339868055377fd95425758",
+  "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
   "files": {
     "app/core.py": "0e252885094c276eeb3f1071b9be6605aeaefbcf757bd54f170759500803daf6",
-    "app/server.py": "0bce0e7f43033b40420d615fcd4386cdf94ec62991b57c2f96d3f1828c7f641e",
-    "app/version.py": "2dd65195308940f828c0cf3c91e1e81295903bb02e8bdc423cdb09a415325b68",
-    "app/static/app.js": "23ae85ee9f7db12b818ee4ed729d63ef61059369c4289630ee2a495795b8c52f",
-    "app/static/index.html": "da81adf90bfc6887d630ac028f6926de69cbbfb4472c2f8e8be210d2e6718207",
+    "app/server.py": "2c002761743dce1337f4eb484f029e08d0121ecf3b0023346c0dea2b51aed5ff",
+    "app/version.py": "54ff0ac828bf0cd6b1fadd50fef51c43271d5dc52a3026e182d3d14563215841",
+    "app/static/app.js": "15c0305190fec763e9e10010363fda15081669b552cd39907a959967ff86d959",
+    "app/static/index.html": "8c9886ef73f47d479f541d47b5f8f0eaee15001394b14be8c62b1ef5a511fcb1",
     "app/static/style.css": "0e69b639e34fba9f13ed2463a810ee1d9e0be28b7f6160a181cc9ba86e07babd",
-    "fixtures/lecture-script.md": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f"
+    "fixtures/lecture-script.md": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f",
+    "app/static/review.html": "df884373708b535c83b0974815b44adb5169f67be449429a2cb817e402077bdd",
+    "app/static/reader-review.js": "3f2aec6ec45d63b0a6025538857eb763b4f35a64fa4935c99ac48b8571ee452c",
+    "app/static/reader-review.css": "66e0022f0586e7da1b7ef08d5d3cf0249d46077ffb91611b983906bb8d6b09da",
+    "app/static/reader-sample.json": "cac866f6f783791fe94b6e7d61a82cab145446627a188deb695811bfdb95234e"
   }
 }

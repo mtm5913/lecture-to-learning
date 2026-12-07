@@ -1,56 +1,45 @@
 # Checked release
 
-**Release ID:** `checked-release-2026-12-04`  
-**Pinned source commit:** [`c66281e9a332b1741dbe861b60dc731e97246b18`](https://github.com/mtm5913/lecture-to-learning/commit/c66281e9a332b1741dbe861b60dc731e97246b18)  
-**Exact source:** [tagged checkout](https://github.com/mtm5913/lecture-to-learning/tree/checked-release-2026-12-04) · [download ZIP](https://github.com/mtm5913/lecture-to-learning/archive/refs/tags/checked-release-2026-12-04.zip)
+**Current release:** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06). This combines Megan’s teacher workflow and Daniel’s fixed read-only evidence desk. [Combined outcome and detailed contributions](COMBINED-CONTRIBUTIONS.md).
 
-**Hosted system:** https://lecture.megan373lab.xyz/  
-**Prepared reader output:** https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA  
-**Hosted runtime identity:** https://lecture.megan373lab.xyz/api/version  
-**Exact-version setup:** [tagged setup instructions](https://github.com/mtm5913/lecture-to-learning/blob/checked-release-2026-12-04/app/README.md#checked-release-exact-version-setup)
+**Hosted system:** https://lecture.megan373lab.xyz/
+**Prepared reader output:** https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA
+**Side-by-side evidence desk:** https://lecture.megan373lab.xyz/review.html?library=JWLJHSWfASrYsEYtM6ZIuA
+**Runtime identity:** https://lecture.megan373lab.xyz/api/version
+**Setup:** [exact-version instructions](../app/README.md#checked-release-exact-version-setup).
 
-The supplied checkpoint is due **December 11, 2026, 11:59 p.m. Eastern**. Present in class December 8 or 10; complete the demo by December 10 at 2:20 p.m. Eastern. A class presentation is not claimed complete.
+Due December 11, 2026, 11:59 p.m. Eastern; present December 8 or 10 and complete the demo by December 10, 2:20 p.m. Eastern. Presentation and Canvas submission are not claimed complete.
 
 ## Same-version verification
 
-The footer identifies the release and fingerprint prefix. `/api/version` reports `integrity_ok: true` and full runtime fingerprint:
+Expected release ID `integrated-library-2026-12-06`, `integrity_ok: true`, runtime fingerprint:
 
 ```text
-ee7cb47bc3ef70937de56e4d698229f8ab71844719339868055377fd95425758
+55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177
 ```
 
-Compare it with [`app/release.json` in the tag](https://github.com/mtm5913/lecture-to-learning/blob/checked-release-2026-12-04/app/release.json). The declared Python/UI/source-fixture files are hashed, and a modified test copy was detected by a negative test. The fingerprint identifies runtime content, not database contents or server settings. Do not regenerate the manifest to hide a mismatch. The Docker Python base is pinned by digest; local setup requires only Python’s standard library.
-
-AI actually cloned this tag from GitHub into a new directory and ran the full integration checker with an empty, temporary database. This is fresh-checkout reproduction by automation, not a claim that a second human has run it. The hosted Linux service passed the same checker and fingerprint comparison. [Source/reproduction metadata](../evidence/checked-release-source.json) and [successful tagged-version CI](https://github.com/mtm5913/lecture-to-learning/actions/runs/47439988017) link the result to this version.
+Compare `/api/version` with the tagged `app/release.json`. The manifest covers 11 declared runtime/source files including the evidence desk; it does not identify database contents or server settings. Do not regenerate it to hide a mismatch. The original [December 4 release and evidence](https://github.com/mtm5913/lecture-to-learning/blob/checked-release-2026-12-04/docs/CHECKED-RELEASE.md) remain unchanged in Git history. The pinned Docker base is unchanged.
 
 ## Run and check it yourself
 
 ```sh
-git clone --branch checked-release-2026-12-04 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
+git clone --branch integrated-library-2026-12-06 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
 cd lecture-to-learning
 python3 -m unittest discover -s tests -v
 python3 scripts/check_local_release.py /tmp/lecture-local-check.json
 ```
 
-Expected: 13 unit tests and 36 integration assertions pass. The integration runner starts its own temporary server/database and stops it afterward. To use the interface manually:
+Expected: 13 unit tests and 43 integrated HTTP assertions. The runner owns and stops its temporary server/database. Optional component state checks require Node.js 22 with no package install: `node --test tests/reader_state.test.cjs` (11 checks). To explore manually, run `LTL_DB=/tmp/lecture-review.sqlite3 PORT=8088 python3 app/server.py` and open http://localhost:8088. See setup for optional Docker and trusted CA-bundle guidance.
 
-```sh
-LTL_DB=/tmp/lecture-review.sqlite3 PORT=8088 python3 app/server.py
-```
-
-Open http://localhost:8088. Hosted comparison:
-
-```sh
-python3 scripts/check_release.py https://lecture.megan373lab.xyz /tmp/lecture-hosted-check.json
-```
-
-This creates new synthetic test records in an isolated teacher workspace. It does not alter another workspace or Fieldlight. See the setup page for optional standalone Docker instructions, CA-bundle guidance and cleanup. Docker-on-a-new-laptop instructions are provided but were not independently executed; the actual Docker build ran on the course server.
+To check the public HTTPS service, run `python3 scripts/check_release.py https://lecture.megan373lab.xyz /tmp/lecture-hosted-check.json`. It creates isolated synthetic test records and retains no editing cookie in the results.
 
 ## One output traced to its source
 
 Open the prepared reader output, then **Inspect source p05 · v1**. The displayed extract states that a timestamp helps locate audio but does not guarantee accurate transcription. It matches source passage `F01-v1-p05` in the [synthetic lecture](../fixtures/lecture-script.md), with illustrative label `01:40–02:05`. There is no actual recording, so the label is not a verified audio timestamp.
 
 The source manifest records [original file and imported-body hashes](../fixtures/source-manifest.json). The app excludes the script’s provenance preamble and revision footnote, preserves its six headed paragraphs, stores source version 1 and passage IDs, and creates six structured exact extracts. Approval makes that version public through the reader link. A transcript revision withdraws old output until a fresh draft is reviewed. Test records in the raw result preserve the compared source/output wording; `trace_before_revision` is historical version-1 evidence, because that test subsequently exercises version-2 withdrawal/reapproval.
+
+The student library and teacher desk now link to **Compare with source**. Daniel’s desk uses the same anonymous approved-library API; filters source/version/text and shows exact extracts beside cited passages. Question prompts are separate from source quotations. Failed reloads clear evidence, and malformed live IDs do not fall back to saved snapshots. [Component provenance and fixes](COMBINED-CONTRIBUTIONS.md#daniel).
 
 ## What is stored
 
@@ -80,34 +69,21 @@ The person operating the teacher workspace reviews output. In automation, test a
 
 ## Actual integrated checks
 
-| Execution | Actual result | Evidence |
-|---|---|---|
-| Local workflow/version unit tests | 13 passed, including altered-runtime detection | [Unit output](../evidence/checked-release-unit.txt) · [tests](../tests) |
-| Local clean-database integration | 36/36 passed | [Raw expected/actual results](../evidence/checked-release-local.json) |
-| Fresh clone of published tag, empty database | 36/36 passed with matching fingerprint | [Fresh-checkout results](../evidence/checked-release-clean-checkout.json) |
-| Real hosted HTTPS, Linux | 36/36 passed with matching fingerprint | [Hosted results](../evidence/checked-release-hosted.json) |
-| Browser retest after DNS-cache issue | Chrome: release page, import, repeat import, guide preparation and p05 trace observed. Fresh in-app tab: verified release page loaded | [Browser/availability record](../evidence/checked-release-browser.md) |
+- [13 Python unit tests passed](../evidence/integration-unit-2026-12-06.txt).
+- [11 component state tests passed](../evidence/integration-reader-state-2026-12-06.txt), including the three reported regression cases. These use a minimal DOM model, not a browser.
+- [43 local HTTP assertions passed](../evidence/integration-local-2026-12-06.json), including repeat import, invalid input, anonymous/cross-workspace mutation rejection, source revision withdrawal, asset routing and approved question prompts/citations through the shared API.
+- [Actual local browser observations](../evidence/integration-browser-2026-12-06.md): teacher import → question preparation/approval → evidence desk; p05 prompt/extract/source trace; narrow layout.
 
-The 36 assertions include malformed JSON, wrong content type, missing title, blank/oversized transcript, missing permission basis, no permission attestation, invalid output format and invalid version filter. Expected/actual HTTP statuses and safe error text are retained. Invalid imports leave zero sources. Reimporting normalized CRLF text reuses the source. Anonymous/other-workspace mutations are denied; drafts/returned/stale output are excluded from reader views. Revised output must be prepared and approved again.
-
-A lexical/full-context alternative was already [executed at Build](../evidence/build-alternative.md). No vector or graph experiment is claimed. Selected Build behavior remains exact paragraph extraction for a short source; it is not a model-generated summary or evidence that the lecture itself is true.
+All checks above are AI-executed. The [actual lexical/full-context alternative](../evidence/build-alternative.md) remains valid Build evidence; vector/graph experiments are not claimed.
 
 ## Actual member contributions and cross-checks
 
-| Person / assistance | Completed contribution supported by existing evidence | Teammate check status |
-|---|---|---|
-| Megan | Lecture workflow, earlier RAG research, teacher-approval clarification, combined design and direction of AI-assisted Build/release preparation | [Completed a bounded personal walkthrough on December 6](../evidence/megan-walkthrough-2026-12-06.md): inspected permission/provenance, imported/reimported, compared exact wording, approved, checked reader citations and tried a missing title. Found that the expected paraphrasing feature is absent. This checks current library/publication behavior, not Daniel’s unintegrated component. Earlier page-load failure remains in the history. |
-| Daniel | Original searchable-library design, source/version/mobile-citation and source-change-review requirements; architecture research | No new integrated-system check by Daniel has been supplied. Record what he actually checked for Megan and its result when it happens. |
-| AI | Release code, manifest/check runners, deployment, unit/integration checks, fresh-checkout run, technical records and Chrome retest | These do not count as either student personally performing the tests or as independent peer review. |
-
-[Research provenance](research-notes.md) · [Daniel’s original proposal](https://github.com/dan38-cmyk/Group-Content-System/blob/de003bb/RESEARCH.md) · [combined decision](combined-decision.md).
+[Detailed Megan / Daniel / AI attribution](COMBINED-CONTRIBUTIONS.md). Megan supplied the lecture workflow and teacher-review rule and completed her [December 6 walkthrough](../evidence/megan-walkthrough-2026-12-06.md). Daniel supplied the library design and working evidence desk and fixed all three reported component findings in upstream commit `5dd7fc5`. AI connected the components, wrote/executed the integration checks and prepared deployment/records at Megan’s request. Neither person is credited with AI-only tests. Megan’s reported walkthrough predates the integrated desk; Daniel’s human check of the combined hosted version is still pending.
 
 ## Limits and unfinished work
 
-No recording/speech-to-text, verified audio timestamps, embedding/vector/graph retrieval, generated paraphrase, school authentication or production abuse controls. Megan’s reported walkthrough is recorded; no independent teacher/student usefulness study, new outside-peer feedback, completed Daniel cross-check or in-class presentation is recorded. The initial page-load issue was real. After cache refresh, both Chrome and a fresh in-app tab loaded the release. See the availability record for the failure, diagnosis and observed retests; these do not establish uptime or universal DNS-cache behavior.
+No recording/speech-to-text, verified audio timestamps, vector/graph retrieval, model paraphrasing, institutional authentication, recovery or production abuse controls. The synthetic example’s own fictional classroom-access rule is lecture content, not a claim that the public demo enforces class membership. Matching text does not prove lecture truth. Human cross-checks of the newly integrated version, offered outside-group feedback and in-class presentation remain pending.
 
 ## Changed / checked / next
 
-**Changed:** Versioned the runtime; pinned source/base image; added exact-version setup, repeat/invalid-input checks and safe result records. **Checked:** 13 unit tests and 36 assertions in the original checkout, a fresh tagged checkout and the hosted service; output/source trace and browser availability retested by AI. **Personal check:** Megan’s [reported walkthrough](../evidence/megan-walkthrough-2026-12-06.md) confirms the bounded user path and identifies the missing paraphrasing capability. **Next:** Daniel adds his actual teammate-check observation; obtain peer feedback and respond with a change/retest when appropriate; present in class and submit separate contribution lines.
-
-[Prepared Canvas text for each member](../CHECKED-RELEASE-SUBMISSION.md).
+**Changed:** Integrated Daniel’s fixed evidence desk into Megan’s teacher/publication system and versioned the added assets. **Checked:** 13 unit tests, 11 component state checks, 43 local HTTP assertions and local browser source trace/narrow layout. **Next:** Record hosted and fresh-checkout results after publication; obtain each member’s actual cross-check and peer feedback; present in class. [Canvas text](../CHECKED-RELEASE-SUBMISSION.md).

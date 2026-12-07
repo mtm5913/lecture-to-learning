@@ -42,6 +42,11 @@ def run(base,output):
         check('same release and runtime fingerprint',status==200 and version.get('release_id')==manifest['release_id'] and version.get('integrity_ok') is True and version.get('runtime_fingerprint')==manifest['runtime_fingerprint'],
               {'release_id':manifest['release_id'],'runtime_fingerprint':manifest['runtime_fingerprint'],'integrity_ok':True},version)
         status,health=request('/health');check('healthy release',status==200 and health['status']=='ok',{'http':200,'status':'ok'},health)
+        for asset,kind in [('/review.html','text/html'),('/reader-review.js','text/javascript'),('/reader-review.css','text/css'),('/reader-sample.json','application/json')]:
+            with visitor.open(base+asset,timeout=20) as r:
+                content=r.read().decode('utf-8')
+                check('public evidence asset '+asset,r.status==200 and kind in r.headers.get('Content-Type',''),{'http':200,'content_type':kind},{'http':r.status,'content_type':r.headers.get('Content-Type'),'bytes':len(content.encode())})
+        reject('unlisted evidence asset is not served','/reader-private.env',expected=404,client=visitor)
         _,w=request('/api/workspace',{});ws=w['workspace']
         reject('anonymous teacher state denied','/api/state',expected=401,client=visitor)
         _,f=request('/api/fixture');f['permitted']=True
@@ -78,7 +83,7 @@ def run(base,output):
         c=output_text[4];p=passage_text[c['citation']]
         trace={'library_url':base+'/library/'+ws,'source_id':sid,'source_version':1,'source_origin':source['origin'],
                'permission':source['permission'],'source_hash':source['hash'],'citation':c['citation'],'output_text':c['text'],
-               'source_text':p['text'],'timing_label':p['time_label'],'timing_status':source['timing'],'same_text':c['text']==p['text']}
+               'source_text':p['text'],'evidence_desk_url':base+'/review.html?library='+ws,'timing_label':p['time_label'],'timing_status':source['timing'],'same_text':c['text']==p['text']}
         check('negation/qualification preserved','does not guarantee' in c['text'],True,'does not guarantee' in c['text'])
         _,lib=request('/api/library/'+ws+'?source='+sid+'&version=1',client=visitor)
         check('source/version filters return approved record',len(lib['items'])==1,1,len(lib['items']))
@@ -96,6 +101,12 @@ def run(base,output):
         request('/api/drafts/'+d2['id']+'/review',{'action':'approve','checked':True,'note':'AI release recheck of version two synthetic extracts.'})
         _,lib=request('/api/library/'+ws,client=visitor)
         check('new reviewed version published',len(lib['items'])==1 and lib['items'][0]['version']==2,{'count':1,'version':2},{'count':len(lib['items']),'version':lib['items'][0]['version']})
+        _,question=request('/api/prepare',{'source':sid,'format':'questions'})
+        request('/api/drafts/'+question['id']+'/review',{'action':'approve','checked':True,'note':'AI integrated-release check of synthetic question prompts and source context.'})
+        _,lib=request('/api/library/'+ws,client=visitor)
+        check('guide and question set share approved-library endpoint',len(lib['items'])==2,2,len(lib['items']))
+        questions=[item for item in lib['items'] if item['format']=='questions']
+        check('question prompts and source context supplied to evidence desk',len(questions)==1 and all(c.get('question') and c.get('citation') and c.get('text') for c in questions[0]['content']),True,bool(questions and all(c.get('question') and c.get('citation') and c.get('text') for c in questions[0]['content'])))
         _,state=request('/api/state');check('audit records include import revision and approval',{'import','transcript_revision','approve'}.issubset({e['kind'] for e in state['events']}),True,sorted({e['kind'] for e in state['events']}))
     except Exception as e:
         failure=str(e)

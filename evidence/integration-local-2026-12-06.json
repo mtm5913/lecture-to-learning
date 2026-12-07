@@ -1,0 +1,510 @@
+{
+  "executed_at_utc": "2026-12-07T02:58:48.971834+00:00",
+  "actor": "AI-executed release integration checks, not a human teammate",
+  "base_url": "http://127.0.0.1:50682",
+  "release_id": "integrated-library-2026-12-06",
+  "expected_runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+  "passed": 43,
+  "total": 43,
+  "failure": null,
+  "checks": [
+    {
+      "check": "same release and runtime fingerprint",
+      "passed": true,
+      "expected": {
+        "release_id": "integrated-library-2026-12-06",
+        "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+        "integrity_ok": true
+      },
+      "actual": {
+        "release_id": "integrated-library-2026-12-06",
+        "expected_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+        "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+        "integrity_ok": true,
+        "python_requirement": "Python 3.11+; validated using Python 3.13",
+        "mode": "extractive-transcript; no speech-to-text or model generation"
+      }
+    },
+    {
+      "check": "healthy release",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "status": "ok"
+      },
+      "actual": {
+        "status": "ok",
+        "mode": "extractive-transcript-build",
+        "release": {
+          "release_id": "integrated-library-2026-12-06",
+          "expected_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+          "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+          "integrity_ok": true,
+          "python_requirement": "Python 3.11+; validated using Python 3.13",
+          "mode": "extractive-transcript; no speech-to-text or model generation"
+        }
+      }
+    },
+    {
+      "check": "public evidence asset /review.html",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/html"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 2525
+      }
+    },
+    {
+      "check": "public evidence asset /reader-review.js",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/javascript"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/javascript; charset=utf-8",
+        "bytes": 5690
+      }
+    },
+    {
+      "check": "public evidence asset /reader-review.css",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "text/css"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "text/css; charset=utf-8",
+        "bytes": 2027
+      }
+    },
+    {
+      "check": "public evidence asset /reader-sample.json",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "content_type": "application/json"
+      },
+      "actual": {
+        "http": 200,
+        "content_type": "application/json; charset=utf-8",
+        "bytes": 4771
+      }
+    },
+    {
+      "check": "unlisted evidence asset is not served",
+      "passed": true,
+      "expected": {
+        "http": 404
+      },
+      "actual": {
+        "http": 404,
+        "response": {
+          "error": "Not found."
+        }
+      }
+    },
+    {
+      "check": "anonymous teacher state denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "permission must be attested",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Confirm permission before importing."
+        }
+      }
+    },
+    {
+      "check": "empty transcript rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "missing title rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "missing permission basis rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Title, origin, permission basis and transcript text are required."
+        }
+      }
+    },
+    {
+      "check": "oversized transcript rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Source exceeds this demo\u2019s size limit."
+        }
+      }
+    },
+    {
+      "check": "malformed JSON rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      }
+    },
+    {
+      "check": "non-JSON request rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Send JSON."
+        }
+      }
+    },
+    {
+      "check": "cross-origin write rejected",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Cross-origin changes are not allowed."
+        }
+      }
+    },
+    {
+      "check": "invalid imports did not write sources",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "permitted source imported",
+      "passed": true,
+      "expected": {
+        "http": 200,
+        "version": 1,
+        "duplicate": false
+      },
+      "actual": {
+        "id": "5bgS4OCvhSffjl4R",
+        "version": 1,
+        "duplicate": false
+      }
+    },
+    {
+      "check": "repeat normalized import reused source",
+      "passed": true,
+      "expected": {
+        "same_source": true,
+        "duplicate": true
+      },
+      "actual": {
+        "id": "5bgS4OCvhSffjl4R",
+        "version": 1,
+        "duplicate": true
+      }
+    },
+    {
+      "check": "one source and six passages",
+      "passed": true,
+      "expected": {
+        "sources": 1,
+        "passages": 6
+      },
+      "actual": {
+        "sources": 1,
+        "passages": 6
+      }
+    },
+    {
+      "check": "source hash matches imported text",
+      "passed": true,
+      "expected": "748398a90dcf7744005a2577ab2f8f06162b95638563ed1a82dce561dfa3613c",
+      "actual": "748398a90dcf7744005a2577ab2f8f06162b95638563ed1a82dce561dfa3613c"
+    },
+    {
+      "check": "unknown output format rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Choose guide or questions."
+        }
+      }
+    },
+    {
+      "check": "draft hidden from reader",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "anonymous approval denied",
+      "passed": true,
+      "expected": {
+        "http": 401
+      },
+      "actual": {
+        "http": 401,
+        "response": {
+          "error": "Open the teacher desk to create or resume a workspace."
+        }
+      }
+    },
+    {
+      "check": "review note required",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Choose approve/return and record a review note."
+        }
+      }
+    },
+    {
+      "check": "source inspection confirmation required",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Inspect each citation and confirm source support before approving."
+        }
+      }
+    },
+    {
+      "check": "returned draft remains private",
+      "passed": true,
+      "expected": {
+        "status": "returned",
+        "public_items": 0
+      },
+      "actual": {
+        "status": "returned",
+        "public_items": 0
+      }
+    },
+    {
+      "check": "teacher may approve own lecture draft",
+      "passed": true,
+      "expected": {
+        "status": "approved",
+        "public_items": 1
+      },
+      "actual": {
+        "status": "approved",
+        "public_items": 1
+      }
+    },
+    {
+      "check": "all output extracts trace to source",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "negation/qualification preserved",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "source/version filters return approved record",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "check": "other version excluded",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "invalid version filter rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "invalid literal for int() with base 10: 'banana'"
+        }
+      }
+    },
+    {
+      "check": "missing topic reports a gap",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "another workspace cannot revise source",
+      "passed": true,
+      "expected": {
+        "http": 404
+      },
+      "actual": {
+        "http": 404,
+        "response": {
+          "error": "Source not found in this workspace."
+        }
+      }
+    },
+    {
+      "check": "outdated edit version rejected",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Transcript changed. Reload before saving."
+        }
+      }
+    },
+    {
+      "check": "source correction creates version two",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "source revision withdraws old publication",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "check": "stale draft cannot be reapproved",
+      "passed": true,
+      "expected": {
+        "http": 400
+      },
+      "actual": {
+        "http": 400,
+        "response": {
+          "error": "Source changed. Prepare a new draft from the current transcript."
+        }
+      }
+    },
+    {
+      "check": "new reviewed version published",
+      "passed": true,
+      "expected": {
+        "count": 1,
+        "version": 2
+      },
+      "actual": {
+        "count": 1,
+        "version": 2
+      }
+    },
+    {
+      "check": "guide and question set share approved-library endpoint",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "check": "question prompts and source context supplied to evidence desk",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "check": "audit records include import revision and approval",
+      "passed": true,
+      "expected": true,
+      "actual": [
+        "approve",
+        "import",
+        "prepare",
+        "return",
+        "transcript_revision"
+      ]
+    }
+  ],
+  "trace_before_revision": {
+    "library_url": "http://127.0.0.1:50682/library/U47-Ar9pVwhXPDXSHLaVQQ",
+    "source_id": "5bgS4OCvhSffjl4R",
+    "source_version": 1,
+    "source_origin": "Repository fixture: fixtures/lecture-script.md (AI-authored synthetic text)",
+    "permission": "Project-authored synthetic fixture; public demonstration only; no teacher or student data.",
+    "source_hash": "748398a90dcf7744005a2577ab2f8f06162b95638563ed1a82dce561dfa3613c",
+    "citation": "p05",
+    "output_text": "A transcript may contain errors. A timestamp helps the reviewer find the relevant audio, but it does not guarantee that the words were transcribed correctly. Names, numbers and negations need particular attention during review.",
+    "source_text": "A transcript may contain errors. A timestamp helps the reviewer find the relevant audio, but it does not guarantee that the words were transcribed correctly. Names, numbers and negations need particular attention during review.",
+    "evidence_desk_url": "http://127.0.0.1:50682/review.html?library=U47-Ar9pVwhXPDXSHLaVQQ",
+    "timing_label": "01:40\u201302:05",
+    "timing_status": "illustrative",
+    "same_text": true
+  },
+  "limits": "Synthetic text only. No audio transcription, independent human verification, class presentation, load or full security audit."
+}

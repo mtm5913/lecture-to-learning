@@ -1,19 +1,17 @@
-# Checked release — Canvas text
+# Checked release — individual Canvas entries
 
-Each member submits the same direct shared-record link with their own accurate contribution line. Do not claim personal tests or a presentation that have not happened.
+Use the entry for your own contribution. Do not claim a personal retest you have not performed.
 
 ## Megan
 
-**Shared Checked release:** https://github.com/mtm5913/lecture-to-learning#checked-release
+Shared Checked release: https://github.com/mtm5913/lecture-to-learning#checked-release
 
-**My contribution:** I designed the lecture-to-learning workflow and directed its AI-assisted implementation. I personally checked source permission/provenance, import and repeat-import handling, cited guide wording, teacher-role approval, citations in the published library and missing-title validation. I found that the current guide uses exact extracts, so paraphrasing accuracy cannot be evaluated yet. [My actual walkthrough](https://github.com/mtm5913/lecture-to-learning/blob/main/evidence/megan-walkthrough-2026-12-06.md). The shared record separately identifies the AI-run automated checks and unfinished work.
+I defined the lecture-to-transcript-to-reviewed-learning-materials workflow and teacher self-approval rule, directed the AI-assisted implementation and integration, and personally checked import/reimport, cited wording, approval, library citations and missing-title validation. I found that the materials use exact extracts, so paraphrasing cannot be checked yet. The combined system now includes Daniel’s source/version-filtered evidence desk. [My walkthrough](https://github.com/mtm5913/lecture-to-learning/blob/main/evidence/megan-walkthrough-2026-12-06.md) · [Contributions and assistance](https://github.com/mtm5913/lecture-to-learning/blob/main/docs/COMBINED-CONTRIBUTIONS.md).
 
-## Daniel — review before using
+## Daniel — review before submitting
 
-**Shared Checked release:** https://github.com/mtm5913/lecture-to-learning#checked-release
+Shared Checked release: https://github.com/mtm5913/lecture-to-learning#checked-release
 
-**My contribution:** I designed the searchable-library, source/version-filtering, mobile-citation and renewed-review requirements incorporated into the system. The shared record links my original proposal and the tagged working release. The current implementation and recorded tests were AI-assisted/AI-executed; my own integrated-system check of Megan’s workflow is still pending and will be recorded when performed.
+I contributed the searchable-library/source-version review design and the read-only evidence desk, including text/source/version filters, side-by-side published extracts and cited passages, and fixes for failed refreshes, missing question prompts and malformed library links. My component is now connected to Megan’s teacher/publication workflow in the shared release. The contribution record discloses AI assistance; I have not yet supplied a personal walkthrough of this integrated hosted version. [My component and fixes](https://github.com/dan38-cmyk/Group-Content-System/commit/5dd7fc537eee4ca2a5de00246f3f6f15ef84be9d) · [Shared contributions](https://github.com/mtm5913/lecture-to-learning/blob/main/docs/COMBINED-CONTRIBUTIONS.md).
 
-## What remains
-
-These entries disclose the current evidence. Megan’s personal walkthrough is now recorded. Daniel should add his actual check of the integrated workflow and its result; both members should keep claims limited to what they performed. Outside peer feedback, integration/fix retries and class presentation remain pending. Present December 8 or 10; complete the demo by December 10, 2:20 p.m. Eastern. Evidence due December 11, 11:59 p.m. Eastern. No Canvas submission or class presentation is claimed complete.
+Both entries link the same record containing repository, demo, source, setup and checks. Human checks of the new integrated desk, outside peer feedback and presentation remain pending; add actual results when completed. No Canvas submission is claimed here.

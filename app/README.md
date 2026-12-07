@@ -41,7 +41,7 @@ No audio capture, speech recognition, embedding/vector/graph engine, model-gener
 Use the tagged source, not a moving `main` branch:
 
 ```sh
-git clone --branch checked-release-2026-12-04 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
+git clone --branch integrated-library-2026-12-06 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
 cd lecture-to-learning
 python3 -m unittest discover -s tests -v
 python3 scripts/check_local_release.py /tmp/lecture-release-check.json
@@ -67,7 +67,7 @@ Open http://localhost:8088. Stop with `docker compose -f compose.local.yaml down
 
 ### Verify the same runtime
 
-Open `/api/version` on the local or hosted system. Confirm release ID `checked-release-2026-12-04`, `integrity_ok: true`, and equality of its full `runtime_fingerprint` with `app/release.json` in the tagged checkout. The page footer shows the ID and fingerprint prefix. A fingerprint covers the declared Python, UI and source-fixture files; it does not identify database contents or environment settings. Do not regenerate the manifest merely to make a mismatch pass.
+Open `/api/version` on the local or hosted system. Confirm release ID `integrated-library-2026-12-06`, `integrity_ok: true`, and equality of its full `runtime_fingerprint` with `app/release.json` in the tagged checkout. The page footer shows the ID and fingerprint prefix. A fingerprint covers the declared Python, UI and source-fixture files; it does not identify database contents or environment settings. Do not regenerate the manifest merely to make a mismatch pass.
 
 To exercise the same checks on the hosted version (creates a new synthetic workspace):
 
@@ -76,3 +76,16 @@ python3 scripts/check_release.py https://lecture.megan373lab.xyz /tmp/lecture-ho
 ```
 
 The script retains expected/actual values and source trace, never teacher cookies. If DNS still shows a cached not-found result, wait for it to refresh and retry; do not disable TLS checks. On macOS, a missing Python CA bundle can be addressed with the trusted system bundle as described above.
+
+
+## Integrated evidence desk
+
+From the teacher desk or student library, choose **Compare with source**. The evidence desk reads the same approved-library endpoint anonymously; source/version/text filters and expandable comparisons reveal exact extracts beside their cited passages. Question prompts are displayed separately from source quotations. Failed reloads clear old evidence and malformed live links never become snapshot mode. The saved synthetic snapshot is explicitly labeled and requires `?demo=snapshot`.
+
+Optional component regression checks require Node.js 22 (no package install):
+
+```sh
+node --test tests/reader_state.test.cjs
+```
+
+Expected: 11 component state checks, 13 Python unit tests and 43 HTTP integration assertions. State checks use a minimal DOM model; actual browser observations are recorded separately. The December 4 tag remains unchanged as a historical release. See [contributions and integration provenance](../docs/COMBINED-CONTRIBUTIONS.md).

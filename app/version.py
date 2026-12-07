@@ -9,7 +9,7 @@ def release_status():
     path=ROOT/'app/release.json'
     if not path.exists():
         return {'release_id':'development','integrity_ok':False,'reason':'Release manifest missing.'}
-    manifest=json.loads(path.read_text())
+    manifest=json.loads(path.read_text(encoding='utf-8'))
     actual={}
     for name in manifest['files']:
         file=(ROOT/name).resolve()

@@ -54,13 +54,18 @@ class Handler(BaseHTTPRequestHandler):
                 release=release_status()
                 return self.send(200 if release['integrity_ok'] else 503,{'status':'ok' if release['integrity_ok'] else 'release_mismatch','mode':'extractive-transcript-build','release':release})
             if path in ('/','/index.html') or re.fullmatch(r'/library/[A-Za-z0-9_-]+',path):
-                return self.send(200,(ROOT/'static/index.html').read_text().replace('__BASE_PATH__',BASE_PATH),'text/html')
-            if path in ('/app.js','/style.css'):
-                return self.send(200,(ROOT/'static'/path[1:]).read_text(),'text/javascript' if path.endswith('.js') else 'text/css')
+                return self.send(200,(ROOT/'static/index.html').read_text(encoding='utf-8').replace('__BASE_PATH__',BASE_PATH),'text/html')
+            assets={'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css'),
+                    '/review.html':('review.html','text/html'),'/reader-review.js':('reader-review.js','text/javascript'),
+                    '/reader-review.css':('reader-review.css','text/css'),'/reader-sample.json':('reader-sample.json','application/json')}
+            if path in assets:
+                name,ctype=assets[path]
+                content=(ROOT/'static'/name).read_text(encoding='utf-8')
+                return self.send(200,json.loads(content) if ctype=='application/json' else content,ctype)
             if path=='/api/fixture':
                 return self.send(200,{'title':'F01 · Fictional publishing lecture','origin':'Repository fixture: fixtures/lecture-script.md (AI-authored synthetic text)',
                     'permission':'Project-authored synthetic fixture; public demonstration only; no teacher or student data.',
-                    'timing':'illustrative','text':('## F01'+FIXTURE.read_text().split('## F01',1)[1]).split('Revision note,',1)[0].strip()})
+                    'timing':'illustrative','text':('## F01'+FIXTURE.read_text(encoding='utf-8').split('## F01',1)[1]).split('Revision note,',1)[0].strip()})
             with core.connect(DB_PATH) as db:
                 if path=='/api/state': return self.send(200,core.snapshot(db,self.auth(db)))
                 match=re.fullmatch(r'/api/library/([A-Za-z0-9_-]+)',path)

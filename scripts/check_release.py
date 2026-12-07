@@ -128,6 +128,32 @@ def run(base,output):
         _,scoped=request('/api/state?source='+sid)
         check('selected lecture state excludes other lectures and their drafts',len(scoped['sources'])==1 and scoped['sources'][0]['id']==sid and all(d['source']==sid for d in scoped['drafts']) and otherlecture['id'] not in str(scoped['events']),True,{'sources':[s['id'] for s in scoped['sources']],'draft_sources':list({d['source'] for d in scoped['drafts']}),'other_in_history':otherlecture['id'] in str(scoped['events'])})
         reject('anonymous lecture chooser denied','/api/lectures',expected=401,client=visitor)
+        # User-reported negative control: wrong source wording must be reflected,
+        # not silently replaced by an older prepared answer or publicly approved.
+        _,current=request('/api/state?source='+sid)
+        before=current['sources'][0]
+        wrong=before['text'].replace('Encoding gets information into memory,','Encoding gets information into a bowl,')
+        _,correction=request('/api/sources/'+sid+'/revise',{'text':wrong,'version':before['version']})
+        _,corrected_questions=request('/api/prepare',{'source':sid,'format':'questions'})
+        _,after=request('/api/state?source='+sid)
+        corrected=next(d for d in after['drafts'] if d['id']==corrected_questions['id'])
+        enc=[c for c in corrected['content'] if c['question']=='What is encoding?']
+        check('reported encoding correction keeps question and reads new answer',len(enc)==1 and enc[0]['text']=='Encoding gets information into a bowl.',{'question':'What is encoding?','answer':'Encoding gets information into a bowl.'},enc)
+        check('coordinated storage and retrieval questions retained',{'What is storage?','What is retrieval?'}.issubset({c['question'] for c in corrected['content']}),True,[c['question'] for c in corrected['content'] if c['citation']=='p01'])
+        _,public=request('/api/library/'+ws+'?source='+sid,client=visitor)
+        check('incorrect test input remains a new private draft',corrected['status']=='draft' and corrected['version']==correction['version'] and not public['items'],{'status':'draft','public_items':0},{'status':corrected['status'],'version':corrected['version'],'public_items':len(public['items'])})
+        _,rebuilt=request('/api/prepare',{'source':sid,'format':'questions'})
+        _,again=request('/api/state?source='+sid)
+        same=next(d for d in again['drafts'] if d['id']==rebuilt['id'])
+        check('unchanged corrected transcript rebuild is deterministic',same['content']==corrected['content'],True,same['content']==corrected['content'])
+        restored_text=wrong.replace('Encoding gets information into a bowl,','Encoding gets information into memory,')
+        _,fixed_source=request('/api/sources/'+sid+'/revise',{'text':restored_text,'version':correction['version']})
+        _,fixed_questions=request('/api/prepare',{'source':sid,'format':'questions'})
+        _,fixed_state=request('/api/state?source='+sid)
+        fixed=next(d for d in fixed_state['drafts'] if d['id']==fixed_questions['id'])
+        correct_encoding=[c for c in fixed['content'] if c['question']=='What is encoding?']
+        check('transcription correction bowl to memory retains question and corrected answer',len(correct_encoding)==1 and correct_encoding[0]['text']=='Getting information into memory.' and correct_encoding[0]['citation']=='p01' and fixed['version']==fixed_source['version'],{'question':'What is encoding?','answer':'Getting information into memory.','citation':'p01'}, {'version':fixed['version'],'encoding':correct_encoding})
+        check('corrected materials contain no mistaken bowl answer',not any('bowl' in c['text'] for c in fixed['content']),True,[c['text'] for c in fixed['content'] if c['citation']=='p01'])
         _,state=request('/api/state');check('audit records include import revision and approval',{'import','transcript_revision','approve'}.issubset({e['kind'] for e in state['events']}),True,sorted({e['kind'] for e in state['events']}))
     except Exception as e:
         failure=str(e)

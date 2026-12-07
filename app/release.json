@@ -1,14 +1,14 @@
 {
-  "release_id": "lecture-workspace-2026-12-07",
+  "release_id": "definition-corrections-2026-12-07",
   "python_requirement": "Python 3.11+; validated using Python 3.13",
-  "runtime_fingerprint": "91dd7994859cc57c48853e64b1e0e3c6610722232cd8d8a4451765b95257be2a",
+  "runtime_fingerprint": "df7fc34fc4e91551bec34968f5c07008ab3c960d768537b02685c6acf3c2b52f",
   "files": {
-    "app/learning.py": "b07ace735485afdfdeed4afdff679865e9c0bc96fc4cbd9dafa6e71b002f38fb",
+    "app/learning.py": "3903ca3e7452668ebecfda8a54de3dcf5d65c932d2f3a206d463311bb2bc553f",
     "fixtures/psychology-learning-materials.json": "ac82d4fa26d93d35c9fed11e364410471dcccf0e9813c3956615c2543270d17e",
     "app/core.py": "2d2325874eaa6d32b4444b5d6ccff0b843abfd2f6bd99415921251cf9fc566d7",
     "app/server.py": "997467d1ed299e42d746ddb835bdfa25042123b91c49a3d8ecd5db52c15db522",
     "app/version.py": "6fe9b22f3441551f0cb6dcabf0575d86050591fa3e5ed1b000caa1fc452e4dbd",
-    "app/static/app.js": "4ecfb13d22dfe18f976e99a798c9a76684b315ed5dd5358a330ea1046f371d9e",
+    "app/static/app.js": "9e26920bfd5c41b7a15a8a7c7ae48fe4a66d809b898134c4e0b9f83a88a344b5",
     "app/static/index.html": "01fd88f3348a27d1695c3089252eef0d5b977469da70b74f0dbfb03580c74e91",
     "app/static/style.css": "daa9abcc90537cf9e125a81200973157e88ba7933f9fa396b982927941e85a50",
     "fixtures/lecture-script.md": "222bf03d56d82dad22abba2533dc3dd9008eca189a22e1b5c4be829aa4c3d4d0",

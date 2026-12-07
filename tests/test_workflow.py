@@ -118,6 +118,62 @@ class Workflow(unittest.TestCase):
         core.revise(self.db,self.ws,self.sid,payload)
         rows=json.loads(core.draft_row(self.db,self.ws,self.draft())['content'])
         self.assertFalse(any(c['method']=='prepared-example' and c['citation']=='p05' for c in rows))
+    def test_exact_reported_encoding_correction_changes_answer_and_keeps_question(self):
+        did=core.make_draft(self.db,self.ws,self.sid,'questions')['id'];self.approve(did)
+        payload=fixture();payload['version']=1
+        payload['text']=payload['text'].replace('Encoding gets information into memory,','Encoding gets information into a bowl,')
+        core.revise(self.db,self.ws,self.sid,payload)
+        self.assertEqual(core.library(self.db,self.ws)['items'],[])
+        with self.assertRaises(ValueError):self.approve(did)
+        updated=core.make_draft(self.db,self.ws,self.sid,'questions')['id']
+        draft=core.draft_row(self.db,self.ws,updated);rows=json.loads(draft['content'])
+        encoding=[c for c in rows if c['question']=='What is encoding?']
+        self.assertEqual(len(encoding),1)
+        self.assertEqual(encoding[0]['text'],'Encoding gets information into a bowl.')
+        self.assertEqual(encoding[0]['citation'],'p01')
+        self.assertEqual(encoding[0]['method'],'definition-rule')
+        self.assertEqual(draft['version'],2);self.assertEqual(draft['status'],'draft')
+        self.assertEqual(rows[0]['question'],'What is encoding?')
+        self.assertTrue(any(c['question']=='What is storage?' for c in rows))
+        self.assertTrue(any(c['question']=='What is retrieval?' for c in rows))
+        repeated=core.make_draft(self.db,self.ws,self.sid,'questions')['id']
+        self.assertEqual(json.loads(core.draft_row(self.db,self.ws,repeated)['content']),rows)
+    def test_wrong_transcription_corrected_to_memory_keeps_encoding_question(self):
+        wrong=fixture();wrong['text']=wrong['text'].replace('Encoding gets information into memory,','Encoding gets information into a bowl,')
+        wrong_id=core.import_source(self.db,self.ws,wrong)['id']
+        first=core.make_draft(self.db,self.ws,wrong_id,'questions')['id']
+        before=json.loads(core.draft_row(self.db,self.ws,first)['content'])
+        self.assertEqual(next(c for c in before if c['question']=='What is encoding?')['text'],'Encoding gets information into a bowl.')
+        # The in-memory negative control is not a public factual endorsement.
+        correction={'text':wrong['text'].replace('into a bowl,','into memory,'),'version':1}
+        # Another source in this test workspace already owns the corrected text;
+        # use an isolated teacher workspace to reflect the normal one-lecture path.
+        fresh,_=core.new_workspace(self.db)
+        sid=core.import_source(self.db,fresh,wrong)['id']
+        draft=core.make_draft(self.db,fresh,sid,'questions')['id']
+        core.revise(self.db,fresh,sid,correction)
+        revised=core.make_draft(self.db,fresh,sid,'questions')['id']
+        row=core.draft_row(self.db,fresh,revised);content=json.loads(row['content'])
+        encoding=[c for c in content if c['question']=='What is encoding?']
+        self.assertEqual(len(encoding),1)
+        self.assertEqual(encoding[0]['text'],'Getting information into memory.')
+        self.assertEqual(encoding[0]['citation'],'p01')
+        self.assertEqual(row['version'],2);self.assertEqual(row['status'],'draft')
+        self.assertNotIn('bowl',str(content))
+        self.assertEqual(core.draft_row(self.db,fresh,draft)['status'],'stale')
+    def test_coordinated_definition_answers_use_current_clauses(self):
+        defs=dict(core.learning.definitions('Encoding gets information into a bowl, storage keeps it available over time, and retrieval brings it back when we need it.'))
+        self.assertEqual(defs['Encoding'],'Encoding gets information into a bowl.')
+        self.assertEqual(defs['Storage'],'storage keeps it available over time.')
+        self.assertEqual(defs['Retrieval'],'retrieval brings it back when we need it.')
+    def test_definition_correction_accepts_colon_and_common_definition_forms(self):
+        for text in ['Encoding: translating information into symbols.','Encoding means translating information into symbols.','Encoding is defined as translating information into symbols.','Encoding gets information into symbols']:
+            defs=core.learning.definitions(text)
+            self.assertEqual(defs[0][0],'Encoding')
+            self.assertIn('symbols',defs[0][1])
+    def test_commas_and_negation_within_a_definition_are_retained(self):
+        defs=dict(core.learning.definitions('Encoding means arranging names, dates, and examples, not storing a perfect recording.'))
+        self.assertIn('names, dates, and examples, not storing',defs['Encoding'])
     def test_no_generic_question_invented_for_unrecognized_text(self):
         sid=core.import_source(self.db,self.ws,dict(fixture(),text='Today we talked about a number of ideas. Please read the notes carefully.'))['id']
         did=core.make_draft(self.db,self.ws,sid,'questions')['id']

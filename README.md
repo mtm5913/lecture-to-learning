@@ -4,7 +4,9 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 
 ## Current lecture workspace
 
-**Current runtime:** `lecture-workspace-2026-12-07`. [One-lecture workflow, useful materials, feedback and checks](docs/LECTURE-WORKSPACE.md).
+**Current runtime:** `definition-corrections-2026-12-07`. [Corrected-definition fix and retest evidence](docs/DEFINITION-CORRECTION.md). Questions such as encoding now remain after the reported transcript correction, with an answer derived from the new wording.
+
+**Workspace redesign:** `lecture-workspace-2026-12-07`.  [One-lecture workflow, useful materials, feedback and checks](docs/LECTURE-WORKSPACE.md).
 
 [Choose your lecture](https://lecture.megan373lab.xyz/) · [Psychology study guide](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s) · [Practice questions](https://lecture.megan373lab.xyz/library/si4M3AQcKGm7K14zdzXlRA?source=5iq8BzDngI84UV2s&format=questions) · [Compare meaning with source](https://lecture.megan373lab.xyz/review.html?library=si4M3AQcKGm7K14zdzXlRA&source=5iq8BzDngI84UV2s).
 

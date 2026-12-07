@@ -12,4 +12,9 @@ Fix: extract current definition clauses, including action wording and coordinate
 
 AI tests reproduce both directions: memory → deliberately incorrect bowl shows a bowl-derived PRIVATE draft, and bowl → corrected memory retains one encoding question with the corrected memory answer and p01 citation/new source version. Storage/retrieval remain present, old drafts become stale and publication stays withdrawn until renewed review. No deliberately incorrect test answer is approved for public use.
 
-This records actual positive user observations and an actual defect report. Automated retests are distinct from Megan’s personal retry of the fixed version, which has not yet been reported. No new external peer review is inferred.
+This records actual positive user observations and an actual defect report. Automated retests remain distinct from Megan’s personal retry, recorded below. No new external peer review is inferred.
+
+
+## Megan’s personal retry — successful
+
+On December 7, after receiving the fixed app link, Megan reported: “okay the fix works.” This is her own reported confirmation of the corrected-definition question behavior. It completes her retry of this specific defect; the earlier intentional mistake and discovery remain her testing contribution. Browser/device, an independent footer/version inspection and additional steps beyond that confirmation were not supplied and are not inferred. This is not an outside-peer review or class-presentation record.

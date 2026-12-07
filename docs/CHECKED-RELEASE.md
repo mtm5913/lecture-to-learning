@@ -10,6 +10,8 @@
 
 Due December 11, 2026, 11:59 p.m. Eastern; present December 8 or 10 and complete the demo by December 10, 2:20 p.m. Eastern. Presentation and Canvas submission are not claimed complete.
 
+**Pinned source commit:** [`ab0fbe8`](https://github.com/mtm5913/lecture-to-learning/commit/ab0fbe862e794cea5b1696a8f2730622eb2899a9). [Reproduction metadata](../evidence/integration-source-2026-12-06.json) · [successful GitHub checks](https://github.com/mtm5913/lecture-to-learning/actions/runs/47739869678).
+
 ## Same-version verification
 
 Expected release ID `integrated-library-2026-12-06`, `integrity_ok: true`, runtime fingerprint:
@@ -72,7 +74,9 @@ The person operating the teacher workspace reviews output. In automation, test a
 - [13 Python unit tests passed](../evidence/integration-unit-2026-12-06.txt).
 - [11 component state tests passed](../evidence/integration-reader-state-2026-12-06.txt), including the three reported regression cases. These use a minimal DOM model, not a browser.
 - [43 local HTTP assertions passed](../evidence/integration-local-2026-12-06.json), including repeat import, invalid input, anonymous/cross-workspace mutation rejection, source revision withdrawal, asset routing and approved question prompts/citations through the shared API.
-- [Actual local browser observations](../evidence/integration-browser-2026-12-06.md): teacher import → question preparation/approval → evidence desk; p05 prompt/extract/source trace; narrow layout.
+- [43 fresh-tagged-checkout assertions passed](../evidence/integration-clean-checkout-2026-12-06.json); the same fresh clone also passed all 11 state tests.
+- [43 hosted HTTPS assertions passed](../evidence/integration-hosted-2026-12-06.json), with matching release fingerprint. The existing approved example remained available after deployment.
+- [Actual local and hosted browser observations](../evidence/integration-browser-2026-12-06.md): teacher import → question preparation/approval → evidence desk; p05 prompt/extract/source trace; narrow layout.
 
 All checks above are AI-executed. The [actual lexical/full-context alternative](../evidence/build-alternative.md) remains valid Build evidence; vector/graph experiments are not claimed.
 
@@ -86,4 +90,4 @@ No recording/speech-to-text, verified audio timestamps, vector/graph retrieval, 
 
 ## Changed / checked / next
 
-**Changed:** Integrated Daniel’s fixed evidence desk into Megan’s teacher/publication system and versioned the added assets. **Checked:** 13 unit tests, 11 component state checks, 43 local HTTP assertions and local browser source trace/narrow layout. **Next:** Record hosted and fresh-checkout results after publication; obtain each member’s actual cross-check and peer feedback; present in class. [Canvas text](../CHECKED-RELEASE-SUBMISSION.md).
+**Changed:** Integrated Daniel’s fixed evidence desk into Megan’s teacher/publication system and versioned the added assets. **Checked:** 13 unit tests, 11 component state checks, 43 HTTP assertions in both the local/fresh-tagged checkout and hosted HTTPS service, passing GitHub checks, and browser source trace/narrow layout. **Next:** Obtain each member’s actual cross-check and peer feedback; present in class. [Canvas text](../CHECKED-RELEASE-SUBMISSION.md).

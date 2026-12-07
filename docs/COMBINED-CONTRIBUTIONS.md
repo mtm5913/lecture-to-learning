@@ -28,6 +28,8 @@ At Megan’s request, AI reviewed and adopted Daniel’s four fixed component as
 
 AI wrote and executed 11 component state regressions, extended the server integration checker to 43 assertions, ran the 13 Python unit tests and checked the local browser flow. Those are automation/AI observations, not either student’s personal checks or independent human peer feedback. [State results](../evidence/integration-reader-state-2026-12-06.txt) · [unit results](../evidence/integration-unit-2026-12-06.txt) · [local integrated results](../evidence/integration-local-2026-12-06.json) · [browser observations](../evidence/integration-browser-2026-12-06.md).
 
+The combined code is pinned at [`ab0fbe8`](https://github.com/mtm5913/lecture-to-learning/commit/ab0fbe862e794cea5b1696a8f2730622eb2899a9). Deployment passed [43 hosted assertions](../evidence/integration-hosted-2026-12-06.json); a fresh clone of the published tag passed [43 assertions](../evidence/integration-clean-checkout-2026-12-06.json) and all 11 component state tests. [Successful GitHub run](https://github.com/mtm5913/lecture-to-learning/actions/runs/47739869678). The preserved example and new comparison link were also checked in the hosted browser. These are AI-run checks.
+
 ## Remaining human checks and limits
 
 Megan should try the new Compare with source screen and Daniel should run the exact tagged version and check the teacher workflow. Record their actual observations and what they checked for each other. The offered outside-group review and class presentation still need real evidence. Do not convert AI checks into student or peer claims.

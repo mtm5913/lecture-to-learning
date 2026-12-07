@@ -10,11 +10,12 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 - **[Full Checked release record](docs/CHECKED-RELEASE.md)** · [Exact-version setup](app/README.md#checked-release-exact-version-setup) · [Runtime identity](https://lecture.megan373lab.xyz/api/version)
 - **[Combined outcome and each person’s contributions](docs/COMBINED-CONTRIBUTIONS.md)** · [Canvas entries](CHECKED-RELEASE-SUBMISSION.md) · [Demo steps](docs/demo-script.md)
 - [13 unit tests](evidence/integration-unit-2026-12-06.txt) · [11 component state checks](evidence/integration-reader-state-2026-12-06.txt) · [43 local integration assertions](evidence/integration-local-2026-12-06.json) · [Browser observations](evidence/integration-browser-2026-12-06.md)
+- [43 hosted assertions](evidence/integration-hosted-2026-12-06.json) · [43 fresh-tagged-checkout assertions](evidence/integration-clean-checkout-2026-12-06.json) · [Pinned source and CI](evidence/integration-source-2026-12-06.json)
 - [Permitted synthetic source](fixtures/lecture-script.md) · [Source manifest](fixtures/source-manifest.json) · [Original December 4 release](https://github.com/mtm5913/lecture-to-learning/tree/checked-release-2026-12-04), preserved unchanged.
 
 **Combined outcome:** Megan’s permitted transcript → extractive guide/question prompts → teacher review/publication workflow now opens Daniel’s read-only source/version-filtered, side-by-side evidence desk using the same backend. Daniel’s upstream fixes for all three reported issues are included. Both original repositories remain intact; Fieldlight is separate.
 
-**Changed / checked / next:** Integrated the fixed component and added versioned routes and checks. Automated local unit/state/HTTP checks and browser trace passed. Megan’s [reported personal walkthrough](evidence/megan-walkthrough-2026-12-06.md) predates this integration and identified the missing paraphrasing feature. New human cross-checks, outside peer feedback and class presentation still need evidence. [Detailed status](docs/CHECKED-RELEASE.md).
+**Changed / checked / next:** Integrated the fixed component and added versioned routes and checks. Automated local/fresh-checkout/hosted checks and browser trace passed. Megan’s [reported personal walkthrough](evidence/megan-walkthrough-2026-12-06.md) predates this integration and identified the missing paraphrasing feature. New human cross-checks, outside peer feedback and class presentation still need evidence. [Detailed status](docs/CHECKED-RELEASE.md).
 
 **Scope:** Synthetic written transcript and exact extracts; audio transcription and AI paraphrasing are unbuilt. **Due:** December 11, 2026, 11:59 p.m. Eastern; present December 8 or 10, demo complete December 10, 2:20 p.m. Eastern.
 

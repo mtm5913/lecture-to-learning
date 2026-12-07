@@ -7,3 +7,8 @@ Loaded the repository synthetic lecture; confirmed permission, imported it, prep
 At a 390×844 viewport, computed comparison columns were single-column 297px; document scrollWidth 375px versus innerWidth 390px. No horizontal document overflow was observed. Screenshot confirmed readable stacked controls/material. The temporary viewport override was reset. This is a narrow-layout observation, not a complete accessibility audit or multi-device test.
 
 The separate 11 Node state tests exercise failed-load clearing/recovery, malformed response clearing, question visibility/search, malformed/empty IDs, explicit snapshot mode, HTTP 404, citation warnings and source/version filters. These use a DOM model, not a real browser. HTTP integration separately checks publication/revision permissions and current-version visibility. No human peer review is claimed.
+
+
+## Hosted retest
+
+Opened the preserved approved library on https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA after deployment. Its existing guide remained available, with the new Compare with source link and verified integrated-release footer. Followed that link: live anonymous evidence mode displayed one material/six extracts/zero citation issues. Searched “transcript may contain errors”; the matching material remained visible (search filters materials, not individual paragraphs). Expanded p05 and observed the exact published and cited source wording side by side, with illustrative timestamp. Both views identified release `integrated-library-2026-12-06` and fingerprint prefix `55a8d61c43d4`. This was an AI browser retest, not a new human walkthrough.

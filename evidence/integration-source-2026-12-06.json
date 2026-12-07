@@ -1,0 +1,18 @@
+{
+  "release_id": "integrated-library-2026-12-06",
+  "source_commit": "ab0fbe862e794cea5b1696a8f2730622eb2899a9",
+  "tag_url": "https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06",
+  "upstream_component_commit": "5dd7fc537eee4ca2a5de00246f3f6f15ef84be9d",
+  "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+  "actor": "AI-executed integration and fresh-checkout verification; not human peer review",
+  "clean_checkout": "Fresh HTTPS clone of published tag; temporary empty database; 43/43 HTTP assertions and 11/11 Node state checks passed",
+  "hosted": "Dedicated lecture HTTPS service; 43/43 assertions passed; existing approved example and evidence desk verified in browser",
+  "ci_url": "https://github.com/mtm5913/lecture-to-learning/actions/runs/47739869678",
+  "ci_status": "completed: success",
+  "preserved_release": "checked-release-2026-12-04",
+  "remaining_human_evidence": [
+    "Personal checks of newly integrated desk/workflow",
+    "Outside group feedback and response/retest",
+    "In-class presentation"
+  ]
+}

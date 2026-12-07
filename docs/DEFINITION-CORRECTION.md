@@ -12,6 +12,7 @@ The local fallback now recognizes current action definitions such as gets/keeps/
 
 - [25 Python tests passed](../evidence/definition-correction-unit-2026-12-07.txt), including the exact reported edit, the clarified bowl → memory correction, question retention, answer updates, source version, stale prior output, coordinated clauses, internal commas and negation.
 - [13 reader state checks passed](../evidence/definition-correction-reader-state-2026-12-07.txt).
+- [59 hosted HTTPS assertions passed](../evidence/definition-correction-hosted-2026-12-07.json), including the exact corrected-direction regression. Pinned source: [`abaf60b`](https://github.com/mtm5913/lecture-to-learning/commit/abaf60b).
 - [59 local HTTP assertions passed](../evidence/definition-correction-local-2026-12-07.json), including both directions. The intentionally incorrect intermediate source is a negative control left private, not public teaching material.
 
 All checks above were AI-executed. Megan’s personal retry of this patch is not yet recorded. The broader [single-lecture workspace](LECTURE-WORKSPACE.md) remains in place, with its earlier evidence preserved.

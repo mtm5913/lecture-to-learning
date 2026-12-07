@@ -1,18 +1,19 @@
 {
-  "release_id": "integrated-library-2026-12-06",
+  "release_id": "psychology-demo-2026-12-07",
   "python_requirement": "Python 3.11+; validated using Python 3.13",
-  "runtime_fingerprint": "55a8d61c43d46814d39c3177e7d232fb9399ea9053996af806b26dcf03cd6177",
+  "runtime_fingerprint": "6f76154286f07ec3ecfb3ead5fde44621a0b4d10ef05df58cec52bc52abe3526",
   "files": {
     "app/core.py": "0e252885094c276eeb3f1071b9be6605aeaefbcf757bd54f170759500803daf6",
-    "app/server.py": "2c002761743dce1337f4eb484f029e08d0121ecf3b0023346c0dea2b51aed5ff",
+    "app/server.py": "221357c1136d699143fabd22568cfcef4c041e16810b22543cd7a236f745d251",
     "app/version.py": "54ff0ac828bf0cd6b1fadd50fef51c43271d5dc52a3026e182d3d14563215841",
     "app/static/app.js": "15c0305190fec763e9e10010363fda15081669b552cd39907a959967ff86d959",
     "app/static/index.html": "8c9886ef73f47d479f541d47b5f8f0eaee15001394b14be8c62b1ef5a511fcb1",
     "app/static/style.css": "0e69b639e34fba9f13ed2463a810ee1d9e0be28b7f6160a181cc9ba86e07babd",
-    "fixtures/lecture-script.md": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f",
-    "app/static/review.html": "df884373708b535c83b0974815b44adb5169f67be449429a2cb817e402077bdd",
+    "fixtures/lecture-script.md": "222bf03d56d82dad22abba2533dc3dd9008eca189a22e1b5c4be829aa4c3d4d0",
+    "fixtures/source-manifest.json": "420de5c1dadcd63b2321728680b290b885e7a6307a42a72eab7ba78acf1e13db",
+    "app/static/review.html": "6db7f699613f1372d5711787dfdc55a3dfaa07dc90cb31c10186c37034e6f59e",
     "app/static/reader-review.js": "3f2aec6ec45d63b0a6025538857eb763b4f35a64fa4935c99ac48b8571ee452c",
     "app/static/reader-review.css": "66e0022f0586e7da1b7ef08d5d3cf0249d46077ffb91611b983906bb8d6b09da",
-    "app/static/reader-sample.json": "cac866f6f783791fe94b6e7d61a82cab145446627a188deb695811bfdb95234e"
+    "app/static/reader-sample.json": "e6cdfcdd8f6abf3b5fdcb653bb593f3c2e999761e24c759d64e4bb88022ddc9c"
   }
 }

@@ -1,5 +1,7 @@
 # Combined system and contribution record
 
+**December 7 sample update:** The current demo uses a synthetic psychology lecture. [New source, example and executed checks](PSYCHOLOGY-DEMO.md). The integrated-release evidence below is retained as the earlier version.
+
 **Integrated version:** `integrated-library-2026-12-06`. [Hosted teacher desk](https://lecture.megan373lab.xyz/) · [approved example](https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA) · [evidence desk for that example](https://lecture.megan373lab.xyz/review.html?library=JWLJHSWfASrYsEYtM6ZIuA) · [release checks](CHECKED-RELEASE.md).
 
 ## Combined outcome

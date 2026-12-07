@@ -14,7 +14,7 @@ Prepared December 7, 2026. This is a rehearsal guide, not evidence that anyone p
 
 [Prepared Megan article](GROUP-PROJECT-ARTICLE.md) · [shared Checked release](CHECKED-RELEASE.md) · [contributions](COMBINED-CONTRIBUTIONS.md) · [code](https://github.com/mtm5913/lecture-to-learning) · [exact release](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06).
 
-Article publishing is pending: no portfolio URL or portfolio source checkout has been supplied in this workspace. The draft is ready to place on the existing portfolio. Daniel must use his own article and his own actual contribution/check claims.
+The portfolio article is published at https://mtm5913.github.io/Career-Research/work/lecture-to-learning.html . Use that direct URL for Group Final. Daniel must use his own article and his own actual contribution/check claims.
 
 ## Short presentation: aim for about five minutes, then questions
 
@@ -40,7 +40,7 @@ Name the check actor: Megan’s walkthrough was personally reported; component/H
 
 “We considered vector passage retrieval and an evidence-linked graph. The Plan provisionally favored vector retrieval, but neither engine is implemented in this release. We actually compared full transcript evidence with keyword top-three retrieval. Keyword search missed one paraphrased question; all six passages were retained for this short guide. That preserves coverage but is less selective. We need independent questions and longer sources before choosing a semantic-retrieval implementation.”
 
-Open [executed comparison](../evidence/build-alternative.md) if asked. The graph diagram is a design exercise, not an executed graph test. Do not describe the implemented system as vector RAG.
+The executed comparison used the archived original publishing fixture, not the new psychology lecture. Open [executed comparison](../evidence/build-alternative.md) if asked. The graph diagram is a design exercise, not an executed graph test. Do not describe the implemented system as vector RAG.
 
 ### 5. Contributions and limits — about 45 seconds
 
@@ -52,9 +52,9 @@ Close the demo with remaining work: audio transcription, generated paraphrases, 
 
 If a fresh import fails during the demo, show the previously prepared output and identify it as an existing example, not a new successful run:
 
-- Library: https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA
-- Evidence desk: https://lecture.megan373lab.xyz/review.html?library=JWLJHSWfASrYsEYtM6ZIuA
-- Permitted original fixture: https://github.com/mtm5913/lecture-to-learning/blob/integrated-library-2026-12-06/fixtures/lecture-script.md
+- Library: https://lecture.megan373lab.xyz/library/LVMUGFK38aGu6fldXKNoXg
+- Evidence desk: https://lecture.megan373lab.xyz/review.html?library=LVMUGFK38aGu6fldXKNoXg
+- Permitted original fixture: https://github.com/mtm5913/lecture-to-learning/blob/psychology-demo-2026-12-07/fixtures/lecture-script.md
 
 Teacher access is tied to that browser cookie. A different browser creates a different workspace. Use only synthetic/non-sensitive permitted input. Rehearse source changes in your own workspace; avoid withdrawing the preserved viewing example.
 
@@ -72,7 +72,7 @@ Teacher access is tied to that browser cookie. A different browser creates a dif
 
 ## Still requires people or portfolio access
 
-- Publish Megan’s prepared article on her portfolio and record its direct URL here. Keep that URL stable.
+- Keep the published portfolio URL above stable as actual feedback and retests are added.
 - Megan: personally try the integrated comparison screen and record source/version, action, expected result and actual result.
 - Daniel: personally check the teacher workflow and record what he checked for Megan. Each person updates their own article.
 - Have the offered outside group follow the source trace, question an assumption/tradeoff and report a real observation. Record who reviewed, feedback, team decision, linked change and actual retry if appropriate. Do not invent feedback or require a new issue if existing evidence already fits.

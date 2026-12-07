@@ -63,9 +63,9 @@ class Handler(BaseHTTPRequestHandler):
                 content=(ROOT/'static'/name).read_text(encoding='utf-8')
                 return self.send(200,json.loads(content) if ctype=='application/json' else content,ctype)
             if path=='/api/fixture':
-                return self.send(200,{'title':'F01 · Fictional publishing lecture','origin':'Repository fixture: fixtures/lecture-script.md (AI-authored synthetic text)',
+                return self.send(200,{'title':'P01 · Psychology: Memory in Everyday Life','origin':'Repository fixture: fixtures/lecture-script.md (AI-authored synthetic text)',
                     'permission':'Project-authored synthetic fixture; public demonstration only; no teacher or student data.',
-                    'timing':'illustrative','text':('## F01'+FIXTURE.read_text(encoding='utf-8').split('## F01',1)[1]).split('Revision note,',1)[0].strip()})
+                    'timing':'illustrative','text':('## '+FIXTURE.read_text(encoding='utf-8').split('\n## ',1)[1]).strip()})
             with core.connect(DB_PATH) as db:
                 if path=='/api/state': return self.send(200,core.snapshot(db,self.auth(db)))
                 match=re.fullmatch(r'/api/library/([A-Za-z0-9_-]+)',path)

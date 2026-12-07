@@ -2,15 +2,23 @@
 
 Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
 
+## Current psychology sample
+
+**Current runtime:** `psychology-demo-2026-12-07`. Megan requested a realistic subject lecture instead of the confusing project-themed script. The new sample is a synthetic introductory psychology lecture about memory, with everyday examples, six source passages and a classroom exit question.
+
+[Open the teacher desk](https://lecture.megan373lab.xyz/) · [Psychology guide and questions](https://lecture.megan373lab.xyz/library/LVMUGFK38aGu6fldXKNoXg) · [Side-by-side evidence](https://lecture.megan373lab.xyz/review.html?library=LVMUGFK38aGu6fldXKNoXg) · [Source, checks and retest steps](docs/PSYCHOLOGY-DEMO.md).
+
+The older F01 sample and its results remain historical evidence. The new psychology sample does not change the disclosed limits or establish a new personal/human peer retest. The portfolio article remains https://mtm5913.github.io/Career-Research/work/lecture-to-learning.html .
+
 ## Group final presentation
 
 [Prepared Megan portfolio article](docs/GROUP-PROJECT-ARTICLE.md) · [Short live-demo guide and remaining tasks](docs/FINAL-DEMO.md).
 
-For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication, new personal integrated-version checks, outside human feedback and presentation remain pending.
+For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication is complete; new personal integrated-version checks, outside human feedback and presentation remain pending.
 
 ## Checked release
 
-**Current combined release:** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06).
+**Previous combined release (before the psychology sample):** [`integrated-library-2026-12-06`](https://github.com/mtm5913/lecture-to-learning/tree/integrated-library-2026-12-06).
 
 - **[Hosted teacher desk](https://lecture.megan373lab.xyz/)** · [Prepared approved library](https://lecture.megan373lab.xyz/library/JWLJHSWfASrYsEYtM6ZIuA) · **[Daniel’s integrated evidence desk](https://lecture.megan373lab.xyz/review.html?library=JWLJHSWfASrYsEYtM6ZIuA)**
 - **[Full Checked release record](docs/CHECKED-RELEASE.md)** · [Exact-version setup](app/README.md#checked-release-exact-version-setup) · [Runtime identity](https://lecture.megan373lab.xyz/api/version)

@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def fixture():
     text=(ROOT/'fixtures/lecture-script.md').read_text(encoding='utf-8')
-    text='## F01'+text.split('## F01',1)[1]
+    text='## '+text.split('\n## ',1)[1]
     return {'title':'Synthetic lecture','origin':'fixtures/lecture-script.md','permission':'AI-authored synthetic project fixture','timing':'illustrative',
             'permitted':True,'text':text.split('Revision note,')[0].strip()}
 
@@ -51,7 +51,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(len(core.library(self.db,self.ws)['items']),1)
     def test_transcript_change_withdraws_published_and_blocks_stale_approval(self):
         d=self.draft();self.approve(d)
-        p=fixture();p['text']=p['text'].replace('Names, numbers','Names, examples, numbers')
+        p=fixture();p['text']=p['text'].replace('your old password','your previous password')
         p['version']=1;core.revise(self.db,self.ws,self.sid,p)
         self.assertEqual(core.library(self.db,self.ws)['items'],[])
         with self.assertRaises(ValueError):self.approve(d)

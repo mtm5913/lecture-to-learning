@@ -93,7 +93,7 @@ def run(base,output):
         other=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()));request('/api/workspace',{},client=other)
         reject('another workspace cannot revise source','/api/sources/'+sid+'/revise',{'text':f['text'],'version':1},expected=404,client=other)
         reject('outdated edit version rejected','/api/sources/'+sid+'/revise',{'text':f['text'],'version':0})
-        _,rev=request('/api/sources/'+sid+'/revise',{'text':f['text'].replace('Names, numbers','Names, examples, numbers'),'version':1})
+        _,rev=request('/api/sources/'+sid+'/revise',{'text':f['text'].replace('your old password','your previous password'),'version':1})
         check('source correction creates version two',rev['version']==2,2,rev['version'])
         _,lib=request('/api/library/'+ws,client=visitor);check('source revision withdraws old publication',not lib['items'],0,len(lib['items']))
         reject('stale draft cannot be reapproved','/api/drafts/'+did+'/review',{'action':'approve','checked':True,'note':'stale version'})

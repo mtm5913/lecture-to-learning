@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 script = (root / 'fixtures/lecture-script.md').read_text()
-ids = set(re.findall(r'^## (F01-v1-p\d+)', script, re.M))
+ids = set(re.findall(r'^## ([A-Z]\d+-v\d+-p\d+)' , script, re.M))
 cases = json.loads((root / 'fixtures/evaluation.json').read_text())
 
 def validate(items):

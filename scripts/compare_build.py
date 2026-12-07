@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'app'))
 import core
 ROOT=Path(__file__).resolve().parents[1]
-text='## F01'+(ROOT/'fixtures/lecture-script.md').read_text(encoding='utf-8').split('## F01',1)[1]
+text='## F01'+(ROOT/'fixtures/archive/publishing-lecture-script.md').read_text(encoding='utf-8').split('## F01',1)[1]
 ps=core.split_passages(text.split('Revision note,')[0].strip())
 cases=[
  ('E1','What are the publishing stages?',['p01']),

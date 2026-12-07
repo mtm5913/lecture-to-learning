@@ -1,12 +1,45 @@
 {
-  "source_id": "F01",
-  "title": "Fictional publishing lecture",
+  "source_id": "P01",
+  "title": "Introduction to Psychology: Memory in Everyday Life",
   "source_file": "fixtures/lecture-script.md",
-  "author": "AI-authored project fixture, created November 15 and revised November 17, 2026",
-  "permission_basis": "Project-created synthetic fixture; user authorized its use for this checkpoint on December 4. No actual teacher/student material.",
+  "author": "AI-authored synthetic classroom monologue; December 7, 2026",
+  "permission_basis": "Project-created original synthetic fixture, requested by Megan for public demonstration; no real teacher/student material or audio. References are fact-check links, not imported source text.",
   "audience": "Public synthetic demonstration",
-  "timing": "Illustrative labels, no audio",
-  "source_file_sha256": "48185e36bb012bbeaffc226a3bbaf943adcccc47b736a950259fe6f34c3d566f",
-  "imported_body_sha256": "748398a90dcf7744005a2577ab2f8f06162b95638563ed1a82dce561dfa3613c",
-  "extraction": "Only six headed lecture paragraphs; exclude provenance preamble and revision note. Preserve paragraph wording."
+  "timing": "Illustrative labels; no audio",
+  "source_file_sha256": "222bf03d56d82dad22abba2533dc3dd9008eca189a22e1b5c4be829aa4c3d4d0",
+  "imported_body_sha256": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+  "extraction": "Only six headed lecture paragraphs; exclude provenance preamble. Preserve paragraph wording.",
+  "fact_check_references": [
+    {
+      "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+      "supports": [
+        "p01",
+        "p02"
+      ],
+      "use": "Concept check only; no textbook text imported or quoted."
+    },
+    {
+      "url": "https://openstax.org/books/psychology-2e/pages/8-3-problems-with-memory",
+      "supports": [
+        "p03",
+        "p05"
+      ],
+      "use": "Concept check only; original password examples and classroom dialogue."
+    },
+    {
+      "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory",
+      "supports": [
+        "p04"
+      ],
+      "use": "Concept check of distributed study and practice questions; no exact effectiveness or grade guarantee."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12930476/",
+      "supports": [
+        "p05"
+      ],
+      "use": "Talarico and Rubin (2003), original study abstract: confidence/vividness can remain high while consistency declines. Does not establish every confident memory is false."
+    }
+  ],
+  "limits": "Fictional lecture and invented examples; not medical guidance, an observed class or evidence of student learning."
 }

@@ -1,0 +1,18 @@
+test_current_runtime_matches_tracked_manifest (test_release.RuntimeVersion.test_current_runtime_matches_tracked_manifest) ... ok
+test_missing_manifest_not_claimed_as_checked (test_release.RuntimeVersion.test_missing_manifest_not_claimed_as_checked) ... ok
+test_modified_runtime_is_detected (test_release.RuntimeVersion.test_modified_runtime_is_detected) ... ok
+test_concurrent_revision_rejected (test_workflow.Workflow.test_concurrent_revision_rejected) ... ok
+test_draft_and_return_are_hidden (test_workflow.Workflow.test_draft_and_return_are_hidden) ... ok
+test_exact_citations_and_context (test_workflow.Workflow.test_exact_citations_and_context) ... ok
+test_filters_and_gap (test_workflow.Workflow.test_filters_and_gap) ... ok
+test_import_permission_and_deduplication (test_workflow.Workflow.test_import_permission_and_deduplication) ... ok
+test_paragraph_qualifiers_preserved (test_workflow.Workflow.test_paragraph_qualifiers_preserved) ... ok
+test_teacher_can_approve_own_import (test_workflow.Workflow.test_teacher_can_approve_own_import) ... ok
+test_transcript_change_withdraws_published_and_blocks_stale_approval (test_workflow.Workflow.test_transcript_change_withdraws_published_and_blocks_stale_approval) ... ok
+test_two_formats_and_supersession (test_workflow.Workflow.test_two_formats_and_supersession) ... ok
+test_workspace_isolation (test_workflow.Workflow.test_workspace_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.017s
+
+OK

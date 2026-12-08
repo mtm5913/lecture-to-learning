@@ -16,3 +16,9 @@ Decision/change: keep the explicit teacher review/approval and external-processi
 Exact user report: “it went through without a question”
 
 Observed result: preparation accepted a blank topic/question after the patch. The previous validation failure is resolved in Megan’s reported use. This is human-reported evidence, distinct from the automated guide/question checks. Daniel’s own combined-system check, outside-peer feedback and class presentation remain unconfirmed.
+
+## Evidence-desk search clarification
+
+Megan opened the expanded approved PIN question and its p03 interference passage. She searched for “encoding” and received “No approved material matches this lecture and these filters.” The approved question set contained the PIN/interference material, so this did not establish missing transcript content: this control searches published learning materials, not the complete transcript. Megan requested replacing the vague “Find text” label with “Search published materials.”
+
+Changed the visible/accessibility label accordingly and changed its example placeholder to “Try PIN or interference.” Filtering behavior is unchanged. Release: `search-label-2026-12-07`. The 13 evidence-desk component checks passed. Her retry of this wording change is not claimed. This is Megan’s usability feedback, not outside-peer feedback.

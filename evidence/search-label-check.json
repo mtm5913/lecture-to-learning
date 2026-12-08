@@ -1,0 +1,14 @@
+{
+  "label": "Search published materials",
+  "live_label_verified": true,
+  "old_label_absent": true,
+  "component_checks_passed": 13,
+  "release": {
+    "release_id": "search-label-2026-12-07",
+    "expected_fingerprint": "39bd73196eae4f040807f46a71edecad39d203bcfa9905f3b30906f452841cd0",
+    "runtime_fingerprint": "39bd73196eae4f040807f46a71edecad39d203bcfa9905f3b30906f452841cd0",
+    "integrity_ok": true,
+    "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+    "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+  }
+}

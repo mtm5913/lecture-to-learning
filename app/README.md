@@ -1,9 +1,9 @@
 # Run the current vector RAG release
 
-Use Python **3.13**. Topic input is now optional: leave it blank for a lecture overview, or enter a focus. Clone tag `optional-topic-2026-12-07` for the exact release. The local baseline still runs without dependencies or a model key; vector drafting requires the setup below.
+Use Python **3.13**. Topic input is now optional: leave it blank for a lecture overview, or enter a focus. Clone tag `search-label-2026-12-07` for the exact release. The local baseline still runs without dependencies or a model key; vector drafting requires the setup below.
 
 ```sh
-git clone --branch optional-topic-2026-12-07 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
+git clone --branch search-label-2026-12-07 --depth 1 https://github.com/mtm5913/lecture-to-learning.git
 cd lecture-to-learning
 python3.13 -m venv .venv
 . .venv/bin/activate

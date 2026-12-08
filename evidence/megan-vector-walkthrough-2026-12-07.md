@@ -15,7 +15,7 @@ Decision/change: keep the explicit teacher review/approval and external-processi
 
 Exact user report: “it went through without a question”
 
-Observed result: preparation accepted a blank topic/question after the patch. The previous validation failure is resolved in Megan’s reported use. This is human-reported evidence, distinct from the automated guide/question checks. Daniel’s own combined-system check, outside-peer feedback and class presentation remain unconfirmed.
+Observed result: preparation accepted a blank topic/question after the patch. The previous validation failure is resolved in Megan’s reported use. This is human-reported evidence, distinct from the automated guide/question checks. Daniel’s [December 8 source-filter/reload check](daniel-integrated-check-2026-12-08.md) is now recorded separately. Outside-peer problem/change/retry feedback and class presentation remain unconfirmed.
 
 ## Evidence-desk search clarification
 

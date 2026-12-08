@@ -88,7 +88,7 @@ All checks above are AI-executed. The [actual lexical/full-context alternative](
 
 ## Actual member contributions and cross-checks
 
-[Detailed Megan / Daniel / AI attribution](COMBINED-CONTRIBUTIONS.md). Megan supplied the lecture workflow and teacher-review rule and completed her [December 6 walkthrough](../evidence/megan-walkthrough-2026-12-06.md). Daniel supplied the library design and working evidence desk and fixed all three reported component findings in upstream commit `5dd7fc5`. AI connected the components, wrote/executed the integration checks and prepared deployment/records at Megan’s request. Neither person is credited with AI-only tests. Megan’s reported walkthrough predates the integrated desk; Daniel’s human check of the combined hosted version is still pending.
+[Detailed Megan / Daniel / AI attribution](COMBINED-CONTRIBUTIONS.md). Megan supplied the lecture workflow and teacher-review rule and completed her [December 6 walkthrough](../evidence/megan-walkthrough-2026-12-06.md). Daniel supplied the library design and working evidence desk and fixed all three reported component findings in upstream commit `5dd7fc5`. AI connected the components, wrote/executed the integration checks and prepared deployment/records at Megan’s request. Neither person is credited with AI-only tests. Megan’s reported walkthrough predates the integrated desk; At that release Daniel’s human check was pending; [Daniel’s December 8 source-filter/reload check](../evidence/daniel-integrated-check-2026-12-08.md) now records his reported observation of approved questions after applying the source filter and reloading evidence. No further teacher actions are inferred.
 
 ## Limits and unfinished work
 

@@ -13,7 +13,7 @@ Use [current source/architecture/setup/evidence](VECTOR-RAG.md), linked from the
 
 **Reader decision:** open the original passage behind an answer. Pause if the answer adds a detail the passage does not support, cites an outdated version, reverses interference direction, omits a qualification or presents an unsupported medical answer. Teachers can return/edit instead of publishing.
 
-**Unfinished:** recording/transcription, institutional sign-in/roster, broad independent evaluation, new human vector retry/outside peer feedback and class presentation. Real classroom data is outside this public synthetic demo’s scope.
+**Unfinished:** recording/transcription, institutional sign-in/roster, broad independent evaluation, outside peer problem/change/retry feedback and class presentation. Megan’s vector walkthrough/blank-topic retry and Daniel’s bounded source-filter/reload check are recorded. Real classroom data is outside this public synthetic demo’s scope.
 
 ## Historical demo guide (earlier release)
 

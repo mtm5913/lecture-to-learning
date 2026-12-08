@@ -2,7 +2,7 @@
 
 ## Optional-topic update
 
-The current patch is `optional-topic-2026-12-07`: [behavior, bounds and actual checks](OPTIONAL-TOPIC.md). Topic entry is optional for both preview and preparation. Earlier vector release and comparison results below remain historical evidence; they are not silently rerun or renamed. Megan’s [reported vector walkthrough](../evidence/megan-vector-walkthrough-2026-12-07.md) is completed; this new patch still needs her retry.
+The current patch is `optional-topic-2026-12-07`: [behavior, bounds and actual checks](OPTIONAL-TOPIC.md). Topic entry is optional for both preview and preparation. Earlier vector release and comparison results below remain historical evidence; they are not silently rerun or renamed. Megan’s [reported vector walkthrough](../evidence/megan-vector-walkthrough-2026-12-07.md) is completed; her optional-topic retry is also complete: “it went through without a question.”
 
 ## Working output
 
@@ -51,7 +51,7 @@ The six-question experiment is in the hosted receipt: four supported topic quest
 
 **A check that changed the work:** the initial actual Groq draft passed quotation validation but added an unsupported claim about the old PIN being “encoded strongly.” A recap citation also did not support every detail of its answer. The AI reviewer caught this by comparing answers with original passages. That public AI test draft was withdrawn, the drafting instructions were tightened (one passage must support every answer detail; fewer items are allowed), and generation was rerun. A subsequent attempt combined non-adjacent sentences into a fake contiguous quotation; the validator rejected it without creating a draft. Drafting now selects original sentence IDs instead of rewriting quotations. [Rejected attempt](../evidence/vector-quotation-rejection.json). [Initial result, retained honestly](../evidence/vector-initial-review.json). This demonstrates why a valid quote is insufficient to prove answer support; teacher review remains essential. This is an AI-discovered change, **not a fabricated human peer review**.
 
-Megan’s earlier intentional bowl/memory test and successful retry remain [actual human evidence](../evidence/megan-correction-feedback-2026-12-07.md). This new vector release has automated/AI checks; Megan/Daniel’s new personal vector retry and an outside peer review remain pending until reported. An actual peer should question the tuned cutoff or whether each answer’s one citation supports every detail; record their words, decision and any retest here.
+Megan’s earlier intentional bowl/memory test and successful retry remain [actual human evidence](../evidence/megan-correction-feedback-2026-12-07.md). This new vector release has automated/AI checks; Megan’s vector walkthrough and blank-topic retry are now recorded in the linked walkthrough evidence. Daniel’s own combined-system check and an outside peer review remain unconfirmed. An actual peer should question the tuned cutoff or whether each answer’s one citation supports every detail; record their words, decision and any retest here.
 
 ## Checkable stories and cross-review
 

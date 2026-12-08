@@ -1,0 +1,12 @@
+{
+  "live_label": "Search published materials",
+  "input_has_no_placeholder": true,
+  "release": {
+    "release_id": "search-placeholder-2026-12-07",
+    "expected_fingerprint": "c965dee475fba5be9d118ac2c9b43b270efae0945533ab901bf1a56ffc8bc661",
+    "runtime_fingerprint": "c965dee475fba5be9d118ac2c9b43b270efae0945533ab901bf1a56ffc8bc661",
+    "integrity_ok": true,
+    "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+    "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+  }
+}

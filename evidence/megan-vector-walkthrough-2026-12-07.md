@@ -22,3 +22,5 @@ Observed result: preparation accepted a blank topic/question after the patch. Th
 Megan opened the expanded approved PIN question and its p03 interference passage. She searched for “encoding” and received “No approved material matches this lecture and these filters.” The approved question set contained the PIN/interference material, so this did not establish missing transcript content: this control searches published learning materials, not the complete transcript. Megan requested replacing the vague “Find text” label with “Search published materials.”
 
 Changed the visible/accessibility label accordingly and changed its example placeholder to “Try PIN or interference.” Filtering behavior is unchanged. Release: `search-label-2026-12-07`. The 13 evidence-desk component checks passed. Her retry of this wording change is not claimed. This is Megan’s usability feedback, not outside-peer feedback.
+
+Megan subsequently requested removing “Try PIN or interference” because it was specific to the example. Removed the placeholder entirely; “Search published materials” remains the field label. Release: `search-placeholder-2026-12-07`. No filtering behavior changed.

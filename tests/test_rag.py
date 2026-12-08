@@ -38,9 +38,16 @@ class RagChecks(unittest.TestCase):
   def generate(*a):
    core.revise(self.db,self.ws,self.s['id'],{'version':1,'text':p[0]['text']+' This is a correction.'})
    return {'supported':True,'items':[{'heading':'Encoding','question':'What is encoding?','answer':'Memory input.','citation':'p01','support_quote':'Encoding gets information into memory.'}]},'mock-unit-only'
-  with patch.object(semantic,'enabled',return_value=True),patch.object(semantic,'prepare',return_value=[]),patch.object(semantic,'retrieve',return_value={'passages':[dict(p[0],chunk_id='p01-c01',score=0.8)]}),patch.object(rag,'generate',side_effect=generate):
+  with patch.object(semantic,'enabled',return_value=True),patch.object(semantic,'prepare',return_value=[]),patch.object(semantic,'select_evidence',return_value={'passages':[dict(p[0],chunk_id='p01-c01',score=0.8)]}),patch.object(rag,'generate',side_effect=generate):
    with self.assertRaises(ValueError):rag.prepare(self.db,self.ws,{'source':self.s['id'],'format':'questions','goal':'encoding','allow_external':True})
   self.assertEqual(core.snapshot(self.db,self.ws)['drafts'],[])
+ def test_blank_topic_uses_lecture_overview(self):
+  p=core.passages(self.db,self.s['id'],1)
+  generated={'supported':True,'items':[{'heading':'Encoding','question':'What is encoding?','answer':'Information entering memory.','citation':'p01','support_quote_ids':['p01-q01']}]}
+  with patch.object(semantic,'enabled',return_value=True),patch.object(semantic,'select_evidence',return_value={'passages':[dict(p[0],chunk_id='p01-c01',score=.9)],'selection_mode':'lecture-overview'}) as retrieve,patch.object(rag,'generate',return_value=(generated,'unit-mock')) as generate:
+   r=rag.prepare(self.db,self.ws,{'source':self.s['id'],'format':'guide','goal':'   ','allow_external':True})
+   self.assertIn('id',r);self.assertEqual(retrieve.call_args.args[-1],'');self.assertIn('main concepts',generate.call_args.args[0])
+   self.assertEqual(r['trace']['query'],'')
  def test_long_chunks_cover_end_and_keep_parent(self):
   text='word '*700;c=semantic.chunks([{'pid':'p01','text':text}]);self.assertGreater(len(c),1);self.assertEqual(c[-1]['end'],len(text));self.assertTrue(all(p['pid']=='p01' and len(p['text'])<=1200 for p in c))
 if __name__=='__main__':unittest.main()

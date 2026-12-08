@@ -120,8 +120,8 @@ class Handler(BaseHTTPRequestHandler):
                     if len(query)>500: raise ValueError('Question too long.')
                     if method=='vector':
                         if not semantic.enabled():raise ValueError('Vector retrieval is not enabled.')
-                        if not 3<=len(query)<=500:raise ValueError('Enter a topic/question (3–500 characters).')
-                        return self.send(200,dict(semantic.retrieve(db,s,core.passages(db,s['id'],s['version']),query),method='vector',notice='Similarity identifies candidates, not verified support.'))
+                        if query and not 3<=len(query)<=500:raise ValueError('An optional topic must contain 3–500 characters.')
+                        return self.send(200,dict(semantic.select_evidence(db,s,core.passages(db,s['id'],s['version']),query),method='vector',notice='Similarity identifies candidates, not verified support.'))
                     items=core.retrieve(core.passages(db,s['id'],s['version']),query,method)
                     return self.send(200,{'method':method,'passages':items,'notice':'Evidence candidates only. Inspect support; relevance is not verified.' if items else 'No matching evidence. Try another wording or inspect the full transcript.'})
             raise LookupError('Not found.')

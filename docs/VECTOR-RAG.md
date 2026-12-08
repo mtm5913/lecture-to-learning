@@ -1,5 +1,9 @@
 # Vector RAG: current release and research review
 
+## Optional-topic update
+
+The current patch is `optional-topic-2026-12-07`: [behavior, bounds and actual checks](OPTIONAL-TOPIC.md). Topic entry is optional for both preview and preparation. Earlier vector release and comparison results below remain historical evidence; they are not silently rerun or renamed. Megan’s [reported vector walkthrough](../evidence/megan-vector-walkthrough-2026-12-07.md) is completed; this new patch still needs her retry.
+
 ## Working output
 
 [Browser-checked encoding questions](https://lecture.megan373lab.xyz/library/GmBKXIFIcEHJj88z5UYOxQ?source=RoT6-_wyL6iwDzHs&format=questions) · [Their integrated evidence desk](https://lecture.megan373lab.xyz/review.html?library=GmBKXIFIcEHJj88z5UYOxQ&source=RoT6-_wyL6iwDzHs).

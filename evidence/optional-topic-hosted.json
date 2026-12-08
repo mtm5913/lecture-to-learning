@@ -1,0 +1,811 @@
+{
+  "actor": "AI actual hosted checks and real Groq drafts; no teacher cookie saved",
+  "passed": 12,
+  "total": 12,
+  "failure": null,
+  "checks": [
+    {
+      "check": "expected optional-topic release",
+      "passed": true,
+      "actual": {
+        "release_id": "optional-topic-2026-12-07",
+        "expected_fingerprint": "6b7e784eb39e0ffa99afdb7af86c72ecdd81878aa654cef92e7cd22204a5b761",
+        "runtime_fingerprint": "6b7e784eb39e0ffa99afdb7af86c72ecdd81878aa654cef92e7cd22204a5b761",
+        "integrity_ok": true,
+        "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+        "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+      }
+    },
+    {
+      "check": "blank preview selects lecture overview",
+      "passed": true,
+      "actual": {
+        "total_passages": 6,
+        "retrieved_passages": 6,
+        "seed_passages": 6,
+        "complete_passage_coverage": true
+      }
+    },
+    {
+      "check": "short fixture has all passages represented",
+      "passed": true,
+      "actual": {
+        "total_passages": 6,
+        "retrieved_passages": 6,
+        "seed_passages": 6,
+        "complete_passage_coverage": true
+      }
+    },
+    {
+      "check": "blank topic still requires external processing consent",
+      "passed": true,
+      "actual": {
+        "error": "Allow sending selected permitted passages to Groq before drafting."
+      }
+    },
+    {
+      "check": "blank guide creates actual model draft",
+      "passed": true,
+      "actual": {
+        "id": "Mpj-iL7QD-jNSEZA",
+        "trace": {
+          "ranking": [],
+          "indexed_chunks": 6,
+          "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+          "dimensions": 384,
+          "threshold": 0.58,
+          "selection_mode": "lecture-overview",
+          "automatic_queries": [
+            {
+              "seed_pid": "p01",
+              "query": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation."
+            },
+            {
+              "seed_pid": "p02",
+              "query": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word."
+            },
+            {
+              "seed_pid": "p03",
+              "query": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the exa"
+            },
+            {
+              "seed_pid": "p04",
+              "query": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score."
+            },
+            {
+              "seed_pid": "p05",
+              "query": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event."
+            },
+            {
+              "seed_pid": "p06",
+              "query": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnos"
+            }
+          ],
+          "coverage": {
+            "total_passages": 6,
+            "retrieved_passages": 6,
+            "seed_passages": 6,
+            "complete_passage_coverage": true
+          },
+          "approach": "vector-rag",
+          "query": "",
+          "generator_model": "openai/gpt-oss-20b",
+          "source_version": 1,
+          "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+          "retrieved": [
+            {
+              "pid": "p01",
+              "chunk_id": "p01-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p02",
+              "chunk_id": "p02-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p03",
+              "chunk_id": "p03-c01",
+              "score": 0.99293
+            },
+            {
+              "pid": "p04",
+              "chunk_id": "p04-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p05",
+              "chunk_id": "p05-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p06",
+              "chunk_id": "p06-c01",
+              "score": 0.995258
+            }
+          ],
+          "provider_request_id": "chatcmpl-589786e8-0871-4f5c-831f-3c302d4f72d4"
+        }
+      }
+    },
+    {
+      "check": "guide records overview provenance and no entered question",
+      "passed": true,
+      "actual": {
+        "total_passages": 6,
+        "retrieved_passages": 6,
+        "seed_passages": 6,
+        "complete_passage_coverage": true
+      }
+    },
+    {
+      "check": "guide has source-linked items in correct format",
+      "passed": true,
+      "actual": [
+        {
+          "heading": "Encoding",
+          "question": "",
+          "text": "Encoding gets information into memory.",
+          "citation": "p01",
+          "support_quote": "Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it.",
+          "support_quotes": [
+            "Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Encoding Example",
+          "question": "",
+          "text": "You may never have given the name enough attention to encode it well.",
+          "citation": "p02",
+          "support_quote": "You may never have given the name enough attention to encode it well.",
+          "support_quotes": [
+            "You may never have given the name enough attention to encode it well."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Interference Types",
+          "question": "",
+          "text": "Old interfering with new is proactive; new interfering with old is retroactive.",
+          "citation": "p03",
+          "support_quote": "Old interfering with new is proactive; new interfering with old is retroactive.",
+          "support_quotes": [
+            "Old interfering with new is proactive; new interfering with old is retroactive."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Distributed Practice",
+          "question": "",
+          "text": "Spread your studying across several sessions instead of putting everything into one long session.",
+          "citation": "p04",
+          "support_quote": "Spread your studying across several sessions instead of putting everything into one long session.",
+          "support_quotes": [
+            "Spread your studying across several sessions instead of putting everything into one long session."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Memory Accuracy",
+          "question": "",
+          "text": "A vivid memory does not guarantee an accurate memory.",
+          "citation": "p05",
+          "support_quote": "A vivid memory does not guarantee an accurate memory.",
+          "support_quotes": [
+            "A vivid memory does not guarantee an accurate memory."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        }
+      ]
+    },
+    {
+      "check": "blank questions creates actual model draft",
+      "passed": true,
+      "actual": {
+        "id": "0mAww_zfl10kzzQ_",
+        "trace": {
+          "ranking": [],
+          "indexed_chunks": 6,
+          "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+          "dimensions": 384,
+          "threshold": 0.58,
+          "selection_mode": "lecture-overview",
+          "automatic_queries": [
+            {
+              "seed_pid": "p01",
+              "query": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation."
+            },
+            {
+              "seed_pid": "p02",
+              "query": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word."
+            },
+            {
+              "seed_pid": "p03",
+              "query": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the exa"
+            },
+            {
+              "seed_pid": "p04",
+              "query": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score."
+            },
+            {
+              "seed_pid": "p05",
+              "query": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event."
+            },
+            {
+              "seed_pid": "p06",
+              "query": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnos"
+            }
+          ],
+          "coverage": {
+            "total_passages": 6,
+            "retrieved_passages": 6,
+            "seed_passages": 6,
+            "complete_passage_coverage": true
+          },
+          "approach": "vector-rag",
+          "query": "",
+          "generator_model": "openai/gpt-oss-20b",
+          "source_version": 1,
+          "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+          "retrieved": [
+            {
+              "pid": "p01",
+              "chunk_id": "p01-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p02",
+              "chunk_id": "p02-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p03",
+              "chunk_id": "p03-c01",
+              "score": 0.99293
+            },
+            {
+              "pid": "p04",
+              "chunk_id": "p04-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p05",
+              "chunk_id": "p05-c01",
+              "score": 1.0
+            },
+            {
+              "pid": "p06",
+              "chunk_id": "p06-c01",
+              "score": 0.995258
+            }
+          ],
+          "provider_request_id": "chatcmpl-a6cc4dbd-73e2-4837-8f61-7c961a09a2ca"
+        }
+      }
+    },
+    {
+      "check": "questions records overview provenance and no entered question",
+      "passed": true,
+      "actual": {
+        "total_passages": 6,
+        "retrieved_passages": 6,
+        "seed_passages": 6,
+        "complete_passage_coverage": true
+      }
+    },
+    {
+      "check": "questions has source-linked items in correct format",
+      "passed": true,
+      "actual": [
+        {
+          "heading": "Encoding",
+          "question": "What is encoding and how can it be improved?",
+          "text": "Encoding gets information into memory. It can be improved by giving attention to the material and connecting new concepts to existing knowledge.",
+          "citation": "p02",
+          "support_quote": "You may never have given the name enough attention to encode it well.\n[\u2026 ]\nIf you connect a new concept to something you already understand, you are working with its meaning.",
+          "support_quotes": [
+            "You may never have given the name enough attention to encode it well.",
+            "If you connect a new concept to something you already understand, you are working with its meaning."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Interference",
+          "question": "What are proactive and retroactive interference?",
+          "text": "Proactive interference: older information interferes with new information. Retroactive interference: newer information interferes with older information.",
+          "citation": "p03",
+          "support_quote": "Proactive interference is when older information gets in the way of remembering newer information.\n[\u2026 ]\nRetroactive interference goes in the other direction: newer learning makes older information harder to retrieve.",
+          "support_quotes": [
+            "Proactive interference is when older information gets in the way of remembering newer information.",
+            "Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Distributed Practice",
+          "question": "Why is distributed practice recommended for studying?",
+          "text": "Studying across several sessions helps memory retention better than a single long session.",
+          "citation": "p04",
+          "support_quote": "Spread your studying across several sessions instead of putting everything into one long session.\n[\u2026 ]\nThat is distributed practice.",
+          "support_quotes": [
+            "Spread your studying across several sessions instead of putting everything into one long session.",
+            "That is distributed practice."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Memory Accuracy",
+          "question": "Why might a vivid or confident memory be inaccurate?",
+          "text": "Vividness and confidence alone do not guarantee accuracy; memories can change and be combined with later information.",
+          "citation": "p05",
+          "support_quote": "A vivid memory does not guarantee an accurate memory.\n[\u2026 ]\nIt means vividness and confidence alone are not enough to establish accuracy.",
+          "support_quotes": [
+            "A vivid memory does not guarantee an accurate memory.",
+            "It means vividness and confidence alone are not enough to establish accuracy."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Application of Concepts",
+          "question": "How should one apply encoding, interference, and distributed practice when studying?",
+          "text": "Check attention during encoding, be aware of interference when recalling old information, and separate study sessions while testing recall before checking notes.",
+          "citation": "p06",
+          "support_quote": "If you cannot remember a classmate's name, ask whether you attended to it in the first place.\n[\u2026 ]\nWhen preparing for an exam, separate your study sessions and try recalling material before checking your notes.",
+          "support_quotes": [
+            "If you cannot remember a classmate's name, ask whether you attended to it in the first place.",
+            "When preparing for an exam, separate your study sessions and try recalling material before checking your notes."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        }
+      ]
+    },
+    {
+      "check": "new drafts remain private pending review",
+      "passed": true,
+      "actual": {
+        "items": 0
+      }
+    },
+    {
+      "check": "entered focus still retrieves interference",
+      "passed": true,
+      "actual": {
+        "first": "p03"
+      }
+    }
+  ],
+  "trace": {
+    "release": {
+      "release_id": "optional-topic-2026-12-07",
+      "expected_fingerprint": "6b7e784eb39e0ffa99afdb7af86c72ecdd81878aa654cef92e7cd22204a5b761",
+      "runtime_fingerprint": "6b7e784eb39e0ffa99afdb7af86c72ecdd81878aa654cef92e7cd22204a5b761",
+      "integrity_ok": true,
+      "python_requirement": "Python 3.13; pinned embedding runtime dependencies",
+      "mode": "local learning drafts with teacher editing; no speech-to-text or external model"
+    },
+    "preview": {
+      "passages": [
+        {
+          "pid": "p01",
+          "heading": "P01-v1-p01 \u2014 00:00\u201300:45",
+          "time_label": "00:00\u201300:45",
+          "text": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation.",
+          "score": 1.0,
+          "chunk_id": "p01-c01",
+          "chunk_text": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation.",
+          "chunk_start": 0,
+          "chunk_end": 515
+        },
+        {
+          "pid": "p02",
+          "heading": "P01-v1-p02 \u2014 00:45\u201301:30",
+          "time_label": "00:45\u201301:30",
+          "text": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word.",
+          "score": 1.0,
+          "chunk_id": "p02-c01",
+          "chunk_text": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word.",
+          "chunk_start": 0,
+          "chunk_end": 513
+        },
+        {
+          "pid": "p03",
+          "heading": "P01-v1-p03 \u2014 01:30\u201302:15",
+          "time_label": "01:30\u201302:15",
+          "text": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the examples.",
+          "score": 0.99293,
+          "chunk_id": "p03-c01",
+          "chunk_text": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the examples.",
+          "chunk_start": 0,
+          "chunk_end": 606
+        },
+        {
+          "pid": "p04",
+          "heading": "P01-v1-p04 \u2014 02:15\u201303:00",
+          "time_label": "02:15\u201303:00",
+          "text": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score.",
+          "score": 1.0,
+          "chunk_id": "p04-c01",
+          "chunk_text": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score.",
+          "chunk_start": 0,
+          "chunk_end": 585
+        },
+        {
+          "pid": "p05",
+          "heading": "P01-v1-p05 \u2014 03:00\u201303:45",
+          "time_label": "03:00\u201303:45",
+          "text": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event.",
+          "score": 1.0,
+          "chunk_id": "p05-c01",
+          "chunk_text": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event.",
+          "chunk_start": 0,
+          "chunk_end": 588
+        },
+        {
+          "pid": "p06",
+          "heading": "P01-v1-p06 \u2014 03:45\u201304:30",
+          "time_label": "03:45\u201304:30",
+          "text": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnosis or treatment.",
+          "score": 0.995258,
+          "chunk_id": "p06-c01",
+          "chunk_text": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnosis or treatment.",
+          "chunk_start": 0,
+          "chunk_end": 616
+        }
+      ],
+      "ranking": [],
+      "indexed_chunks": 6,
+      "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+      "dimensions": 384,
+      "threshold": 0.58,
+      "selection_mode": "lecture-overview",
+      "automatic_queries": [
+        {
+          "seed_pid": "p01",
+          "query": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation."
+        },
+        {
+          "seed_pid": "p02",
+          "query": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word."
+        },
+        {
+          "seed_pid": "p03",
+          "query": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the exa"
+        },
+        {
+          "seed_pid": "p04",
+          "query": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score."
+        },
+        {
+          "seed_pid": "p05",
+          "query": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event."
+        },
+        {
+          "seed_pid": "p06",
+          "query": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnos"
+        }
+      ],
+      "coverage": {
+        "total_passages": 6,
+        "retrieved_passages": 6,
+        "seed_passages": 6,
+        "complete_passage_coverage": true
+      },
+      "method": "vector",
+      "notice": "Similarity identifies candidates, not verified support."
+    },
+    "guide": {
+      "id": "Mpj-iL7QD-jNSEZA",
+      "source": "kyISb0dgiwHFfT48",
+      "version": 1,
+      "format": "guide",
+      "content": [
+        {
+          "heading": "Encoding",
+          "question": "",
+          "text": "Encoding gets information into memory.",
+          "citation": "p01",
+          "support_quote": "Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it.",
+          "support_quotes": [
+            "Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Encoding Example",
+          "question": "",
+          "text": "You may never have given the name enough attention to encode it well.",
+          "citation": "p02",
+          "support_quote": "You may never have given the name enough attention to encode it well.",
+          "support_quotes": [
+            "You may never have given the name enough attention to encode it well."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Interference Types",
+          "question": "",
+          "text": "Old interfering with new is proactive; new interfering with old is retroactive.",
+          "citation": "p03",
+          "support_quote": "Old interfering with new is proactive; new interfering with old is retroactive.",
+          "support_quotes": [
+            "Old interfering with new is proactive; new interfering with old is retroactive."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Distributed Practice",
+          "question": "",
+          "text": "Spread your studying across several sessions instead of putting everything into one long session.",
+          "citation": "p04",
+          "support_quote": "Spread your studying across several sessions instead of putting everything into one long session.",
+          "support_quotes": [
+            "Spread your studying across several sessions instead of putting everything into one long session."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Memory Accuracy",
+          "question": "",
+          "text": "A vivid memory does not guarantee an accurate memory.",
+          "citation": "p05",
+          "support_quote": "A vivid memory does not guarantee an accurate memory.",
+          "support_quotes": [
+            "A vivid memory does not guarantee an accurate memory."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        }
+      ],
+      "status": "draft",
+      "created": "2026-12-08T01:36:01.747286+00:00",
+      "metadata": {
+        "ranking": [],
+        "indexed_chunks": 6,
+        "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+        "dimensions": 384,
+        "threshold": 0.58,
+        "selection_mode": "lecture-overview",
+        "automatic_queries": [
+          {
+            "seed_pid": "p01",
+            "query": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation."
+          },
+          {
+            "seed_pid": "p02",
+            "query": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word."
+          },
+          {
+            "seed_pid": "p03",
+            "query": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the exa"
+          },
+          {
+            "seed_pid": "p04",
+            "query": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score."
+          },
+          {
+            "seed_pid": "p05",
+            "query": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event."
+          },
+          {
+            "seed_pid": "p06",
+            "query": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnos"
+          }
+        ],
+        "coverage": {
+          "total_passages": 6,
+          "retrieved_passages": 6,
+          "seed_passages": 6,
+          "complete_passage_coverage": true
+        },
+        "approach": "vector-rag",
+        "query": "",
+        "generator_model": "openai/gpt-oss-20b",
+        "source_version": 1,
+        "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+        "retrieved": [
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.99293
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.995258
+          }
+        ],
+        "provider_request_id": "chatcmpl-589786e8-0871-4f5c-831f-3c302d4f72d4"
+      },
+      "title": "P01 \u00b7 Psychology: Memory in Everyday Life"
+    },
+    "questions": {
+      "id": "0mAww_zfl10kzzQ_",
+      "source": "kyISb0dgiwHFfT48",
+      "version": 1,
+      "format": "questions",
+      "content": [
+        {
+          "heading": "Encoding",
+          "question": "What is encoding and how can it be improved?",
+          "text": "Encoding gets information into memory. It can be improved by giving attention to the material and connecting new concepts to existing knowledge.",
+          "citation": "p02",
+          "support_quote": "You may never have given the name enough attention to encode it well.\n[\u2026 ]\nIf you connect a new concept to something you already understand, you are working with its meaning.",
+          "support_quotes": [
+            "You may never have given the name enough attention to encode it well.",
+            "If you connect a new concept to something you already understand, you are working with its meaning."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Interference",
+          "question": "What are proactive and retroactive interference?",
+          "text": "Proactive interference: older information interferes with new information. Retroactive interference: newer information interferes with older information.",
+          "citation": "p03",
+          "support_quote": "Proactive interference is when older information gets in the way of remembering newer information.\n[\u2026 ]\nRetroactive interference goes in the other direction: newer learning makes older information harder to retrieve.",
+          "support_quotes": [
+            "Proactive interference is when older information gets in the way of remembering newer information.",
+            "Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Distributed Practice",
+          "question": "Why is distributed practice recommended for studying?",
+          "text": "Studying across several sessions helps memory retention better than a single long session.",
+          "citation": "p04",
+          "support_quote": "Spread your studying across several sessions instead of putting everything into one long session.\n[\u2026 ]\nThat is distributed practice.",
+          "support_quotes": [
+            "Spread your studying across several sessions instead of putting everything into one long session.",
+            "That is distributed practice."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Memory Accuracy",
+          "question": "Why might a vivid or confident memory be inaccurate?",
+          "text": "Vividness and confidence alone do not guarantee accuracy; memories can change and be combined with later information.",
+          "citation": "p05",
+          "support_quote": "A vivid memory does not guarantee an accurate memory.\n[\u2026 ]\nIt means vividness and confidence alone are not enough to establish accuracy.",
+          "support_quotes": [
+            "A vivid memory does not guarantee an accurate memory.",
+            "It means vividness and confidence alone are not enough to establish accuracy."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        },
+        {
+          "heading": "Application of Concepts",
+          "question": "How should one apply encoding, interference, and distributed practice when studying?",
+          "text": "Check attention during encoding, be aware of interference when recalling old information, and separate study sessions while testing recall before checking notes.",
+          "citation": "p06",
+          "support_quote": "If you cannot remember a classmate's name, ask whether you attended to it in the first place.\n[\u2026 ]\nWhen preparing for an exam, separate your study sessions and try recalling material before checking your notes.",
+          "support_quotes": [
+            "If you cannot remember a classmate's name, ask whether you attended to it in the first place.",
+            "When preparing for an exam, separate your study sessions and try recalling material before checking your notes."
+          ],
+          "kind": "learning-point",
+          "method": "vector-rag"
+        }
+      ],
+      "status": "draft",
+      "created": "2026-12-08T01:36:04.929801+00:00",
+      "metadata": {
+        "ranking": [],
+        "indexed_chunks": 6,
+        "model": "BAAI/bge-small-en-v1.5@aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+        "dimensions": 384,
+        "threshold": 0.58,
+        "selection_mode": "lecture-overview",
+        "automatic_queries": [
+          {
+            "seed_pid": "p01",
+            "query": "Good afternoon, everyone. Before we start, think about the last time you walked into a room and forgot why you were there. That familiar experience gives us a useful question: what has to happen for us to remember something? Today we are looking at three processes: encoding, storage and retrieval. Encoding gets information into memory, storage keeps it available over time, and retrieval brings it back when we need it. Those are different processes, so a memory problem does not always have the same explanation."
+          },
+          {
+            "seed_pid": "p02",
+            "query": "Let's start with encoding. Imagine I introduce you to someone while you are reading a message on your phone. A minute later, you cannot remember their name. You may never have given the name enough attention to encode it well. Compare repeating a definition with explaining it using your own example. If you connect a new concept to something you already understand, you are working with its meaning. For today's class, try explaining retrieval as finding a particular photo rather than simply repeating the word."
+          },
+          {
+            "seed_pid": "p03",
+            "query": "Now, forgetting can also involve interference between things we have learned. Proactive interference is when older information gets in the way of remembering newer information. Imagine typing your old password after you have changed it. Retroactive interference goes in the other direction: newer learning makes older information harder to retrieve. After practicing the new password repeatedly, you might struggle to recall the old one. Pause here and check the direction. Old interfering with new is proactive; new interfering with old is retroactive. The order matters more than memorizing the exa"
+          },
+          {
+            "seed_pid": "p04",
+            "query": "So what does this mean when you study? Spread your studying across several sessions instead of putting everything into one long session. That is distributed practice. During a session, close your notes and try to explain a concept or answer a practice question, then check what you missed. For example, tomorrow try to define the two kinds of interference and make up a different example for each. Checking afterward matters: an answer that comes to mind easily may still need correction. There is no single study schedule in today's discussion that guarantees a particular exam score."
+          },
+          {
+            "seed_pid": "p05",
+            "query": "One more point before we finish: remembering is not the same as replaying a perfect recording. We can combine remembered details with later information, and a memory can change. A vivid memory does not guarantee an accurate memory. Feeling certain about where you were during an important event is different from checking whether the details stayed consistent over time. This does not mean every confident memory is false. It means vividness and confidence alone are not enough to establish accuracy. Keep that distinction in mind when you compare two people's accounts of the same event."
+          },
+          {
+            "seed_pid": "p06",
+            "query": "Let's put the ideas together. If you cannot remember a classmate's name, ask whether you attended to it in the first place. If an old password keeps coming to mind, think about interference. When preparing for an exam, separate your study sessions and try recalling material before checking your notes. For your exit question, explain how proactive and retroactive interference differ, using examples that are not passwords. Then tell me why being confident about a memory does not automatically make it correct. Next class we will build on these ideas; today we have not covered brain-injury diagnos"
+          }
+        ],
+        "coverage": {
+          "total_passages": 6,
+          "retrieved_passages": 6,
+          "seed_passages": 6,
+          "complete_passage_coverage": true
+        },
+        "approach": "vector-rag",
+        "query": "",
+        "generator_model": "openai/gpt-oss-20b",
+        "source_version": 1,
+        "source_hash": "956067814240fe47616b164b4fa77393f3c1c20bdfc4aea2b2959a703183b61c",
+        "retrieved": [
+          {
+            "pid": "p01",
+            "chunk_id": "p01-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p02",
+            "chunk_id": "p02-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p03",
+            "chunk_id": "p03-c01",
+            "score": 0.99293
+          },
+          {
+            "pid": "p04",
+            "chunk_id": "p04-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p05",
+            "chunk_id": "p05-c01",
+            "score": 1.0
+          },
+          {
+            "pid": "p06",
+            "chunk_id": "p06-c01",
+            "score": 0.995258
+          }
+        ],
+        "provider_request_id": "chatcmpl-a6cc4dbd-73e2-4837-8f61-7c961a09a2ca"
+      },
+      "title": "P01 \u00b7 Psychology: Memory in Everyday Life"
+    }
+  }
+}

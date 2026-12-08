@@ -80,3 +80,21 @@ def retrieve(db,source,passages,query,limit=3,min_score=0.58):
         if row['pid'] not in seen:unique.append(row);seen.add(row['pid'])
         if len(unique)>=limit:break
     return {'passages':unique,'ranking':[{k:p[k] for k in ['pid','chunk_id','score']} for p in ranked], 'indexed_chunks':len(cached),'model':MODEL_ID,'dimensions':SPEC['dimensions'],'threshold':min_score}
+
+def select_evidence(db,source,passages,goal):
+    """Optional focus; otherwise use distributed lecture excerpts as retrieval queries."""
+    if goal:return dict(retrieve(db,source,passages,goal),selection_mode='focused')
+    # Bound cost and distribute coverage across the lecture rather than taking only its opening.
+    count=min(8,len(passages))
+    indices=sorted({round(i*(len(passages)-1)/max(1,count-1)) for i in range(count)})
+    queries=[passages[i]['text'][:600] for i in indices]
+    runs=[retrieve(db,source,passages,q,limit=2) for q in queries]
+    selected={}
+    for rank in range(2):
+        for run in runs:
+            if len(run['passages'])<=rank:continue
+            p=run['passages'][rank]
+            if p['pid'] not in selected and len(selected)<12:selected[p['pid']]=p
+    result=dict(runs[0])
+    result.update(passages=sorted(selected.values(),key=lambda p:p['pid']),selection_mode='lecture-overview',automatic_queries=[{'seed_pid':passages[i]['pid'],'query':q} for i,q in zip(indices,queries)],ranking=[],coverage={'total_passages':len(passages),'retrieved_passages':len(selected),'seed_passages':len(indices),'complete_passage_coverage':len(selected)==len(passages)})
+    return result

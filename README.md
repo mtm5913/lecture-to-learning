@@ -8,7 +8,7 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 
 The teacher selects one permitted lecture. A real local embedding model indexes current-version passages; semantic search retrieves evidence for a learning topic. With explicit teacher consent, Groq drafts questions or guide points from that evidence. The teacher checks meaning/citations, edits and approves. Daniel’s integrated evidence desk compares approved output with its original source. Corrections reindex the transcript and withdraw outdated output. The local prepared/definition method remains a labeled baseline.
 
-Earlier releases below are historical. The vector release adds actual learned embeddings and provider-generated drafts; it does not turn the earlier prepared pack into evidence of RAG. No recording/transcription or institutional authentication is claimed. Personal retest of the earlier definition fix is completed. Vector release checks passed: 33 Python, 13 component, 59 local + 59 hosted baseline, 7 actual vector-storage and 17 final hosted vector/provider checks, plus the browser source trace. Megan’s [reported vector walkthrough](evidence/megan-vector-walkthrough-2026-12-07.md) is now recorded. The optional-topic patch has 34 unit and 12 actual hosted checks; her personal retry of this patch passed (“it went through without a question”). Daniel’s own check and outside group review remain unconfirmed.
+Earlier releases below are historical. The vector release adds actual learned embeddings and provider-generated drafts; it does not turn the earlier prepared pack into evidence of RAG. No recording/transcription or institutional authentication is claimed. Personal retest of the earlier definition fix is completed. Vector release checks passed: 33 Python, 13 component, 59 local + 59 hosted baseline, 7 actual vector-storage and 17 final hosted vector/provider checks, plus the browser source trace. Megan’s [reported vector walkthrough](evidence/megan-vector-walkthrough-2026-12-07.md) is now recorded. The optional-topic patch has 34 unit and 12 actual hosted checks; her personal retry of this patch passed (“it went through without a question”). Daniel confirmed that source filtering and evidence reload worked on December 8. Outside group review remains unconfirmed.
 
 ## Previous psychology-sample release
 
@@ -22,7 +22,7 @@ The older F01 sample and its results remain historical evidence. The new psychol
 
 [Prepared Megan portfolio article](docs/GROUP-PROJECT-ARTICLE.md) · [Short live-demo guide and remaining tasks](docs/FINAL-DEMO.md).
 
-For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication is complete; Megan’s vector walkthrough and optional-topic retry are recorded. Daniel’s own combined-system check, outside human feedback and presentation remain unconfirmed.
+For **Group Final**, each member submits their own direct portfolio project-article URL; the repository article is preparation, not the final portfolio URL. Present December 8 or 10 and finish by December 10, 2:20 p.m. Eastern. The existing Canvas final due time still applies. For **Group Improve**, each member submits this shared record and their contribution line by December 11, 11:59 p.m. Eastern. Portfolio publication is complete; Megan’s vector walkthrough and optional-topic retry are recorded. Daniel completed his combined-system check on December 8. Outside human feedback and the presentation remain unconfirmed.
 
 ## Checked release
 
@@ -71,7 +71,7 @@ For **Group Final**, each member submits their own direct portfolio project-arti
 | Person/event | Actual observation and evidence |
 |---|---|
 | Megan’s own walkthrough | [Completed bounded walkthrough, December 6](evidence/megan-walkthrough-2026-12-06.md); user-reported results and paraphrasing gap recorded; automated checks remain separate |
-| Daniel’s integrated-system review | Pending; earlier design contribution linked above |
+| Daniel’s integrated-system review | December 8, 2026 — I selected *Psychology: Memory in Everyday Life* and clicked **Apply filters**. The evidence desk showed the approved questions for that lecture. I clicked **Reload evidence**, and the questions loaded again as expected. |
 | Real peer feedback / decision / retest | Pending; use the existing peer-feedback record below |
 | In-class presentation (December 8 or 10) | Pending; add actual date, presenters and feedback after presentation |
 

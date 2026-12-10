@@ -1,6 +1,6 @@
 ﻿# Outside peer feedback: Kushal Patel
 
-Daniel reports that Kushal Patel, his IT490 classmate, reviewed Lecture to Learning with Megan. Daniel reports that the group project worked on Kushal’s first try. Kushal used an AI partner to help formulate the feedback he gave Daniel. Kushal said the RAG worked well and liked seeing the lecture-based citation project idea discussed by the professor in class come to life. This is the reviewer's reported impression, rather than a measured accuracy result.
+Daniel reports that Kushal Patel, his IT490 classmate, reviewed Lecture to Learning with Megan. Kushal entered a sample course, following the same process Daniel had tested with the psychology lecture. It worked on his first try. Kushal used an AI partner to help formulate the feedback he gave Daniel. Kushal said the RAG worked well and liked seeing the lecture-based citation project idea discussed by the professor in class come to life. This is the reviewer's reported impression, rather than a measured accuracy result.
 
 Kushal also gave the following feedback:
 

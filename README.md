@@ -26,6 +26,8 @@ For **Group Final**, each member submits their own direct portfolio project-arti
 
 ## Checked release
 
+[Outside peer feedback from Kushal Patel](docs/PEER-REVIEW-KUSHAL.md) records the review and suggestions Daniel supplied.
+
 **December 8 team check:** [Daniel’s source-filter/reload observations](evidence/daniel-integrated-check-2026-12-08.md) are recorded; Megan’s [vector walkthrough and blank-topic retry](evidence/megan-vector-walkthrough-2026-12-07.md) are recorded separately. Outside-classmate problem/change/retry evidence and presentation remain unconfirmed.
 
 **Current:** [Vector RAG checked release](docs/VECTOR-RAG.md), including actual current checks and setup. The older combined release below is preserved as history.

@@ -6,7 +6,7 @@ Daniel reports that Kushal Patel, an IT490 classmate, reviewed Lecture to Learni
 
 ## Documented system test, fix and human retry
 
-Megan, Daniel's classmate and project teammate, tested transcript correction by intentionally changing an encoding definition and found that the encoding question disappeared after rebuilding. The team fixed definition handling so the corrected question and its updated answer remained tied to the new source version. Megan later received the fixed app link and reported, “okay the fix works.” Her [actual test, defect and retry](../evidence/megan-correction-feedback-2026-12-07.md) and the [fix and automated checks](DEFINITION-CORRECTION.md) are recorded separately. The record does not establish whether the original test was uncoached, and Megan's retry is not attributed to Kushal or an outside reviewer.
+Megan, Daniel's classmate and project teammate, tested transcript correction by intentionally changing an encoding definition and found that the encoding question disappeared after rebuilding. The team fixed definition handling so the corrected question and its updated answer remained tied to the new source version. Megan later received the fixed app link and reported, “okay the fix works.” Her [actual test, defect and retry](../evidence/megan-correction-feedback-2026-12-07.md) and the [fix and automated checks](DEFINITION-CORRECTION.md) are recorded separately. Daniel reports that this test was coached, so it does not establish the uncoached classmate test required for Improve. Megan's retry is not attributed to Kushal or an outside reviewer.
 
 ## Change made
 

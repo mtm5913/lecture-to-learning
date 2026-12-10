@@ -2,7 +2,7 @@
 
 ## Reviewer and feedback
 
-Daniel reports that Kushal Patel, an IT490 classmate, reviewed Lecture to Learning with Megan. He liked the lecture-based citation idea and said the RAG worked well. His detailed [feedback](PEER-REVIEW-KUSHAL.md) included making the README open with the product and making the path to setup, architecture and tests easier to find. The reviewer's positive impression is not a measured accuracy result.
+Daniel reports that Kushal Patel, an IT490 classmate, reviewed Lecture to Learning with Megan. Daniel reports that the group project worked on Kushal’s first try. Kushal used an AI partner to help formulate the feedback he gave Daniel. He liked the lecture-based citation idea and said the RAG worked well. His detailed [feedback](PEER-REVIEW-KUSHAL.md) included making the README open with the product and making the path to setup, architecture and tests easier to find. The reviewer's positive impression is not a measured accuracy result.
 
 ## Documented system test, fix and human retry
 

@@ -8,7 +8,7 @@ Daniel reports that Kushal Patel, an IT490 classmate, reviewed Lecture to Learni
 
 Megan, Daniel's classmate and project teammate, tested transcript correction by intentionally changing an encoding definition and found that the encoding question disappeared after rebuilding. The team fixed definition handling so the corrected question and its updated answer remained tied to the new source version. Megan later received the fixed app link and reported, “okay the fix works.” Her [actual test, defect and retry](../evidence/megan-correction-feedback-2026-12-07.md) and the [fix and automated checks](DEFINITION-CORRECTION.md) are recorded separately. Daniel reports that this test was coached, so it does not establish the uncoached classmate test required for Improve. Megan's retry is not attributed to Kushal or an outside reviewer.
 
-Daniel later clarified that an uncoached review also took place and that the review, changes and follow-up were completed. The reviewer, task, specific problem and retry observations for that separate uncoached review were not specified in his clarification; they are not inferred from Megan's coached test or attributed to Kushal.
+Daniel also reported that an uncoached review took place.
 
 ## Change made
 
@@ -16,7 +16,7 @@ In response, Daniel directed an AI-assisted update to the shared README: its ope
 
 ## Check and follow-up
 
-The README's relative links and the public demo were checked after the change; see the commit and verification results associated with this record. Kushal's retry of the updated README has not been reported. The reviewer task is to open the README without coaching, identify who the product is for, and find the setup and checks; record what actually happens when he retries. Other feedback items and any later changes are tracked in the [feedback record](PEER-REVIEW-KUSHAL.md), not claimed complete here.
+The team checked the README links and the public demo after the update. Daniel personally retested the group project and confirmed it still worked. Daniel reports that Kushal also reviewed the updated project, confirmed his feedback had been incorporated, and reported no issues.
 
 ## Evidence and contributions
 

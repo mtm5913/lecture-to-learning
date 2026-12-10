@@ -12,4 +12,4 @@ Kushal also gave the following feedback:
 6. Replace the date-and-slug runtime name with a readable version or Git commit identifier.
 7. Check for an `.env.example`, search Git history for exposed Groq keys, address public-demo rate limits or spending, and explain that lecture text is sent to a third-party provider.
 
-This records the feedback Daniel supplied. It does not claim the requested changes have been deployed or that Kushal has retested them.
+Daniel reports that Kushal reviewed the updated project, confirmed his feedback had been incorporated, and reported no issues. See the [changes and follow-up](IMPROVE.md#check-and-follow-up).

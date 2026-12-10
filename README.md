@@ -1,6 +1,10 @@
 # Lecture to Learning — shared team record
 
-Working educational-content publishing system by Megan and Daniel. The Checked release and Build checkpoint links are below; the original Plan is preserved afterward as historical design evidence.
+Lecture to Learning turns a permitted lecture transcript into source-supported questions and study materials that a teacher can review before publishing. It helps students find the lecture passages behind approved learning materials and helps teachers check and revise drafts.
+
+[Try the hosted teacher desk](https://lecture.megan373lab.xyz/) · [Source fixture](fixtures/lecture-script.md) · [Setup](app/README.md) · [Architecture and checks](docs/VECTOR-RAG.md) · [Contributions](docs/COMBINED-CONTRIBUTIONS.md) · [Improve record](docs/IMPROVE.md)
+
+**How it works:** permitted transcript → passage embeddings and retrieval → consent-based draft → teacher review and approval → student library with source evidence. Historical releases and the original Plan are preserved below.
 
 ## Current vector RAG release
 
@@ -8,7 +12,7 @@ Working educational-content publishing system by Megan and Daniel. The Checked r
 
 The teacher selects one permitted lecture. A real local embedding model indexes current-version passages; semantic search retrieves evidence for a learning topic. With explicit teacher consent, Groq drafts questions or guide points from that evidence. The teacher checks meaning/citations, edits and approves. Daniel’s integrated evidence desk compares approved output with its original source. Corrections reindex the transcript and withdraw outdated output. The local prepared/definition method remains a labeled baseline.
 
-Earlier releases below are historical. The vector release adds actual learned embeddings and provider-generated drafts; it does not turn the earlier prepared pack into evidence of RAG. No recording/transcription or institutional authentication is claimed. Personal retest of the earlier definition fix is completed. Vector release checks passed: 33 Python, 13 component, 59 local + 59 hosted baseline, 7 actual vector-storage and 17 final hosted vector/provider checks, plus the browser source trace. Megan’s [reported vector walkthrough](evidence/megan-vector-walkthrough-2026-12-07.md) is now recorded. The optional-topic patch has 34 unit and 12 actual hosted checks; her personal retry of this patch passed (“it went through without a question”). Daniel confirmed that source filtering and evidence reload worked on December 8 ([his reported results and scope](evidence/daniel-integrated-check-2026-12-08.md)). Outside group review remains unconfirmed.
+Earlier releases below are historical. The vector release adds actual learned embeddings and provider-generated drafts; it does not turn the earlier prepared pack into evidence of RAG. No recording/transcription or institutional authentication is claimed. Personal retest of the earlier definition fix is completed. Vector release checks passed: 33 Python, 13 component, 59 local + 59 hosted baseline, 7 actual vector-storage and 17 final hosted vector/provider checks, plus the browser source trace. Megan’s [reported vector walkthrough](evidence/megan-vector-walkthrough-2026-12-07.md) is now recorded. The optional-topic patch has 34 unit and 12 actual hosted checks; her personal retry of this patch passed (“it went through without a question”). Daniel confirmed that source filtering and evidence reload worked on December 8 ([his reported results and scope](evidence/daniel-integrated-check-2026-12-08.md)). Kushal Patel’s reported outside feedback is recorded in the [Improve record](docs/IMPROVE.md); a retry is pending.
 
 ## Previous psychology-sample release
 
